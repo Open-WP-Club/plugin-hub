@@ -3,3 +3,9 @@
 /vendor/
 /node_modules/
 /.phpunit.result.cache
+/test-results/
+/playwright-report/
+/blob-report/
+/tests/e2e/.auth/
+/.wp-env.override.json
+/infection/

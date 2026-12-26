@@ -109,6 +109,11 @@
   margin-top: 8px;
 }
 
+/* WordPress' .button display rule would otherwise beat the hidden attribute. */
+.plugin-hub-button-row .button[hidden] {
+  display: none;
+}
+
 #token-status {
   display: block;
   margin-top: 6px;
@@ -560,6 +565,8 @@
 
 .plugin-hub-badge.is-beta { background: #fcf0d6; color: #7a5400; }
 .plugin-hub-badge.is-pin { background: #e5f0fa; color: #135e96; }
+.plugin-hub-badge.is-abandoned { background: #fcf0f1; color: #8a2424; }
+.rollback-withdrawn { color: #8a2424; text-decoration: line-through; }
 
 .plugin-hub-warning {
   margin: 4px 0 0;
@@ -609,3 +616,12 @@
 #plugin-hub-import-result .notice {
   margin: 8px 0;
 }
+
+/* File comparison */
+.plugin-hub-diff h3 { margin: 1.2em 0 0.4em; font-size: 13px; }
+.plugin-hub-diff-list { margin: 0; max-height: 240px; overflow: auto; }
+.plugin-hub-diff-list li { margin: 0 0 2px; padding-left: 1.4em; position: relative; }
+.plugin-hub-diff-list li::before { position: absolute; left: 0; font-weight: 600; }
+.plugin-hub-diff-list li.is-added::before { content: "+"; color: #00703c; }
+.plugin-hub-diff-list li.is-changed::before { content: "~"; color: #8a5a00; }
+.plugin-hub-diff-list li.is-removed::before { content: "−"; color: #a00; }

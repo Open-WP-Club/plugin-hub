@@ -7,8 +7,8 @@ Plugin Hub is a WordPress plugin that manages and installs plugins directly from
 ## Current Version
 
 - **Version**: 1.7.0
-- **WordPress Compatibility**: 6.0 - 7.1
-- **PHP Requirement**: 8.0+
+- **WordPress Compatibility**: 6.5 - 7.2
+- **PHP Requirement**: 8.2+
 - **License**: GPL-2.0+
 
 ## Key Features

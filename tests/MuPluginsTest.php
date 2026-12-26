@@ -204,6 +204,11 @@ namespace PluginHub\Tests {
 			);
 		}
 
+		public function test_name_from_file_is_readable_when_the_readme_is_missing(): void {
+			$this->assertSame( '404 Logger', MU_Plugins::name_from_file( '404-logger.php' ) );
+			$this->assertSame( 'Admin Bar Cleanup', MU_Plugins::name_from_file( 'admin_bar-cleanup.PHP' ) );
+		}
+
 		public function test_readme_table_handles_escaped_pipes_and_markup(): void {
 			$result = MU_Plugins::parse_readme_table(
 				$this->readme( '| [Pipes](mu-plugins/admin/pipes.php) | Uses a \| b and <script>alert(1)</script>text. | 1.0.0 | 6.6+ | 7.4+ |' )

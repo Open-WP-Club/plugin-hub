@@ -686,8 +686,8 @@ namespace PluginHub\Tests {
 			$this->assertSame( 'json_success', $halt->kind );
 			$this->assertSame(
 				array(
-					array( 'version' => '1.0.0', 'name' => 'Current', 'date' => '2026-01-02', 'current' => true ),
-					array( 'version' => '0.9.0', 'name' => 'v0.9.0', 'date' => '2025-12-01', 'current' => false ),
+					array( 'version' => '1.0.0', 'name' => 'Current', 'date' => '2026-01-02', 'current' => true, 'withdrawn' => false ),
+					array( 'version' => '0.9.0', 'name' => 'v0.9.0', 'date' => '2025-12-01', 'current' => false, 'withdrawn' => false ),
 				),
 				$halt->data,
 				'Only the installed version and older releases are offered.'

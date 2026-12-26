@@ -108,8 +108,12 @@ namespace PluginHub\Tests {
 			$this->calls[] = 'refresh';
 			return $this->get_org_repos();
 		}
+		public string $skip_reason = '';
+		public function get_schedule_skip_reason() {
+			return $this->skip_reason;
+		}
 		public function do_auto_updates_and_notify( $force = false ) {
-			$this->calls[] = 'schedule';
+			$this->calls[] = $force ? 'schedule:force' : 'schedule';
 		}
 		public function log_activity( $action, $plugin, $version = '' ) {}
 	}
@@ -378,6 +382,26 @@ namespace PluginHub\Tests {
 		public function test_run_schedule_triggers_the_scheduled_check(): void {
 			$this->cli->run_schedule( array() );
 			$this->assertSame( array( 'schedule' ), $this->api->calls );
+			$this->assertSame( array( 'Scheduled check finished.' ), \WP_CLI::texts( 'success' ) );
+		}
+
+		public function test_run_schedule_says_why_it_skipped_and_can_be_forced(): void {
+			$this->api->skip_reason = 'recent';
+			$this->cli->run_schedule( array() );
+			$this->api->skip_reason = 'window';
+			$this->cli->run_schedule( array() );
+
+			$this->assertSame( array(), $this->api->calls );
+			$this->assertSame(
+				array(
+					'Skipped: the check already ran in the last 20 hours. Use --force to run again.',
+					'Skipped: outside the maintenance window. Use --force to run anyway.',
+				),
+				\WP_CLI::texts( 'warning' )
+			);
+
+			$this->cli->run_schedule( array(), array( 'force' => true ) );
+			$this->assertSame( array( 'schedule:force' ), $this->api->calls );
 		}
 
 		// -------------------------------------------------------------------- mu

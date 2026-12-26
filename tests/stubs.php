@@ -30,12 +30,16 @@ namespace PluginHub {
 		}
 		/**
 		 * Returns $GLOBALS['hub_test_routes'][ $url ] when present (a response
-		 * array or a WP_Error), otherwise the single $GLOBALS['hub_test_response'].
+		 * array, a WP_Error, or a closure called with the URL and arguments),
+		 * otherwise the single $GLOBALS['hub_test_response']. The arguments of
+		 * every call are kept in $GLOBALS['hub_test_request_args'].
 		 */
 		function wp_safe_remote_get( $url, $args = array() ) {
-			$GLOBALS['hub_test_requests'][] = $url;
+			$GLOBALS['hub_test_requests'][]     = $url;
+			$GLOBALS['hub_test_request_args'][] = $args;
 			if ( isset( $GLOBALS['hub_test_routes'] ) && array_key_exists( $url, $GLOBALS['hub_test_routes'] ) ) {
-				return $GLOBALS['hub_test_routes'][ $url ];
+				$route = $GLOBALS['hub_test_routes'][ $url ];
+				return $route instanceof \Closure ? $route( $url, $args ) : $route;
 			}
 			return $GLOBALS['hub_test_response'] ?? array( 'status' => 404, 'body' => '' );
 		}

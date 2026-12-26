@@ -164,6 +164,50 @@ check_for_plugin_updates( $transient ) // Hook into WP updates
 force_refresh_plugins()                // Update all from GitHub
 ```
 
+**Updates started outside Plugin Hub** (since 1.9.0):
+```php
+filter_core_auto_update()          // auto_update_plugin: core's background updater skips catalog plugins
+filter_auto_update_setting_html()  // Plugins screen shows the Plugin Hub auto-update state
+verify_core_package()              // upgrader_pre_download: SHA-256 check for Plugins screen / Dashboard > Updates
+backup_before_core_update()        // upgrader_pre_install: backup first
+log_core_update()                  // upgrader_process_complete: activity log
+```
+These skip Plugin Hub's own upgrader runs (`$own_operation`).
+
+**GitHub requests and checksums** (since 1.9.0):
+```php
+github_api_get( $url )             // API GET with ETag revalidation (304s are free) and a per-request memo
+get_release_checksum( $repo, $v )  // Reads {repo}.zip.sha256 next to the release zip (cached)
+loopback_status()                  // ok | unreachable | broken, for Site Health
+check_github_access()              // rate_limit endpoint: token validity and remaining requests
+```
+
+The class body lives in traits under `includes/api/` (one file per area, all `PluginHub\API_*`): `Installed_Plugins`, `GitHub_Client`, `Catalog`, `Update_Policy` (pins, failed versions, compatibility, withdrawn releases, catalog warnings), `Package_Integrity` (checksums, attestations), `Package_Diff`, `Core_Updates`, `Site_Checks`, `Plugin_Operations`, `Activity_Log`, `Scheduled_Updates`. `includes/api.php` keeps the properties, the constructor and the validators; every method is still called on `API`.
+
+```php
+get_update_block_reason( $repo, $v ) // '' or why an available update is not offered (pin, withdrawn, incompatible, failed)
+get_compatibility_issues( $repo )    // requires / requires_php of the catalog release vs. this site
+get_withdrawn_reason( $repo, $v )    // null, or why the catalog withdrew a release
+get_catalog_warnings()               // withdrawn installed releases and abandoned plugins
+get_release_diff( $repo, $v )        // added / changed / removed files (zip CRC-32 vs. disk)
+verify_attestation( $repo, $sha )    // GitHub build provenance via the attestations API + Attestation::verify_bundle()
+```
+
+### PluginHub\Attestation (`includes/class-attestation.php`)
+Verifies Sigstore bundles offline against `includes/data/sigstore-trusted-root.json`: in-toto subject digest, SLSA predicate, DSSE signature, Fulcio chain, GitHub Actions issuer and source repository extensions, Rekor signed entry timestamp (and that the log entry is the envelope). Includes a Snappy block decoder for GitHub's stored bundles. Used only when the `require_attestation` setting is on.
+
+### PluginHub\Remote_API (`includes/class-rest.php`)
+REST routes under `plugin-hub/v1` (list, get, diff, install, update, rollback, activate, deactivate, pin) and, when `wp_register_ability()` exists, the `plugin-hub` ability category with six abilities. Both call the same API methods as the admin screen.
+
+### PluginHub\Job_Queue (`includes/class-job-queue.php`)
+Stores bulk install/update jobs (`plugin_hub_job_queue`) before the browser runs them one by one; each AJAX request claims and finishes its job (`queue_job`). A single `plugin_hub_process_queue` cron event, two minutes later, runs the leftovers as the user who queued them, five per run.
+
+### PluginHub\Site_Health (`includes/class-site-health.php`)
+Adds Tools > Site Health checks: update schedule (direct), backups (direct), catalog warnings (direct), loopback for the post-update health check (async, REST), GitHub token and rate limit (async, REST under `plugin-hub/v1/site-health/*`).
+
+### PluginHub\Markdown (`includes/class-markdown.php`)
+Small renderer for GitHub release notes (headings, lists, quotes, code, emphasis, links); output passes through `wp_kses_post()`.
+
 ## Data Flow Diagrams
 
 ### Plugin Installation Flow
@@ -392,8 +436,8 @@ do_action( 'plugin_hub_after_cache_refresh', $repos );
 ## Dependencies
 
 ### WordPress Core
-- Minimum: 6.0
-- Tested: 7.1
+- Minimum: 6.5
+- Tested: 7.2
 - Required Functions:
   - Options API
   - Transients API
@@ -402,7 +446,7 @@ do_action( 'plugin_hub_after_cache_refresh', $repos );
   - Upgrader classes
 
 ### PHP Requirements
-- Minimum: 8.0
+- Minimum: 8.2
 - Features Used:
   - Namespaces
   - Type declarations

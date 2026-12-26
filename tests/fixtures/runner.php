@@ -78,6 +78,17 @@ function update_option( $key, $value, $autoload = null ) {
 	$GLOBALS['rec']['options'][ $key ] = $value;
 	return true;
 }
+function wp_set_option_autoload_values( array $options ) {
+	$GLOBALS['rec']['autoload'] = $options;
+	return array_fill_keys( array_keys( $options ), true );
+}
+function get_site_option( $key, $default = false ) {
+	return $GLOBALS['rec']['site_options'][ $key ] ?? $default;
+}
+function update_site_option( $key, $value ) {
+	$GLOBALS['rec']['site_options'][ $key ] = $value;
+	return true;
+}
 function delete_option( $key ) {
 	$GLOBALS['rec']['deleted'][] = 'option:' . $key;
 	return true;
@@ -165,7 +176,15 @@ if ( 'uninstall' === $scenario ) {
 
 	$rec['scheduled'] = array();
 	$rec['cleared']   = array();
+	// A catalog plugin switched on for core auto-updates before 1.9.0.
+	$store['plugin_hub_last_known_repos']        = array( array( 'name' => 'Demo-Plugin' ) );
+	$store['plugin_hub_autoupdate_plugins']      = array( 'other-hub-plugin' );
+	$rec['site_options']['auto_update_plugins'] = array( 'demo-plugin/demo-plugin.php', 'akismet/akismet.php' );
 	PluginHub\maybe_upgrade();
+	$rec['migrated'] = array(
+		'core' => $rec['site_options']['auto_update_plugins'],
+		'hub'  => $store['plugin_hub_autoupdate_plugins'],
+	);
 	$rec['upgrade_first'] = array( 'scheduled' => count( $rec['scheduled'] ), 'cleared' => count( $rec['cleared'] ), 'version' => $store['plugin_hub_db_version'] ?? null );
 	PluginHub\maybe_upgrade();
 	$rec['upgrade_second'] = array( 'scheduled' => count( $rec['scheduled'] ), 'cleared' => count( $rec['cleared'] ) );

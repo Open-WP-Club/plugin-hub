@@ -16,6 +16,8 @@ namespace PluginHub {
 namespace PluginHub\Tests {
 
 	require_once __DIR__ . '/stubs.php';
+	// Also loaded by other test files; required here so this file runs alone (Infection does that).
+	require_once __DIR__ . '/wp-api-stubs.php';
 
 	use PHPUnit\Framework\TestCase;
 	use PluginHub\API;

@@ -1,6 +1,6 @@
 {
   "name": "plugin-hub",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "description": "WordPress plugin for managing GitHub-hosted plugins",
   "main": "assets/js/script.js",
   "scripts": {
@@ -9,7 +9,17 @@
     "build": "echo 'Build process not configured yet'",
     "watch": "echo 'Watch process not configured yet'",
     "test": "node --test tests/js/*.test.js",
-    "test:js": "node --test tests/js/*.test.js"
+    "test:js": "node --test tests/js/*.test.js",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:multisite": "playwright test --config playwright.multisite.config.js",
+    "test:e2e:install": "playwright install chromium",
+    "env:start": "wp-env start",
+    "env:stop": "wp-env stop",
+    "env:destroy": "wp-env destroy",
+    "env:start:multisite": "wp-env start --config .wp-env.multisite.json",
+    "env:stop:multisite": "wp-env stop --config .wp-env.multisite.json",
+    "env:cli": "wp-env run cli wp"
   },
   "repository": {
     "type": "git",
@@ -28,7 +38,17 @@
   },
   "homepage": "https://github.com/Open-WP-Club/plugin-hub#readme",
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@wordpress/env": "^12.4.1",
     "jquery": "^3.7.1",
-    "jsdom": "^26.1.0"
+    "jsdom": "^31.3.0"
+  },
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "overrides": {
+    "rimraf": "^6.1.6",
+    "express": "^4.22.3"
   }
 }

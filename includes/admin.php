@@ -213,6 +213,8 @@ class Admin {
 			'delete_failed'          => __( 'Delete Failed', 'plugin-hub' ),
 			'saving'                 => __( 'Saving...', 'plugin-hub' ),
 			'save_token'             => __( 'Save token', 'plugin-hub' ),
+			'connected'              => __( 'Connected', 'plugin-hub' ),
+			'token_placeholder'      => __( 'Token configured — enter a replacement', 'plugin-hub' ),
 			'processing'             => __( 'Processing...', 'plugin-hub' ),
 			'done'                   => __( 'Done', 'plugin-hub' ),
 			'failed'                 => __( 'Failed', 'plugin-hub' ),
@@ -230,6 +232,18 @@ class Admin {
 			/* translators: %s: Version number. */
 			'rollback_confirm'       => __( 'Roll back to version %s?', 'plugin-hub' ),
 			'current_version'        => __( 'current', 'plugin-hub' ),
+			'withdrawn'              => __( 'withdrawn', 'plugin-hub' ),
+			/* translators: 1: Installed version, 2: Compared version. */
+			'diff_title'             => __( 'Files: %1$s → %2$s', 'plugin-hub' ),
+			'diff_loading'           => __( 'Downloading the release and comparing files…', 'plugin-hub' ),
+			/* translators: 1: Added files, 2: Changed files, 3: Removed files, 4: Unchanged files. */
+			'diff_summary'           => __( '%1$s added, %2$s changed, %3$s removed, %4$s unchanged.', 'plugin-hub' ),
+			'diff_added'             => __( 'Added', 'plugin-hub' ),
+			'diff_changed'           => __( 'Changed', 'plugin-hub' ),
+			'diff_removed'           => __( 'Removed', 'plugin-hub' ),
+			'diff_verified'          => __( 'The package matched its published SHA-256 checksum.', 'plugin-hub' ),
+			'diff_unverified'        => __( 'No SHA-256 checksum is published for this release; the package was not verified.', 'plugin-hub' ),
+			'diff_none'              => __( 'The files are identical.', 'plugin-hub' ),
 			'rolling_back'           => __( 'Rolling back…', 'plugin-hub' ),
 			'rolled_back'            => __( 'Rolled back', 'plugin-hub' ),
 			'rollback_failed'        => __( 'Rollback Failed', 'plugin-hub' ),
@@ -349,7 +363,7 @@ class Admin {
 				break;
 			case 'mu':
 				$mu_data = $mu->get_view_data();
-				update_option( 'plugin_hub_mu_update_count', (int) $mu_data['update_count'], false );
+				update_option( 'plugin_hub_mu_update_count', (int) $mu_data['update_count'], true );
 				$mu_view = isset( $_GET['mu_view'] ) && 'available' === sanitize_key( wp_unslash( $_GET['mu_view'] ) ) ? 'available' : 'installed'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 				$table   = 'available' === $mu_view
 					? new MU_Available_List_Table( $mu_data )
@@ -432,7 +446,7 @@ class Admin {
 		}
 
 		$show_beta = isset( $_POST['show_beta'] ) ? filter_var( wp_unslash( $_POST['show_beta'] ), FILTER_VALIDATE_BOOLEAN ) : false;
-		update_option( 'plugin_hub_show_beta', $show_beta );
+		update_option( 'plugin_hub_show_beta', $show_beta, false );
 
 		wp_send_json_success( esc_html__( 'Setting updated successfully.', 'plugin-hub' ) );
 	}
@@ -452,20 +466,21 @@ class Admin {
 		$repo_name  = isset( $_POST['repo'] ) ? sanitize_text_field( wp_unslash( $_POST['repo'] ) ) : '';
 		$is_enabled = isset( $_POST['enabled'] ) ? filter_var( wp_unslash( $_POST['enabled'] ), FILTER_VALIDATE_BOOLEAN ) : false;
 
-		if ( empty( $repo_name ) ) {
+		if ( '' === $repo_name || ! preg_match( '/^[a-zA-Z0-9_-]+$/', $repo_name ) ) {
 			wp_send_json_error( esc_html__( 'Invalid plugin information.', 'plugin-hub' ) );
 		}
 
 		$autoupdate_plugins = get_option( 'plugin_hub_autoupdate_plugins', array() );
+		$autoupdate_plugins = is_array( $autoupdate_plugins ) ? array_values( array_filter( $autoupdate_plugins, 'is_string' ) ) : array();
 
 		if ( $is_enabled ) {
 			$autoupdate_plugins[] = $repo_name;
-			$autoupdate_plugins   = array_unique( $autoupdate_plugins );
+			$autoupdate_plugins   = array_values( array_unique( $autoupdate_plugins ) );
 		} else {
 			$autoupdate_plugins = array_values( array_diff( $autoupdate_plugins, array( $repo_name ) ) );
 		}
 
-		update_option( 'plugin_hub_autoupdate_plugins', $autoupdate_plugins );
+		update_option( 'plugin_hub_autoupdate_plugins', $autoupdate_plugins, false );
 		wp_send_json_success( esc_html__( 'Setting updated.', 'plugin-hub' ) );
 	}
 
@@ -633,7 +648,7 @@ class Admin {
 		// Config::apply() records the import in the activity log.
 		$result = Config::apply( $data, $this->api, $this->mu );
 
-		$missing   = isset( $result['missing'] ) && is_array( $result['missing'] ) ? array_values( $result['missing'] ) : array();
+		$missing    = isset( $result['missing'] ) && is_array( $result['missing'] ) ? array_values( $result['missing'] ) : array();
 		$mu_missing = isset( $result['mu_missing'] ) && is_array( $result['mu_missing'] ) ? array_values( $result['mu_missing'] ) : array();
 
 		wp_send_json_success(
@@ -723,7 +738,8 @@ class Admin {
 		header( 'Content-Disposition: attachment; filename="plugin-hub-activity-' . gmdate( 'Ymd-His' ) . '.csv"' );
 
 		$out = fopen( 'php://output', 'w' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Streaming download.
-		fputcsv( $out, array( 'time', 'action', 'plugin', 'version', 'user' ) );
+		// An explicit, empty escape character: RFC 4180 quoting, and no deprecation notice on PHP 8.4+.
+		fputcsv( $out, array( 'time', 'action', 'plugin', 'version', 'user' ), ',', '"', '' );
 		foreach ( $this->api->get_activity_log( $filters ) as $entry ) {
 			$cells = array(
 				gmdate( 'Y-m-d H:i:s', (int) $entry['time'] ),
@@ -740,7 +756,7 @@ class Admin {
 				},
 				$cells
 			);
-			fputcsv( $out, $cells );
+			fputcsv( $out, $cells, ',', '"', '' );
 		}
 		fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Streaming download.
 		exit;
@@ -820,7 +836,5 @@ class Admin {
 			}
 			echo '</ul>';
 		}
-
-		echo '<p><a class="button button-primary" href="' . esc_url( page_url( array( 'filter' => $updates ? 'update' : 'all' ) ) ) . '">' . esc_html__( 'Open Plugin Hub', 'plugin-hub' ) . '</a></p>';
 	}
 }

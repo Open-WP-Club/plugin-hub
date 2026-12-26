@@ -18,14 +18,47 @@ Plugin Hub installs, updates, and manages WordPress plugins published by Open WP
 - Pending-update badge in the menu and a dashboard widget
 - Backups before updates, automatic rollback after a failed site health check, and restore from the Backups tab
 - Pin a plugin to its current version, `N.x` or `N.M.x`; see dependency warnings before deactivating or deleting
-- Changelog preview before every update; optional SHA-256 package verification (`sha256` in the catalog)
+- Changelog preview (rendered from the release notes' Markdown) before every update; SHA-256 verification of every release, rollbacks included (`sha256` in the catalog or a `{plugin}.zip.sha256` release asset)
 - Maintenance window and release-age delay for automatic updates
 - E-mail and Slack/Discord/generic webhook reports, optionally only on failures
 - Export and import configuration; multisite Network Admin page with network activation
 - Activity log filters, CSV export and retention settings
 - WP-CLI: `wp plugin-hub list|install|update|rollback|backups|pin|mu|export|import|settings|run-schedule`
-- Use an optional GitHub token for higher API rate limits
+- Use an optional GitHub token for higher API rate limits; unchanged GitHub answers are revalidated with ETags and do not count against the limit
+- Updates of catalog plugins started elsewhere in WordPress (Plugins screen, Dashboard > Updates) are verified, backed up and logged; WordPress' background updater leaves them to Plugin Hub
+- Site Health checks for the update schedule, backups, loopback requests, the GitHub connection and catalog warnings
+- Compatibility check against the catalog's `requires` / `requires_php`: incompatible releases are not offered and cannot be installed
+- Withdrawn releases (`yanked`) and abandoned plugins (`abandoned`, `replaced_by`) are flagged in the list, Site Health and the update report; withdrawn releases cannot be installed or rolled back to
+- Compare files: see what a release adds, changes or removes before updating
+- Optional (off by default) verification of the GitHub Actions build provenance attestation of every package (Sigstore signature, Fulcio certificate, Rekor timestamp)
+- REST API under `/wp-json/plugin-hub/v1` and, on WordPress 6.9+, abilities (`plugin-hub/list-plugins`, `get-plugin`, `compare-release`, `install-plugin`, `update-plugin`, `rollback-plugin`) for remote dashboards and AI agents
+- Bulk installs and updates keep running in the background if the tab is closed
 - Resolve standard versioned release ZIPs directly, without spending GitHub REST API quota
+
+## Catalog fields
+
+Besides `repo_name`, `version`, `repo_url` and `sha256`, a catalog product can set:
+
+| Field | Meaning |
+|---|---|
+| `requires`, `requires_php`, `tested` | WordPress and PHP requirements of the current release |
+| `yanked` | Withdrawn releases: `["1.2.0"]` or `{"1.2.0": "Why it was withdrawn"}` |
+| `abandoned` | `true`, or a short note, when the plugin is no longer maintained |
+| `replaced_by` | Repository name of the plugin that replaces it |
+
+## REST API
+
+All routes need an authenticated user (cookie + `X-WP-Nonce`, or an application password).
+
+| Method | Route | Capability |
+|---|---|---|
+| GET | `/plugin-hub/v1/plugins`, `/plugin-hub/v1/plugins/{repo}` | `update_plugins` |
+| GET | `/plugin-hub/v1/plugins/{repo}/diff?version=` | `update_plugins` |
+| POST | `/plugin-hub/v1/plugins/{repo}/install` | `install_plugins` |
+| POST | `/plugin-hub/v1/plugins/{repo}/update`, `/rollback` (`version`), `/pin` (`pin`) | `update_plugins` |
+| POST | `/plugin-hub/v1/plugins/{repo}/activate`, `/deactivate` (`network`, `force`) | `activate_plugins` (`manage_network_plugins` with `network`) |
+
+Every operation goes through the same checks as the admin screen (checksums, backups, health check, pins, compatibility) and is written to the activity log.
 
 ## Installation
 
@@ -46,7 +79,7 @@ Plugin Hub installs, updates, and manages WordPress plugins published by Open WP
 - The plugin list is cached for 24 hours and falls back to the last validated catalog if GitHub is temporarily unavailable.
 - For production, the GitHub token can be managed outside the database by defining `PLUGIN_HUB_GITHUB_TOKEN` in `wp-config.php`. The constant takes precedence over the admin setting.
 - Daily update reports are only sent when the set of updated or available plugins changes.
-- Requires WordPress 6.0 or later (tested through 7.1) and PHP 8.0 or later.
+- Requires WordPress 6.5 or later (tested through 7.2) and PHP 8.2 or later.
 
 <!-- OPENWPCLUB_SPONSORS_START -->
 ## Open-source supporters
@@ -72,6 +105,21 @@ To contribute to this plugin or modify it for your needs:
 2. Create a new branch for your feature or bug fix.
 3. Make your changes and test thoroughly.
 4. Create a pull request with a clear description of your changes.
+
+Tests:
+
+```bash
+composer install && npm install
+composer test            # PHPUnit
+composer phpstan         # static analysis
+npm test                 # JavaScript unit tests
+npm run test:e2e:install # once: Chromium for Playwright
+npm run test:e2e         # end-to-end tests against a local wp-env WordPress (needs Docker)
+npm run test:e2e:multisite # the same on a multisite network
+composer mutation        # mutation testing with Infection (needs Docker)
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md#automated-tests) for details.
 
 ## License
 

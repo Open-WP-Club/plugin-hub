@@ -5,9 +5,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Plugin Hub 1.8.0\n"
+"Project-Id-Version: Plugin Hub 1.9.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Open-WP-Club/plugin-hub/issues\n"
-"POT-Creation-Date: 2026-10-28 10:00+0200\n"
+"POT-Creation-Date: 2026-12-26 12:00+0200\n"
 "PO-Revision-Date: 2026-10-28 10:00+0200\n"
 "Last-Translator: Open WP Club\n"
 "Language-Team: Bulgarian\n"
@@ -17,12 +17,42 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#. Plugin Name of the plugin
+#: plugin-hub.php:3 includes/admin.php:120 includes/admin.php:127
+#: includes/admin.php:143 includes/admin.php:144 includes/admin.php:774
+#: includes/class-rest.php:411 includes/class-site-health.php:129
+msgid "Plugin Hub"
+msgstr "Plugin Hub"
+
+#. Plugin URI of the plugin
+#: plugin-hub.php:4
+msgid "https://github.com/Open-WP-Club/plugin-hub"
+msgstr "https://github.com/Open-WP-Club/plugin-hub"
+
+#. Description of the plugin
+#: plugin-hub.php:5
+msgid "Installs, updates, and manages plugins published by Open WP Club through GitHub."
+msgstr "Инсталира, обновява и управлява плъгините, публикувани от Open WP Club в GitHub."
+
+#. Author of the plugin
+#: plugin-hub.php:7
+msgid "Open WP Club"
+msgstr "Open WP Club"
+
+#. Author URI of the plugin
+#: plugin-hub.php:8
+msgid "https://openwpclub.com"
+msgstr "https://openwpclub.com"
+
+#: includes/admin-display.php:20
 msgid "Plugins"
 msgstr "Добавки"
 
+#: includes/admin-display.php:21
 msgid "MU plugins"
 msgstr "MU добавки"
 
+#: includes/admin-display.php:22 includes/admin-display.php:148
 msgid "Backups"
 msgstr "Резервни копия"
 
@@ -30,6 +60,7 @@ msgstr "Резервни копия"
 msgid "Activity"
 msgstr "Активност"
 
+#: includes/admin-display.php:24
 msgid "Settings"
 msgstr "Настройки"
 
@@ -39,377 +70,368 @@ msgstr "Обновяване на каталога на Open WP Club"
 
 #: includes/admin-display.php:33
 msgid "Install, update and manage plugins published by Open WP Club."
-msgstr ""
-"Инсталирайте, обновявайте и управлявайте плъгините, публикувани от Open WP "
-"Club."
+msgstr "Инсталирайте, обновявайте и управлявайте плъгините, публикувани от Open WP Club."
 
+#: includes/admin-display.php:38
 msgid "Plugin Hub sections"
 msgstr "Раздели на Plugin Hub"
 
+#: includes/admin-display.php:58
 msgid "Notifications"
 msgstr "Известия"
 
+#: includes/admin-display.php:61
 msgid "Email recipients"
 msgstr "Получатели на имейли"
 
+#: includes/admin-display.php:64
 msgid "Comma-separated. Leave empty to use the site administrator email."
-msgstr ""
-"Разделени със запетая. Оставете празно, за да се ползва имейлът на "
-"администратора на сайта."
+msgstr "Разделени със запетая. Оставете празно, за да се ползва имейлът на администратора на сайта."
 
+#: includes/admin-display.php:68
 msgid "Send reports"
 msgstr "Изпращане на отчети"
 
+#: includes/admin-display.php:71
 msgid "For every change (updates, available updates, failures)"
 msgstr "При всяка промяна (ъпдейти, налични ъпдейти, грешки)"
 
+#: includes/admin-display.php:72
 msgid "Only when something fails or is rolled back"
 msgstr "Само когато нещо се провали или бъде върнато назад"
 
+#: includes/admin-display.php:77
 msgid "Webhook URL"
 msgstr "Webhook URL"
 
+#: includes/admin-display.php:80
 msgid "Send test notification"
 msgstr "Изпращане на тестово известие"
 
-msgid ""
-"Slack, Discord or any HTTPS endpoint that accepts JSON. Save the settings "
-"before sending a test."
-msgstr ""
-"Slack, Discord или всеки HTTPS адрес, който приема JSON. Запазете "
-"настройките преди да изпратите тест."
+#: includes/admin-display.php:81
+msgid "Slack, Discord or any HTTPS endpoint that accepts JSON. Save the settings before sending a test."
+msgstr "Slack, Discord или всеки HTTPS адрес, който приема JSON. Запазете настройките преди да изпратите тест."
 
+#: includes/admin-display.php:87
 msgid "Update schedule"
 msgstr "График на ъпдейтите"
 
+#: includes/admin-display.php:90
 msgid "Maintenance window"
 msgstr "Прозорец за поддръжка"
 
+#: includes/admin-display.php:93
 msgid "Only run automatic updates inside this window"
 msgstr "Автоматичните ъпдейти да се изпълняват само в този прозорец"
 
+#: includes/admin-display.php:100
 msgid "From"
 msgstr "От"
 
+#: includes/admin-display.php:106
 msgid "until"
 msgstr "до"
 
+#: includes/admin-display.php:112
 msgid "Site time."
 msgstr "Часът на сайта."
 
+#: includes/admin-display.php:117
 msgid "Release delay"
 msgstr "Забавяне на версиите"
 
+#: includes/admin-display.php:120
 msgid "days"
 msgstr "дни"
 
-msgid ""
-"Automatic updates wait until a release is this old, so a faulty release can "
-"be caught first. 0 disables the delay."
-msgstr ""
-"Автоматичните ъпдейти изчакват версията да е толкова стара, за да може "
-"дефектна версия да бъде забелязана първо. 0 изключва забавянето."
+#: includes/admin-display.php:121
+msgid "Automatic updates wait until a release is this old, so a faulty release can be caught first. 0 disables the delay."
+msgstr "Автоматичните ъпдейти изчакват версията да е толкова стара, за да може дефектна версия да бъде забелязана първо. 0 изключва забавянето."
 
+#: includes/admin-display.php:126
 msgid "Safety"
 msgstr "Безопасност"
 
+#: includes/admin-display.php:129
 msgid "Automatic rollback"
 msgstr "Автоматично връщане назад"
 
-msgid ""
-"Check the site after an update and restore the previous version if it fails"
-msgstr ""
-"Проверка на сайта след ъпдейт и възстановяване на предишната версия при "
-"неуспех"
+#: includes/admin-display.php:132
+msgid "Check the site after an update and restore the previous version if it fails"
+msgstr "Проверка на сайта след ъпдейт и възстановяване на предишната версия при неуспех"
 
+#: includes/admin-display.php:136
 msgid "Package integrity"
 msgstr "Цялост на пакетите"
 
+#: includes/admin-display.php:139
 msgid "Refuse installs and updates whose catalog entry has no SHA-256 checksum"
-msgstr ""
-"Отказване на инсталации и ъпдейти, чийто запис в каталога няма SHA-256 "
-"контролна сума"
+msgstr "Отказване на инсталации и ъпдейти, чийто запис в каталога няма SHA-256 контролна сума"
 
+#: includes/admin-display.php:140
 msgid "When the catalog publishes a checksum, packages are always verified."
-msgstr ""
-"Когато каталогът публикува контролна сума, пакетите винаги се проверяват."
+msgstr "Когато каталогът публикува контролна сума, пакетите винаги се проверяват."
 
+#: includes/admin-display.php:142
+msgid "Require a signed build attestation (GitHub Actions provenance) for every package"
+msgstr "Изискване на подписана атестация за компилация (произход от GitHub Actions) за всеки пакет"
+
+#: includes/admin-display.php:143
+msgid "Proves the package was built by the plugin's own GitHub workflow, even if a release asset and its checksum were replaced. Releases without an attestation can then no longer be installed."
+msgstr "Доказва, че пакетът е компилиран от собствения GitHub workflow на плъгина, дори ако файлът на версията и контролната му сума са подменени. Версии без атестация тогава не могат да се инсталират."
+
+#: includes/admin-display.php:151
 msgid "Before updates"
 msgstr "Преди ъпдейти"
 
+#: includes/admin-display.php:154
 msgid "Back up the plugin folder before every update"
 msgstr "Резервно копие на папката на добавката преди всеки ъпдейт"
 
+#: includes/admin-display.php:158
 msgid "Keep"
 msgstr "Пази"
 
+#: includes/admin-display.php:161
 msgid "backups per plugin, for at most"
 msgstr "резервни копия на добавка, най-много"
 
+#: includes/admin-display.php:162
 msgid "Days to keep backups"
 msgstr "Дни за съхранение на резервните копия"
 
+#: includes/admin-display.php:163 includes/admin-display.php:187
 msgid "days (0 = no age limit)"
 msgstr "дни (0 = без ограничение по възраст)"
 
+#. translators: 1: Number of backups, 2: Disk space used.
+#: includes/admin-display.php:168
 #, php-format
 msgid "Currently %1$s backup(s) using %2$s."
 msgstr "В момента: %1$s резервни копия, заемащи %2$s."
 
-#: includes/admin-display.php:175
+#: includes/admin-display.php:178
 msgid "Activity log"
 msgstr "Дневник на активността"
 
+#: includes/admin-display.php:181
 msgid "Retention"
 msgstr "Съхранение"
 
+#: includes/admin-display.php:183
 msgid "Keep the last"
 msgstr "Пази последните"
 
+#: includes/admin-display.php:185
 msgid "entries, for at most"
 msgstr "записа, най-много"
 
+#: includes/admin-display.php:186
 msgid "Days to keep log entries"
 msgstr "Дни за съхранение на записите в журнала"
 
+#: includes/admin-display.php:193
 msgid "Save settings"
 msgstr "Запазване на настройките"
 
+#: includes/admin-display.php:198
 msgid "Export and import"
 msgstr "Експорт и импорт"
 
-msgid ""
-"Move your Plugin Hub setup to another site: installed plugins, auto-update "
-"choices, version pins, MU plugins and settings. The GitHub token is never "
-"exported."
-msgstr ""
-"Пренесете настройката на Plugin Hub към друг сайт: инсталирани добавки, "
-"избори за автоматични ъпдейти, фиксирани версии, MU добавки и настройки. "
-"GitHub токенът никога не се експортира."
+#: includes/admin-display.php:199
+msgid "Move your Plugin Hub setup to another site: installed plugins, auto-update choices, version pins, MU plugins and settings. The GitHub token is never exported."
+msgstr "Пренесете настройката на Plugin Hub към друг сайт: инсталирани добавки, избори за автоматични ъпдейти, фиксирани версии, MU добавки и настройки. GitHub токенът никога не се експортира."
 
+#: includes/admin-display.php:201
 msgid "Export configuration"
 msgstr "Експорт на конфигурацията"
 
+#: includes/admin-display.php:204
 msgid "Configuration file"
 msgstr "Конфигурационен файл"
 
+#: includes/admin-display.php:206
 msgid "Import configuration"
 msgstr "Импорт на конфигурацията"
 
-#: includes/admin-display.php:212
+#: includes/admin-display.php:215
 msgid "A history of plugin changes made from Plugin Hub."
 msgstr "История на промените по плъгините, направени чрез Plugin Hub."
 
+#: includes/admin-display.php:226
 msgid "Export as CSV"
 msgstr "Експорт като CSV"
 
+#: includes/admin-display.php:232
 msgid "Search activity"
 msgstr "Търсене в активността"
 
+#. translators: 1: Number of backups, 2: Plugin backups size, 3: MU backups size, 4: Total size.
+#: includes/admin-display.php:246
 #, php-format
-msgid ""
-"%1$s backup(s) use %4$s in total (plugins: %2$s, MU plugins: %3$s). "
-"Retention is configured in Settings."
-msgstr ""
-"%1$s резервни копия заемат общо %4$s (добавки: %2$s, MU добавки: %3$s). "
-"Съхранението се настройва в Настройки."
+msgid "%1$s backup(s) use %4$s in total (plugins: %2$s, MU plugins: %3$s). Retention is configured in Settings."
+msgstr "%1$s резервни копия заемат общо %4$s (добавки: %2$s, MU добавки: %3$s). Съхранението се настройва в Настройки."
 
+#: includes/admin-display.php:258
 msgid "Search backups"
 msgstr "Търсене в резервните копия"
 
 #. translators: %s: MU plugin directory path.
-#: includes/admin-display.php:269
+#: includes/admin-display.php:272
 #, php-format
-msgid ""
-"Must-use plugins from the Open WP Club mu-plugin repository, managed in %s. "
-"Only files whose name matches a catalog file are updated."
-msgstr ""
-"Задължителни плъгини (MU) от хранилището mu-plugin на Open WP Club, "
-"управлявани в %s. Обновяват се само файлове, чието име съвпада с файл от "
-"каталога."
+msgid "Must-use plugins from the Open WP Club mu-plugin repository, managed in %s. Only files whose name matches a catalog file are updated."
+msgstr "Задължителни плъгини (MU) от хранилището mu-plugin на Open WP Club, управлявани в %s. Обновяват се само файлове, чието име съвпада с файл от каталога."
 
-#: includes/admin-display.php:276
-msgid ""
-"File modifications are disabled on this site, so MU plugins cannot be "
-"installed or updated here."
-msgstr ""
-"Промените по файловете са забранени на този сайт, затова MU плъгините не "
-"могат да се инсталират или обновяват оттук."
+#: includes/admin-display.php:279
+msgid "File modifications are disabled on this site, so MU plugins cannot be installed or updated here."
+msgstr "Промените по файловете са забранени на този сайт, затова MU плъгините не могат да се инсталират или обновяват оттук."
 
-#: includes/admin-display.php:278
-msgid ""
-"The MU plugin directory does not exist yet. It will be created on the first "
-"install if the parent directory is writable."
-msgstr ""
-"Директорията за MU плъгини още не съществува. Тя ще бъде създадена при "
-"първото инсталиране, ако родителската директория е записваема."
+#: includes/admin-display.php:281
+msgid "The MU plugin directory does not exist yet. It will be created on the first install if the parent directory is writable."
+msgstr "Директорията за MU плъгини още не съществува. Тя ще бъде създадена при първото инсталиране, ако родителската директория е записваема."
 
-#: includes/admin-display.php:280
-msgid ""
-"The MU plugin directory is not writable. Fix its permissions to install or "
-"update MU plugins."
-msgstr ""
-"Директорията за MU плъгини не е записваема. Коригирайте правата ѝ, за да "
-"инсталирате или обновявате MU плъгини."
+#: includes/admin-display.php:283
+msgid "The MU plugin directory is not writable. Fix its permissions to install or update MU plugins."
+msgstr "Директорията за MU плъгини не е записваема. Коригирайте правата ѝ, за да инсталирате или обновявате MU плъгини."
 
-#: includes/admin-display.php:284
-msgid ""
-"The MU plugin catalog could not be loaded from GitHub. Try again in a few "
-"minutes."
-msgstr ""
-"Каталогът с MU плъгини не можа да бъде зареден от GitHub. Опитайте отново "
-"след няколко минути."
+#: includes/admin-display.php:287
+msgid "The MU plugin catalog could not be loaded from GitHub. Try again in a few minutes."
+msgstr "Каталогът с MU плъгини не можа да бъде зареден от GitHub. Опитайте отново след няколко минути."
 
-msgid ""
-"This is a multisite network: MU plugins are shared by every site, and only "
-"network administrators can change them."
-msgstr ""
-"Това е мрежа от сайтове (multisite): MU добавките са общи за всички сайтове "
-"и само мрежовите администратори могат да ги променят."
+#: includes/admin-display.php:291
+msgid "This is a multisite network: MU plugins are shared by every site, and only network administrators can change them."
+msgstr "Това е мрежа от сайтове (multisite): MU добавките са общи за всички сайтове и само мрежовите администратори могат да ги променят."
 
-#: includes/admin-display.php:290
-msgid ""
-"MU plugins load automatically on every request and cannot be deactivated "
-"from the admin. Some change core behaviour, for example blocking plugin "
-"installs, comments, search or email. Read the description before installing "
-"and test on a staging site first."
-msgstr ""
-"MU плъгините се зареждат автоматично при всяка заявка и не могат да се "
-"деактивират от админа. Някои променят поведението на WordPress, например "
-"блокират инсталиране на плъгини, коментари, търсене или имейли. Прочетете "
-"описанието преди инсталиране и първо тествайте на staging сайт."
+#: includes/admin-display.php:293
+msgid "MU plugins load automatically on every request and cannot be deactivated from the admin. Some change core behaviour, for example blocking plugin installs, comments, search or email. Read the description before installing and test on a staging site first."
+msgstr "MU плъгините се зареждат автоматично при всяка заявка и не могат да се деактивират от админа. Някои променят поведението на WordPress, например блокират инсталиране на плъгини, коментари, търсене или имейли. Прочетете описанието преди инсталиране и първо тествайте на staging сайт."
 
-#: includes/admin-display.php:293 includes/admin.php:200
-#: includes/list-tables.php:402
+#: includes/admin-display.php:296 includes/admin.php:200
+#: includes/list-tables.php:405
 msgid "Installed"
 msgstr "Инсталиран"
 
-#: includes/admin-display.php:305
+#: includes/admin-display.php:308
 msgid "Available"
 msgstr "Наличен"
 
-#: includes/admin-display.php:318 includes/list-tables.php:404
+#: includes/admin-display.php:321 includes/list-tables.php:407
 msgid "Updates"
 msgstr "Обновявания"
 
-#: includes/admin-display.php:322
+#: includes/admin-display.php:325
 msgid "Update all"
 msgstr "Обнови всички"
 
-#: includes/admin-display.php:330
+#: includes/admin-display.php:333
 msgid "Search MU plugins"
 msgstr "Търсене на MU плъгини"
 
-#: includes/admin-display.php:344
+#: includes/admin-display.php:347
 msgid "Search plugins"
 msgstr "Търсене на плъгини"
 
-#: includes/admin-display.php:352
+#: includes/admin-display.php:355
 msgid "Plugin Hub settings"
 msgstr "Настройки на Plugin Hub"
 
-#: includes/admin-display.php:354
+#: includes/admin-display.php:357
 msgid "GitHub access"
 msgstr "Достъп до GitHub"
 
-#: includes/admin-display.php:357
+#: includes/admin-display.php:360 includes/admin.php:216
 msgid "Connected"
 msgstr "Свързан"
 
-#: includes/admin-display.php:357
+#: includes/admin-display.php:360
 msgid "Public API"
 msgstr "Публичен API"
 
-#: includes/admin-display.php:359
+#: includes/admin-display.php:362
 msgid "Personal access token"
 msgstr "Персонален токен за достъп"
 
-#: includes/admin-display.php:361
+#: includes/admin-display.php:364
 msgid "Managed by PLUGIN_HUB_GITHUB_TOKEN in wp-config.php."
 msgstr "Управлява се чрез PLUGIN_HUB_GITHUB_TOKEN в wp-config.php."
 
-#: includes/admin-display.php:362
+#: includes/admin-display.php:365
 msgid "Configured in wp-config.php"
 msgstr "Настроен в wp-config.php"
 
-#: includes/admin-display.php:364
+#: includes/admin-display.php:367
 msgid "Optional. Add a token for a higher GitHub API rate limit."
 msgstr "По избор. Добавете токен за по-висок лимит на GitHub API заявките."
 
-#: includes/admin-display.php:365
+#: includes/admin-display.php:368 includes/admin.php:217
 msgid "Token configured — enter a replacement"
 msgstr "Токенът е настроен — въведете нов за замяна"
 
-#: includes/admin-display.php:365
+#: includes/admin-display.php:368
 msgid "github_pat_…"
 msgstr "github_pat_…"
 
-#: includes/admin-display.php:367 includes/admin.php:215
+#: includes/admin-display.php:370 includes/admin.php:215
 msgid "Save token"
 msgstr "Запазване на токена"
 
-#: includes/admin-display.php:369
+#: includes/admin-display.php:371
 msgid "Remove"
 msgstr "Премахване"
 
 #. translators: %1$d: remaining requests, %2$d: total limit.
-#: includes/admin-display.php:379
+#: includes/admin-display.php:380
 #, php-format
 msgid "%1$d of %2$d API requests remaining"
 msgstr "Остават %1$d от %2$d API заявки"
 
 #. translators: %s: GitHub API rate-limit reset time.
-#: includes/admin-display.php:390
+#: includes/admin-display.php:391
 #, php-format
 msgid "Resets at %s."
 msgstr "Нулира се в %s."
 
-#: includes/admin-display.php:401
+#: includes/admin-display.php:402
 msgid "Catalog settings"
 msgstr "Настройки на каталога"
 
-#: includes/admin-display.php:405
+#: includes/admin-display.php:406
 msgid "Show beta plugins"
 msgstr "Показване на бета плъгини"
 
-#: includes/admin-display.php:406
+#: includes/admin-display.php:407
 msgid "Include releases below version 1.0.0."
 msgstr "Включване на версии под 1.0.0."
 
-#: includes/admin-display.php:411
+#: includes/admin-display.php:412
 msgid "Open GitHub organization"
 msgstr "Отваряне на GitHub организацията"
 
-#: includes/admin-display.php:412
+#: includes/admin-display.php:413
 msgid "Documentation"
 msgstr "Документация"
 
-#: includes/admin-display.php:413
+#: includes/admin-display.php:414
 msgid "Support"
 msgstr "Поддръжка"
 
-#: includes/admin-display.php:422
+#: includes/admin-display.php:423
 msgid "Activity history"
 msgstr "История на активността"
 
-#: includes/admin-display.php:423
+#: includes/admin-display.php:424
 msgid "Permanently remove all recorded plugin actions."
 msgstr "Безвъзвратно премахване на всички записани действия с плъгини."
 
-#: includes/admin-display.php:424
+#: includes/admin-display.php:425
 msgid "Clear activity log"
 msgstr "Изчистване на дневника"
 
-#: includes/admin-display.php:436
+#: includes/admin-display.php:437
 msgid "Close"
 msgstr "Затваряне"
 
-#: includes/admin.php:120 includes/admin.php:127 includes/admin.php:143
-#: includes/admin.php:144 includes/admin.php:758
-msgid "Plugin Hub"
-msgstr "Plugin Hub"
-
-#: includes/admin.php:199 includes/admin.php:239
+#: includes/admin.php:199 includes/admin.php:253
 msgid "Installing..."
 msgstr "Инсталиране..."
 
@@ -469,1119 +491,1691 @@ msgstr "Неуспешно изтриване"
 msgid "Saving..."
 msgstr "Запазване..."
 
-#: includes/admin.php:216
+#: includes/admin.php:218
 msgid "Processing..."
 msgstr "Обработване..."
 
-#: includes/admin.php:217
+#: includes/admin.php:219
 msgid "Done"
 msgstr "Готово"
 
-#: includes/admin.php:218
+#: includes/admin.php:220
 msgid "Failed"
 msgstr "Неуспешно"
 
-#: includes/admin.php:219
+#: includes/admin.php:221
 msgid "An error occurred. Please try again."
 msgstr "Възникна грешка. Моля, опитайте отново."
 
-#: includes/admin.php:220
+#: includes/admin.php:222
 msgid "Are you sure you want to delete this plugin?"
 msgstr "Сигурни ли сте, че искате да изтриете този плъгин?"
 
-#: includes/admin.php:221
+#: includes/admin.php:223
 msgid "Are you sure you want to delete the selected plugins?"
 msgstr "Сигурни ли сте, че искате да изтриете избраните плъгини?"
 
+#: includes/admin.php:224
 msgid "Please select an action and at least one item."
 msgstr "Моля, изберете действие и поне един елемент."
 
-#: includes/admin.php:223
-msgid ""
-"Failed to verify update. Please refresh the page and check the plugin "
-"version."
-msgstr ""
-"Обновяването не можа да бъде потвърдено. Обновете страницата и проверете "
-"версията на плъгина."
+#: includes/admin.php:225
+msgid "Failed to verify update. Please refresh the page and check the plugin version."
+msgstr "Обновяването не можа да бъде потвърдено. Обновете страницата и проверете версията на плъгина."
 
-#: includes/admin.php:224
+#: includes/admin.php:226
 msgid "Loading changelog…"
 msgstr "Зареждане на списъка с промени…"
 
-#: includes/admin.php:225
+#: includes/admin.php:227
 msgid "Changelog"
 msgstr "Списък с промени"
 
-#: includes/admin.php:226
+#: includes/admin.php:228
 msgid "No changelog available for this version."
 msgstr "За тази версия няма списък с промени."
 
-#: includes/admin.php:227 includes/list-tables.php:540
+#: includes/admin.php:229 includes/list-tables.php:566
 msgid "What's new?"
 msgstr "Какво е новото?"
 
-#: includes/admin.php:228 includes/list-tables.php:549
+#: includes/admin.php:230 includes/list-tables.php:580
 msgid "Versions"
 msgstr "Версии"
 
-#: includes/admin.php:229
+#: includes/admin.php:231
 msgid "Loading…"
 msgstr "Зареждане…"
 
 #. translators: %s: Version number.
-#: includes/admin.php:231
+#: includes/admin.php:233
 #, php-format
 msgid "Roll back to version %s?"
 msgstr "Връщане към версия %s?"
 
-#: includes/admin.php:232
+#: includes/admin.php:234
 msgid "current"
 msgstr "текуща"
 
-#: includes/admin.php:233
+#: includes/admin.php:235
+msgid "withdrawn"
+msgstr "оттеглена"
+
+#. translators: 1: Installed version, 2: Compared version.
+#: includes/admin.php:237
+#, php-format
+msgid "Files: %1$s → %2$s"
+msgstr "Файлове: %1$s → %2$s"
+
+#: includes/admin.php:238
+msgid "Downloading the release and comparing files…"
+msgstr "Изтегляне на версията и сравняване на файловете…"
+
+#. translators: 1: Added files, 2: Changed files, 3: Removed files, 4: Unchanged files.
+#: includes/admin.php:240
+#, php-format
+msgid "%1$s added, %2$s changed, %3$s removed, %4$s unchanged."
+msgstr "%1$s добавени, %2$s променени, %3$s премахнати, %4$s непроменени."
+
+#: includes/admin.php:241
+msgid "Added"
+msgstr "Добавени"
+
+#: includes/admin.php:242
+#
+msgid "Changed"
+msgstr "Променени"
+
+#: includes/admin.php:243
+#
+msgid "Removed"
+msgstr "Премахнати"
+
+#: includes/admin.php:244
+msgid "The package matched its published SHA-256 checksum."
+msgstr "Пакетът съвпада с публикуваната си SHA-256 контролна сума."
+
+#: includes/admin.php:245
+msgid "No SHA-256 checksum is published for this release; the package was not verified."
+msgstr "За тази версия няма публикувана SHA-256 контролна сума; пакетът не е проверен."
+
+#: includes/admin.php:246
+#
+msgid "The files are identical."
+msgstr "Файловете са еднакви."
+
+#: includes/admin.php:247
 msgid "Rolling back…"
 msgstr "Връщане на версия…"
 
-#: includes/admin.php:234
+#: includes/admin.php:248
 msgid "Rolled back"
 msgstr "Версията е върната"
 
-#: includes/admin.php:235
+#: includes/admin.php:249
 msgid "Rollback Failed"
 msgstr "Неуспешно връщане на версия"
 
-#: includes/admin.php:236
+#: includes/admin.php:250
 msgid "Clear the entire activity log?"
 msgstr "Да се изчисти ли целият дневник на активността?"
 
-#: includes/admin.php:237
+#: includes/admin.php:251
 msgid "Clearing…"
 msgstr "Изчистване…"
 
-#: includes/admin.php:238
+#: includes/admin.php:252
 msgid "Clear Log"
 msgstr "Изчистване на дневника"
 
-#: includes/admin.php:240
+#: includes/admin.php:254
 msgid "Restoring..."
 msgstr "Възстановяване..."
 
-#: includes/admin.php:241
-msgid ""
-"Restore the previous version of this MU plugin? Automatic updates will be "
-"switched off for it."
-msgstr ""
-"Да се възстанови ли предишната версия на този MU плъгин? Автоматичните "
-"обновявания за него ще бъдат изключени."
+#: includes/admin.php:255
+msgid "Restore the previous version of this MU plugin? Automatic updates will be switched off for it."
+msgstr "Да се възстанови ли предишната версия на този MU плъгин? Автоматичните обновявания за него ще бъдат изключени."
 
-#: includes/admin.php:242
+#: includes/admin.php:256
 msgid "Restored"
 msgstr "Възстановено"
 
-#: includes/admin.php:243
-msgid ""
-"Update all MU plugins that have a newer version? The previous version of "
-"each replaced file is kept so you can roll it back."
-msgstr ""
-"Да се обновят ли всички MU плъгини с по-нова версия? Предишната версия на "
-"всеки заменен файл се пази, за да можете да я върнете."
+#: includes/admin.php:257
+msgid "Update all MU plugins that have a newer version? The previous version of each replaced file is kept so you can roll it back."
+msgstr "Да се обновят ли всички MU плъгини с по-нова версия? Предишната версия на всеки заменен файл се пази, за да можете да я върнете."
 
-#: includes/admin.php:244
+#: includes/admin.php:258
 msgid "Install this MU plugin? MU plugins load automatically on every request."
-msgstr ""
-"Да се инсталира ли този MU плъгин? MU плъгините се зареждат автоматично при "
-"всяка заявка."
+msgstr "Да се инсталира ли този MU плъгин? MU плъгините се зареждат автоматично при всяка заявка."
 
+#: includes/admin.php:259
 msgid "Update to"
 msgstr "Ъпдейт до"
 
-#: includes/admin.php:246 includes/list-tables.php:537
+#: includes/admin.php:260 includes/list-tables.php:563
 msgid "Update now"
 msgstr "Обновяване сега"
 
+#: includes/admin.php:261
 msgid "Cancel"
 msgstr "Отказ"
 
+#. translators: %s: Plugin name.
+#: includes/admin.php:263
 #, php-format
 msgid "Update %s"
 msgstr "Ъпдейт на %s"
 
+#. translators: %s: Comma-separated plugin names.
+#: includes/admin.php:265
 #, php-format
 msgid "These active plugins depend on it: %s. Continue anyway?"
 msgstr "Тези активни добавки зависят от нея: %s. Да продължа ли въпреки това?"
 
+#: includes/admin.php:266 includes/list-tables.php:1228
 msgid "Pin"
 msgstr "Фиксиране"
 
+#: includes/admin.php:267
 msgid "No pin (follow every update)"
 msgstr "Без фиксиране (следва всеки ъпдейт)"
 
+#. translators: %s: Version number.
+#: includes/admin.php:269
 #, php-format
 msgid "Hold at %s (never update)"
 msgstr "Задържане на %s (без ъпдейт)"
 
+#. translators: %s: Version constraint such as 1.x.
+#: includes/admin.php:271
 #, php-format
 msgid "Stay on %s"
 msgstr "Оставане на %s"
 
+#: includes/admin.php:272
 msgid "Save"
 msgstr "Запазване"
 
+#: includes/admin.php:273 includes/admin.php:570
 msgid "Pin saved."
 msgstr "Фиксирането е запазено."
 
+#: includes/admin.php:274 includes/admin.php:547
 msgid "Settings saved."
 msgstr "Настройките са запазени."
 
+#: includes/admin.php:275
 msgid "Restore this backup? The current plugin files will be replaced."
-msgstr ""
-"Да се възстанови ли това резервно копие? Текущите файлове на добавката ще "
-"бъдат заменени."
+msgstr "Да се възстанови ли това резервно копие? Текущите файлове на добавката ще бъдат заменени."
 
+#: includes/admin.php:276
 msgid "Delete the selected backups?"
 msgstr "Да се изтрият ли избраните резервни копия?"
 
+#: includes/admin.php:277
 msgid "Delete the selected activity entries?"
 msgstr "Да се изтрият ли избраните записи за активност?"
 
+#: includes/admin.php:278
 msgid "Restoring…"
 msgstr "Възстановяване…"
 
+#: includes/admin.php:279
 msgid "Sending…"
 msgstr "Изпращане…"
 
+#: includes/admin.php:280
 msgid "Test sent."
 msgstr "Тестът е изпратен."
 
+#: includes/admin.php:281
 msgid "Choose a configuration file first."
 msgstr "Първо изберете конфигурационен файл."
 
+#: includes/admin.php:282
 msgid "Some plugins from this file are not installed yet."
 msgstr "Някои добавки от този файл още не са инсталирани."
 
+#: includes/admin.php:283
 msgid "Install missing"
 msgstr "Инсталиране на липсващите"
 
+#. translators: 1: Processed items, 2: Total items.
+#: includes/admin.php:285
 #, php-format
 msgid "Processing %1$s of %2$s"
 msgstr "Обработка на %1$s от %2$s"
 
+#. translators: 1: Completed items, 2: Total items.
+#: includes/admin.php:287
 #, php-format
 msgid "%1$s of %2$s completed"
 msgstr "%1$s от %2$s завършени"
 
+#: includes/admin.php:288
 msgid "skipped"
 msgstr "пропуснати"
 
-#: includes/admin.php:290
+#: includes/admin.php:304
 msgid "You do not have permission to refresh the cache."
 msgstr "Нямате права да обновявате кеша."
 
-#: includes/admin.php:315
+#: includes/admin.php:329
 msgid "Plugin list refreshed successfully."
 msgstr "Списъкът с плъгини е обновен успешно."
 
-#: includes/admin.php:394 includes/admin.php:431 includes/admin.php:449
+#: includes/admin.php:408 includes/admin.php:445 includes/admin.php:463
 msgid "You do not have permission to change this setting."
 msgstr "Нямате права да променяте тази настройка."
 
-#: includes/admin.php:398
-msgid ""
-"The GitHub token is managed in wp-config.php and cannot be changed here."
-msgstr ""
-"GitHub токенът се управлява в wp-config.php и не може да бъде променен оттук."
+#: includes/admin.php:412
+msgid "The GitHub token is managed in wp-config.php and cannot be changed here."
+msgstr "GitHub токенът се управлява в wp-config.php и не може да бъде променен оттук."
 
-#: includes/admin.php:407
+#: includes/admin.php:421
 msgid "Enter a token or use Remove Token."
 msgstr "Въведете токен или използвайте „Премахване“."
 
-#: includes/admin.php:416
+#: includes/admin.php:430
 msgid "Token removed."
 msgstr "Токенът е премахнат."
 
-#: includes/admin.php:419
+#: includes/admin.php:433
 msgid "Token saved successfully."
 msgstr "Токенът е запазен успешно."
 
-#: includes/admin.php:437
+#: includes/admin.php:451
 msgid "Setting updated successfully."
 msgstr "Настройката е обновена успешно."
 
-#: includes/admin.php:456 includes/admin.php:547 includes/api.php:1139
-#: includes/api.php:1300 includes/api.php:1371 includes/api.php:1439
-#: includes/api.php:1688 includes/api.php:1768 includes/api.php:1864
-#: includes/api.php:2026
+#: includes/admin.php:470 includes/admin.php:562
+#: includes/api/trait-github-client.php:449
+#: includes/api/trait-github-client.php:476
+#: includes/api/trait-package-diff.php:55
+#: includes/api/trait-package-integrity.php:247
+#: includes/api/trait-plugin-operations.php:52
+#: includes/api/trait-plugin-operations.php:270
+#: includes/api/trait-plugin-operations.php:323
+#: includes/api/trait-plugin-operations.php:391
+#: includes/api/trait-plugin-operations.php:632
+#: includes/api/trait-plugin-operations.php:713
+#: includes/class-job-queue.php:245 includes/class-rest.php:200
 msgid "Invalid plugin information."
 msgstr "Невалидна информация за плъгина."
 
-#: includes/admin.php:469 includes/class-mu-plugins.php:1584
+#: includes/admin.php:484 includes/class-mu-plugins.php:1586
 msgid "Setting updated."
 msgstr "Настройката е обновена."
 
-#: includes/admin.php:481 includes/api.php:2020
+#: includes/admin.php:496 includes/api/trait-github-client.php:470
+#: includes/api/trait-package-diff.php:241 includes/class-job-queue.php:248
 msgid "You do not have permission."
 msgstr "Нямате необходимите права."
 
-#: includes/admin.php:485
+#: includes/admin.php:500
 msgid "Activity log cleared."
 msgstr "Дневникът на активността е изчистен."
 
+#: includes/admin.php:513
 msgid "You do not have permission to do this."
 msgstr "Нямате право да извършите това действие."
 
+#. translators: %d: Number of backups.
+#: includes/admin.php:583
 #, php-format
 msgid "%d backup(s) deleted."
 msgstr "Изтрити резервни копия: %d."
 
+#: includes/admin.php:596
 msgid "Invalid backup."
 msgstr "Невалидно резервно копие."
 
+#: includes/admin.php:607
 msgid "The backup no longer exists."
 msgstr "Резервното копие вече не съществува."
 
+#. translators: 1: Plugin name, 2: Version number.
+#: includes/admin.php:617
 #, php-format
 msgid "%1$s restored to version %2$s."
 msgstr "%1$s е възстановена до версия %2$s."
 
+#. translators: %d: Number of log entries.
+#: includes/admin.php:630
 #, php-format
 msgid "%d entries deleted."
 msgstr "Изтрити записи: %d."
 
+#: includes/admin.php:656
 msgid "Configuration imported."
 msgstr "Конфигурацията е импортирана."
 
+#: includes/admin.php:675
 msgid "Email sent."
 msgstr "Имейлът е изпратен."
 
+#: includes/admin.php:675
 msgid "Email failed."
 msgstr "Имейлът не бе изпратен."
 
+#: includes/admin.php:680
 msgid "Webhook delivered."
 msgstr "Webhook е доставен."
 
+#: includes/admin.php:680
 msgid "Webhook failed."
 msgstr "Webhook неуспешен."
 
+#: includes/admin.php:701
 msgid "You do not have permission to export the configuration."
 msgstr "Нямате право да експортирате конфигурацията."
 
+#: includes/admin.php:722
 msgid "You do not have permission to export the activity log."
 msgstr "Нямате право да експортирате журнала с активност."
 
+#. translators: %d: Number of installed plugins.
+#: includes/admin.php:810
 #, php-format
 msgid "%d Open WP Club plugin installed."
 msgid_plural "%d Open WP Club plugins installed."
 msgstr[0] "Инсталирана е %d добавка на Open WP Club."
 msgstr[1] "Инсталирани са %d добавки на Open WP Club."
 
+#: includes/admin.php:817
 msgid "Everything is up to date."
 msgstr "Всичко е актуално."
 
-#: includes/admin.php:803
+#: includes/admin.php:819
 msgid "Updates available"
 msgstr "Налични обновявания"
 
+#. translators: %d: Number of MU plugin updates.
+#: includes/admin.php:825
 #, php-format
 msgid "%d MU plugin update"
 msgid_plural "%d MU plugin updates"
 msgstr[0] "%d ъпдейт на MU добавка"
 msgstr[1] "%d ъпдейта на MU добавки"
 
+#: includes/admin.php:832
 msgid "Recent activity"
 msgstr "Скорошна активност"
 
-msgid "Open Plugin Hub"
-msgstr "Отваряне на Plugin Hub"
+#: includes/api/trait-activity-log.php:43
+msgid "WordPress Cron"
+msgstr "WordPress Cron"
 
-#: includes/api.php:627
+#: includes/api/trait-catalog.php:408
 msgid "No changelog is available."
 msgstr "Няма наличен списък с промени."
 
-msgid "Invalid version pin."
-msgstr "Невалидно фиксиране на версия."
+#: includes/api/trait-core-updates.php:102
+msgid "Auto-updates on in Plugin Hub"
+msgstr "Автоматичните обновявания са включени в Plugin Hub"
 
-msgid ""
-"This release has no published SHA-256 checksum, and checksum verification is "
-"required in the Plugin Hub settings."
-msgstr ""
-"Тази версия няма публикувана SHA-256 контролна сума, а настройките на Plugin "
-"Hub изискват проверка на контролна сума."
+#: includes/api/trait-core-updates.php:102
+msgid "Auto-updates off in Plugin Hub"
+msgstr "Автоматичните обновявания са изключени в Plugin Hub"
 
-msgid ""
-"The downloaded package does not match the SHA-256 checksum published in the "
-"catalog. The installation was cancelled."
-msgstr ""
-"Изтегленият пакет не съвпада със SHA-256 контролната сума от каталога. "
-"Инсталацията беше отменена."
+#: includes/api/trait-core-updates.php:135
+#: includes/api/trait-package-integrity.php:48
+msgid "This release has no published SHA-256 checksum, and checksum verification is required in the Plugin Hub settings."
+msgstr "Тази версия няма публикувана SHA-256 контролна сума, а настройките на Plugin Hub изискват проверка на контролна сума."
 
-#: includes/api.php:1144
-msgid "The requested plugin version is not in the trusted catalog."
-msgstr "Заявената версия на плъгина не е в доверения каталог."
+#: includes/api/trait-github-client.php:441
+msgid "You do not have permission to view changelogs."
+msgstr "Нямате права да преглеждате списъци с промени."
 
-#: includes/api.php:1148
-msgid "The plugin is already installed."
-msgstr "Плъгинът вече е инсталиран."
+#: includes/api/trait-github-client.php:458
+msgid "Unable to fetch changelog."
+msgstr "Списъкът с промени не може да бъде зареден."
 
-#. translators: %1$s: Repository name, %2$s: Version number
-#: includes/api.php:1155
-#, php-format
-msgid ""
-"Unable to fetch download URL for %1$s v%2$s. Please check the error log for "
-"more details."
-msgstr ""
-"Адресът за изтегляне на %1$s v%2$s не може да бъде получен. Проверете "
-"дневника за грешки за повече подробности."
+#: includes/api/trait-github-client.php:481
+msgid "The requested plugin is not available for rollback."
+msgstr "Заявената версия на плъгина не е налична за възстановяване."
 
-#: includes/api.php:1159
-msgid "Invalid download URL."
-msgstr "Невалиден адрес за изтегляне."
+#: includes/api/trait-github-client.php:487
+#: includes/api/trait-github-client.php:492
+msgid "Unable to fetch releases."
+msgstr "Версиите не могат да бъдат заредени."
 
-#: includes/api.php:1181
-msgid "Installation failed. Please check the error log for more details."
-msgstr ""
-"Инсталирането е неуспешно. Проверете дневника за грешки за повече "
-"подробности."
-
-#: includes/api.php:1186
-msgid "Plugin installed but file path could not be determined."
-msgstr "Плъгинът е инсталиран, но пътят до файла не можа да бъде определен."
-
-#: includes/api.php:1193
-msgid ""
-"Plugin installation completed but the installed version could not be "
-"verified."
-msgstr ""
-"Инсталирането приключи, но инсталираната версия не можа да бъде потвърдена."
-
-#: includes/api.php:1215
-msgid "You do not have permission to install plugins."
-msgstr "Нямате права да инсталирате плъгини."
-
-#: includes/api.php:1226
-msgid "Plugin installed successfully."
-msgstr "Плъгинът е инсталиран успешно."
-
-#: includes/api.php:1256
-msgid "The downloaded plugin package could not be prepared."
-msgstr "Изтегленият пакет на плъгина не можа да бъде подготвен."
-
-msgid "You do not have permission to manage network plugins."
-msgstr "Нямате право да управлявате мрежовите добавки."
-
-#: includes/api.php:1305 includes/api.php:1376 includes/api.php:1453
-#: includes/api.php:1629 includes/api.php:1693
+#: includes/api/trait-package-diff.php:61
+#: includes/api/trait-package-diff.php:153
+#: includes/api/trait-plugin-operations.php:275
+#: includes/api/trait-plugin-operations.php:328
+#: includes/api/trait-plugin-operations.php:405
+#: includes/api/trait-plugin-operations.php:516
+#: includes/api/trait-plugin-operations.php:571
+#: includes/api/trait-plugin-operations.php:637
 msgid "Plugin not found."
 msgstr "Плъгинът не е намерен."
 
-#: includes/api.php:1329
+#. translators: %1$s: Repository name, %2$s: Version number
+#: includes/api/trait-package-diff.php:79
+#: includes/api/trait-plugin-operations.php:73
+#, php-format
+msgid "Unable to fetch download URL for %1$s v%2$s. Please check the error log for more details."
+msgstr "Адресът за изтегляне на %1$s v%2$s не може да бъде получен. Проверете дневника за грешки за повече подробности."
+
+#: includes/api/trait-package-diff.php:165
+#: includes/api/trait-package-diff.php:215
+#
+msgid "The plugin has too many files to compare."
+msgstr "Плъгинът има твърде много файлове за сравнение."
+
+#: includes/api/trait-package-diff.php:187
+msgid "Comparing files needs the PHP zip extension."
+msgstr "Сравняването на файлове изисква PHP разширението zip."
+
+#: includes/api/trait-package-diff.php:192
+#
+msgid "The release package could not be read."
+msgstr "Пакетът на версията не можа да бъде прочетен."
+
+#: includes/api/trait-package-integrity.php:222
+msgid "The downloaded package does not match the SHA-256 checksum published in the catalog. The installation was cancelled."
+msgstr "Изтегленият пакет не съвпада със SHA-256 контролната сума от каталога. Инсталацията беше отменена."
+
+#. translators: %s: Why the attestation was refused.
+#: includes/api/trait-package-integrity.php:230
+#, php-format
+msgid "The package has no valid build attestation, which the Plugin Hub settings require. %s"
+msgstr "Пакетът няма валидна атестация за компилация, каквато изискват настройките на Plugin Hub. %s"
+
+#: includes/api/trait-package-integrity.php:257
+#
+msgid "GitHub did not return the build attestations."
+msgstr "GitHub не върна атестациите за компилация."
+
+#: includes/api/trait-package-integrity.php:263
+#: includes/api/trait-package-integrity.php:267
+msgid "No build attestation was published for this package."
+msgstr "За този пакет не е публикувана атестация за компилация."
+
+#: includes/api/trait-plugin-operations.php:57
+msgid "The requested plugin version is not in the trusted catalog."
+msgstr "Заявената версия на плъгина не е в доверения каталог."
+
+#: includes/api/trait-plugin-operations.php:61
+msgid "The plugin is already installed."
+msgstr "Плъгинът вече е инсталиран."
+
+#: includes/api/trait-plugin-operations.php:77
+msgid "Invalid download URL."
+msgstr "Невалиден адрес за изтегляне."
+
+#: includes/api/trait-plugin-operations.php:101
+msgid "Installation failed. Please check the error log for more details."
+msgstr "Инсталирането е неуспешно. Проверете дневника за грешки за повече подробности."
+
+#: includes/api/trait-plugin-operations.php:106
+msgid "Plugin installed but file path could not be determined."
+msgstr "Плъгинът е инсталиран, но пътят до файла не можа да бъде определен."
+
+#: includes/api/trait-plugin-operations.php:113
+msgid "Plugin installation completed but the installed version could not be verified."
+msgstr "Инсталирането приключи, но инсталираната версия не можа да бъде потвърдена."
+
+#. translators: %s: Version number.
+#: includes/api/trait-plugin-operations.php:142
+#, php-format
+msgid "Version %s was withdrawn from the catalog and cannot be installed."
+msgstr "Версия %s е оттеглена от каталога и не може да бъде инсталирана."
+
+#. translators: %s: Requirements this site does not meet.
+#: includes/api/trait-plugin-operations.php:150
+#, php-format
+msgid "This version is not compatible with this site. %s"
+msgstr "Тази версия не е съвместима с този сайт. %s"
+
+#: includes/api/trait-plugin-operations.php:166
+msgid "You do not have permission to install plugins."
+msgstr "Нямате права да инсталирате плъгини."
+
+#: includes/api/trait-plugin-operations.php:179
+msgid "Plugin installed successfully."
+msgstr "Плъгинът е инсталиран успешно."
+
+#: includes/api/trait-plugin-operations.php:194
+msgid "This operation is already running in the background."
+msgstr "Тази операция вече се изпълнява във фонов режим."
+
+#: includes/api/trait-plugin-operations.php:226
+msgid "The downloaded plugin package could not be prepared."
+msgstr "Изтегленият пакет на плъгина не можа да бъде подготвен."
+
+#: includes/api/trait-plugin-operations.php:243
+msgid "You do not have permission to manage network plugins."
+msgstr "Нямате право да управлявате мрежовите добавки."
+
+#: includes/api/trait-plugin-operations.php:299
 msgid "You do not have permission to activate plugins."
 msgstr "Нямате права да активирате плъгини."
 
-#: includes/api.php:1339
+#: includes/api/trait-plugin-operations.php:309
 msgid "Plugin activated successfully."
 msgstr "Плъгинът е активиран успешно."
 
-#: includes/api.php:1382
+#: includes/api/trait-plugin-operations.php:334
 msgid "Network-active plugins must be managed from Network Admin."
-msgstr ""
-"Активните за мрежата плъгини трябва да се управляват от администрацията на "
-"мрежата."
+msgstr "Активните за мрежата плъгини трябва да се управляват от администрацията на мрежата."
 
+#. translators: %s: Comma-separated plugin names.
+#: includes/api/trait-plugin-operations.php:341
+#: includes/api/trait-plugin-operations.php:648
 #, php-format
 msgid "These active plugins require this plugin: %s"
 msgstr "Тези активни добавки изискват тази добавка: %s"
 
-#: includes/api.php:1409
+#: includes/api/trait-plugin-operations.php:361
 msgid "You do not have permission to deactivate plugins."
 msgstr "Нямате права да деактивирате плъгини."
 
-#: includes/api.php:1419
+#: includes/api/trait-plugin-operations.php:371
 msgid "Plugin deactivated successfully."
 msgstr "Плъгинът е деактивиран успешно."
 
-#: includes/api.php:1444
+#: includes/api/trait-plugin-operations.php:396
 msgid "The requested plugin is not in the trusted catalog."
 msgstr "Заявеният плъгин не е в доверения каталог."
 
-#: includes/api.php:1448
-msgid ""
-"The requested update is no longer current. Refresh the plugin list and try "
-"again."
-msgstr ""
-"Заявеното обновяване вече не е актуално. Обновете списъка с плъгини и "
-"опитайте отново."
+#: includes/api/trait-plugin-operations.php:400
+msgid "The requested update is no longer current. Refresh the plugin list and try again."
+msgstr "Заявеното обновяване вече не е актуално. Обновете списъка с плъгини и опитайте отново."
 
-#: includes/api.php:1456
+#: includes/api/trait-plugin-operations.php:408 includes/class-rest.php:180
 msgid "The installed plugin is already at this version or newer."
 msgstr "Инсталираният плъгин вече е с тази или по-нова версия."
 
-#: includes/api.php:1459
+#: includes/api/trait-plugin-operations.php:411
 msgid "The selected version is already installed."
 msgstr "Избраната версия вече е инсталирана."
 
-#: includes/api.php:1462
+#: includes/api/trait-plugin-operations.php:414
 msgid "Rollback only supports installing an older version. Use Update instead."
-msgstr ""
-"Връщането поддържа само инсталиране на по-стара версия. Използвайте "
-"Обновяване."
+msgstr "Връщането поддържа само инсталиране на по-стара версия. Използвайте Обновяване."
 
+#. translators: %s: Version pin.
+#: includes/api/trait-plugin-operations.php:424
 #, php-format
 msgid "This plugin is pinned to %s. Remove the pin to update."
-msgstr ""
-"Тази добавка е фиксирана на %s. Премахнете фиксирането, за да я обновите."
+msgstr "Тази добавка е фиксирана на %s. Премахнете фиксирането, за да я обновите."
 
-#: includes/api.php:1489
+#: includes/api/trait-plugin-operations.php:447
 msgid "Update failed. Please check the error log for more details."
-msgstr ""
-"Обновяването е неуспешно. Проверете дневника за грешки за повече подробности."
+msgstr "Обновяването е неуспешно. Проверете дневника за грешки за повече подробности."
 
-#: includes/api.php:1495
-msgid ""
-"Update reported success but version mismatch. Please check the error log for "
-"more details."
-msgstr ""
-"Обновяването е отчетено като успешно, но версията не съвпада. Проверете "
-"дневника за грешки за повече подробности."
+#: includes/api/trait-plugin-operations.php:453
+msgid "Update reported success but version mismatch. Please check the error log for more details."
+msgstr "Обновяването е отчетено като успешно, но версията не съвпада. Проверете дневника за грешки за повече подробности."
 
+#. translators: 1: Plugin name, 2: Failed version, 3: Restored version.
+#: includes/api/trait-plugin-operations.php:473
 #, php-format
-msgid ""
-"The site failed its health check after updating %1$s to %2$s, so version "
-"%3$s was restored automatically."
-msgstr ""
-"Сайтът не премина проверката за състояние след ъпдейта на %1$s до %2$s, "
-"затова версия %3$s беше възстановена автоматично."
+msgid "The site failed its health check after updating %1$s to %2$s, so version %3$s was restored automatically."
+msgstr "Сайтът не премина проверката за състояние след ъпдейта на %1$s до %2$s, затова версия %3$s беше възстановена автоматично."
 
+#: includes/api/trait-plugin-operations.php:476
 msgid "the previous version (restore failed, check the site)"
 msgstr "предишната версия (възстановяването не успя, проверете сайта)"
 
-#: includes/api.php:1598
+#. translators: 1: Version number, 2: Error message.
+#: includes/api/trait-plugin-operations.php:492
+#, php-format
+msgid "Version %1$s was installed, but the plugin could not be activated again: %2$s"
+msgstr "Версия %1$s беше инсталирана, но плъгинът не можа да бъде активиран отново: %2$s"
+
+#: includes/api/trait-plugin-operations.php:538
 msgid "You do not have permission to update plugins."
 msgstr "Нямате права да обновявате плъгини."
 
 #. translators: %s: Version number
-#: includes/api.php:1611
+#: includes/api/trait-plugin-operations.php:553
 #, php-format
 msgid "Plugin updated successfully to version %s"
 msgstr "Плъгинът е обновен успешно до версия %s"
 
-#: includes/api.php:1634
+#: includes/api/trait-plugin-operations.php:576
 msgid "Unable to fetch a trusted download URL for this release."
 msgstr "Не може да бъде получен доверен адрес за изтегляне на тази версия."
 
-#: includes/api.php:1697
+#: includes/api/trait-plugin-operations.php:641
 msgid "Please deactivate the plugin before deleting."
 msgstr "Деактивирайте плъгина, преди да го изтриете."
 
-#: includes/api.php:1727
+#: includes/api/trait-plugin-operations.php:672
 msgid "Failed to delete the plugin."
 msgstr "Плъгинът не можа да бъде изтрит."
 
-#: includes/api.php:1739
+#: includes/api/trait-plugin-operations.php:684
 msgid "You do not have permission to delete plugins."
 msgstr "Нямате права да изтривате плъгини."
 
-#: includes/api.php:1749
+#: includes/api/trait-plugin-operations.php:694
 msgid "Plugin deleted successfully."
 msgstr "Плъгинът е изтрит успешно."
 
-#: includes/api.php:1761
+#: includes/api/trait-plugin-operations.php:706
 msgid "You do not have permission to verify plugin updates."
 msgstr "Нямате права да потвърждавате обновявания на плъгини."
 
 #. translators: %s: Plugin version
-#: includes/api.php:1775
+#: includes/api/trait-plugin-operations.php:720
 #, php-format
 msgid "Plugin version verified: %s"
 msgstr "Версията на плъгина е потвърдена: %s"
 
 #. translators: %1$s: Expected version, %2$s: Found version
-#: includes/api.php:1779
+#: includes/api/trait-plugin-operations.php:724
 #, php-format
 msgid "Plugin version mismatch. Expected: %1$s, Found: %2$s"
 msgstr "Версията на плъгина не съвпада. Очаквана: %1$s, намерена: %2$s"
 
-#: includes/api.php:1856
-msgid "You do not have permission to view changelogs."
-msgstr "Нямате права да преглеждате списъци с промени."
-
-#: includes/api.php:1873
-msgid "Unable to fetch changelog."
-msgstr "Списъкът с промени не може да бъде зареден."
-
-#: includes/api.php:1896
-msgid "WordPress Cron"
-msgstr "WordPress Cron"
-
-#: includes/api.php:2030
-msgid "The requested plugin is not available for rollback."
-msgstr "Заявената версия на плъгина не е налична за възстановяване."
-
-#: includes/api.php:2043 includes/api.php:2048
-msgid "Unable to fetch releases."
-msgstr "Версиите не могат да бъдат заредени."
-
+#. translators: %d: Number of days.
+#: includes/api/trait-scheduled-updates.php:96
 #, php-format
 msgid "waiting %d day after release"
 msgid_plural "waiting %d days after release"
 msgstr[0] "изчакване %d ден след излизането"
 msgstr[1] "изчакване %d дни след излизането"
 
+#: includes/api/trait-scheduled-updates.php:106
 msgid "rolled back after a failed health check"
 msgstr "върната назад след неуспешна проверка за състояние"
 
 #. translators: %s: site name
-#: includes/api.php:2204
+#: includes/api/trait-scheduled-updates.php:172
 #, php-format
 msgid "[%s] Plugin Hub Update Report"
 msgstr "[%s] Отчет за обновяванията от Plugin Hub"
 
-#: includes/api.php:2209
+#: includes/api/trait-scheduled-updates.php:177
+msgid "Needs your attention:"
+msgstr "Изисква вниманието ви:"
+
+#: includes/api/trait-scheduled-updates.php:185
 msgid "The following plugins were automatically updated:"
 msgstr "Следните плъгини бяха обновени автоматично:"
 
-msgid ""
-"The automatic update of the following plugins failed. Update them manually "
-"from Plugin Hub:"
-msgstr ""
-"Автоматичният ъпдейт на следните добавки се провали. Обновете ги ръчно от "
-"Plugin Hub:"
+#: includes/api/trait-scheduled-updates.php:193
+msgid "The automatic update of the following plugins failed. Update them manually from Plugin Hub:"
+msgstr "Автоматичният ъпдейт на следните добавки се провали. Обновете ги ръчно от Plugin Hub:"
 
-#: includes/api.php:2225
+#: includes/api/trait-scheduled-updates.php:201
 msgid "The following plugins have updates available:"
 msgstr "За следните плъгини има налични обновявания:"
 
 #. translators: %s: Plugin Hub admin URL
-#: includes/api.php:2233
+#: includes/api/trait-scheduled-updates.php:209
 #, php-format
 msgid "Manage your plugins: %s"
 msgstr "Управление на плъгините: %s"
 
+#: includes/api/trait-update-policy.php:62
+msgid "Invalid version pin."
+msgstr "Невалидно фиксиране на версия."
+
+#. translators: 1: New version number, 2: Version pin.
+#: includes/api/trait-update-policy.php:133
+#, php-format
+msgid "Update to %1$s is blocked by the pin %2$s."
+msgstr "Обновяването до %1$s е блокирано от фиксирането %2$s."
+
+#. translators: %s: Version number.
+#: includes/api/trait-update-policy.php:138
+#, php-format
+msgid "Version %s was withdrawn from the catalog."
+msgstr "Версия %s е оттеглена от каталога."
+
+#. translators: 1: New version number, 2: Requirements this site does not meet.
+#: includes/api/trait-update-policy.php:144
+#, php-format
+msgid "Update to %1$s is not compatible with this site: %2$s"
+msgstr "Обновяването до %1$s не е съвместимо с този сайт: %2$s"
+
+#. translators: %s: New version number.
+#: includes/api/trait-update-policy.php:150
+#, php-format
+msgid "Update to %s failed its health check earlier and is not offered again."
+msgstr "Обновяването до %s не премина проверката на сайта по-рано и не се предлага отново."
+
+#. translators: 1: Required WordPress version, 2: Installed WordPress version.
+#: includes/api/trait-update-policy.php:188
+#, php-format
+msgid "It requires WordPress %1$s; this site runs %2$s."
+msgstr "Изисква WordPress %1$s; сайтът използва %2$s."
+
+#. translators: 1: Required PHP version, 2: Installed PHP version.
+#: includes/api/trait-update-policy.php:192
+#, php-format
+msgid "It requires PHP %1$s; this site runs %2$s."
+msgstr "Изисква PHP %1$s; сайтът използва %2$s."
+
+#. translators: %s: Version number.
+#: includes/api/trait-update-policy.php:253
+#, php-format
+msgid "Update to %s."
+msgstr "Обновете до %s."
+
+#: includes/api/trait-update-policy.php:255 includes/list-tables.php:651
+#
+msgid "Roll back to an earlier version or deactivate the plugin."
+msgstr "Върнете по-стара версия или деактивирайте плъгина."
+
+#. translators: 1: Plugin name, 2: Version number.
+#: includes/api/trait-update-policy.php:265
+#, php-format
+msgid "%1$s %2$s was withdrawn by its developers."
+msgstr "%1$s %2$s е оттеглена от разработчиците."
+
+#. translators: %s: Plugin name.
+#: includes/api/trait-update-policy.php:275
+#, php-format
+msgid "%s is no longer maintained."
+msgstr "%s вече не се поддържа."
+
+#. translators: %s: Repository name of the replacement plugin.
+#: includes/api/trait-update-policy.php:281 includes/list-tables.php:609
+#, php-format
+msgid "Its replacement is %s."
+msgstr "Заместникът му е %s."
+
+#: includes/class-attestation.php:211
+msgid "Checking build attestations needs the PHP OpenSSL extension."
+msgstr "Проверката на атестации за компилация изисква PHP разширението OpenSSL."
+
+#: includes/class-attestation.php:217
+msgid "The attestation is not a Sigstore bundle."
+msgstr "Атестацията не е Sigstore пакет."
+
+#: includes/class-attestation.php:223
+msgid "The attestation has no signed in-toto statement."
+msgstr "Атестацията няма подписано in-toto твърдение."
+
+#: includes/class-attestation.php:228
+msgid "The attestation is not SLSA build provenance."
+msgstr "Атестацията не е SLSA произход на компилация."
+
+#: includes/class-attestation.php:238
+msgid "The attestation does not cover this package."
+msgstr "Атестацията не се отнася за този пакет."
+
+#: includes/class-attestation.php:247
+msgid "The attestation has no readable signing certificate."
+msgstr "Атестацията няма четим сертификат за подпис."
+
+#: includes/class-attestation.php:258
+msgid "The signing certificate was not issued by Sigstore."
+msgstr "Сертификатът за подпис не е издаден от Sigstore."
+
+#: includes/class-attestation.php:267
+msgid "The package was not signed by a GitHub Actions workflow."
+msgstr "Пакетът не е подписан от GitHub Actions workflow."
+
+#. translators: 1: Repository the package was built from, 2: Expected repository.
+#: includes/class-attestation.php:271
+#, php-format
+msgid "The package was built from %1$s, not %2$s."
+msgstr "Пакетът е компилиран от %1$s, а не от %2$s."
+
+#: includes/class-attestation.php:279
+msgid "The attestation signature is invalid."
+msgstr "Подписът на атестацията е невалиден."
+
+#: includes/class-attestation.php:286
+msgid "The attestation has no signed transparency log timestamp that Plugin Hub can check."
+msgstr "Атестацията няма подписан времеви печат от публичния регистър, който Plugin Hub може да провери."
+
+#: includes/class-attestation.php:290
+msgid "The attestation was logged in an unknown transparency log."
+msgstr "Атестацията е записана в непознат публичен регистър."
+
+#: includes/class-attestation.php:303
+msgid "The transparency log timestamp is invalid."
+msgstr "Времевият печат от публичния регистър е невалиден."
+
+#: includes/class-attestation.php:306
+msgid "The package was signed outside the validity of its certificate."
+msgstr "Пакетът е подписан извън срока на валидност на сертификата си."
+
+#: includes/class-attestation.php:314
+msgid "The transparency log entry does not match the attestation."
+msgstr "Записът в публичния регистър не съответства на атестацията."
+
+#: includes/class-backups.php:137
 msgid "Invalid plugin for backup."
 msgstr "Невалидна добавка за резервно копие."
 
+#: includes/class-backups.php:142
 msgid "The plugin directory does not exist."
 msgstr "Папката на добавката не съществува."
 
+#: includes/class-backups.php:147
 msgid "The backup directory could not be created."
 msgstr "Папката за резервни копия не можа да бъде създадена."
 
+#: includes/class-backups.php:160
 msgid "The backup archive could not be created."
 msgstr "Архивът с резервното копие не можа да бъде създаден."
 
+#: includes/class-backups.php:182
 msgid "The backup archive could not be written."
 msgstr "Архивът с резервното копие не можа да бъде записан."
 
+#: includes/class-backups.php:292
 msgid "The backup was not found."
 msgstr "Резервното копие не е намерено."
 
+#: includes/class-backups.php:295
 msgid "The PHP zip extension is required to restore backups."
 msgstr "За възстановяване на резервни копия е нужно PHP разширението zip."
 
+#: includes/class-backups.php:301
 msgid "The backup archive is damaged."
 msgstr "Архивът с резервното копие е повреден."
 
+#: includes/class-backups.php:307
 msgid "The backup archive contains unexpected paths."
 msgstr "Архивът с резервното копие съдържа неочаквани пътища."
 
+#: includes/class-backups.php:318
 msgid "The filesystem could not be initialised."
 msgstr "Файловата система не можа да бъде инициализирана."
 
+#: includes/class-backups.php:328
 msgid "The current plugin directory could not be moved aside."
 msgstr "Текущата папка на добавката не можа да бъде преместена настрана."
 
+#: includes/class-backups.php:335
 msgid "The backup did not contain the plugin directory."
 msgstr "Резервното копие не съдържа папката на добавката."
 
+#: includes/class-config.php:111
 msgid "The configuration file is empty or too large."
 msgstr "Конфигурационният файл е празен или твърде голям."
 
+#: includes/class-config.php:116
 msgid "This is not a Plugin Hub configuration file."
 msgstr "Това не е конфигурационен файл на Plugin Hub."
 
-#: includes/class-mu-plugins.php:573
+#: includes/class-mu-plugins.php:564
 msgid "Invalid MU plugin path."
 msgstr "Невалиден път на MU плъгин."
 
-#: includes/class-mu-plugins.php:588
+#: includes/class-mu-plugins.php:579
 msgid "Could not download the MU plugin from GitHub."
 msgstr "MU плъгинът не можа да бъде изтеглен от GitHub."
 
-#: includes/class-mu-plugins.php:593
+#: includes/class-mu-plugins.php:584
 msgid "GitHub did not return the MU plugin file."
 msgstr "GitHub не върна файла на MU плъгина."
 
-#: includes/class-mu-plugins.php:598
-msgid ""
-"The MU plugin changed on GitHub while downloading. Refresh the catalog and "
-"try again."
-msgstr ""
-"MU плъгинът е променен в GitHub по време на изтеглянето. Обновете каталога и "
-"опитайте отново."
+#: includes/class-mu-plugins.php:589
+msgid "The MU plugin changed on GitHub while downloading. Refresh the catalog and try again."
+msgstr "MU плъгинът е променен в GitHub по време на изтеглянето. Обновете каталога и опитайте отново."
 
-#: includes/class-mu-plugins.php:1027
+#: includes/class-mu-plugins.php:1029
 msgid "The MU plugin directory does not exist and could not be created."
 msgstr "Директорията за MU плъгини не съществува и не можа да бъде създадена."
 
 #. translators: %s: directory path.
-#: includes/class-mu-plugins.php:1031
+#: includes/class-mu-plugins.php:1033
 #, php-format
 msgid "The directory %s is not writable."
 msgstr "Директорията %s не е записваема."
 
 #. translators: %s: file path.
-#: includes/class-mu-plugins.php:1035
+#: includes/class-mu-plugins.php:1037
 #, php-format
 msgid "The file %s is not writable."
 msgstr "Файлът %s не е записваем."
 
-#: includes/class-mu-plugins.php:1045
+#: includes/class-mu-plugins.php:1047
 msgid "Could not write the MU plugin file."
 msgstr "Файлът на MU плъгина не можа да бъде записан."
 
-#: includes/class-mu-plugins.php:1051
+#: includes/class-mu-plugins.php:1053
 msgid "Could not back up the existing MU plugin file."
-msgstr ""
-"Не можа да се направи резервно копие на съществуващия файл на MU плъгина."
+msgstr "Не можа да се направи резервно копие на съществуващия файл на MU плъгина."
 
-#: includes/class-mu-plugins.php:1056
+#: includes/class-mu-plugins.php:1058
 msgid "Could not replace the MU plugin file."
 msgstr "Файлът на MU плъгина не можа да бъде заменен."
 
-#: includes/class-mu-plugins.php:1066
-msgid ""
-"The written MU plugin file did not match the download and was rolled back."
-msgstr ""
-"Записаният файл на MU плъгина не съвпада с изтегления и промяната беше "
-"върната."
+#: includes/class-mu-plugins.php:1068
+msgid "The written MU plugin file did not match the download and was rolled back."
+msgstr "Записаният файл на MU плъгина не съвпада с изтегления и промяната беше върната."
 
-#: includes/class-mu-plugins.php:1103
+#: includes/class-mu-plugins.php:1105
 msgid "The downloaded file is not a PHP file."
 msgstr "Изтегленият файл не е PHP файл."
 
-#: includes/class-mu-plugins.php:1104
+#: includes/class-mu-plugins.php:1106
 msgid "The downloaded file has no Plugin Name header."
 msgstr "Изтегленият файл няма заглавие Plugin Name."
 
-#: includes/class-mu-plugins.php:1105
+#: includes/class-mu-plugins.php:1107
 msgid "The downloaded file has no valid Version header."
 msgstr "Изтегленият файл няма валидно заглавие Version."
 
-#: includes/class-mu-plugins.php:1106
+#: includes/class-mu-plugins.php:1108
 msgid "The downloaded file has a PHP syntax error and was not installed."
 msgstr "Изтегленият файл съдържа PHP синтактична грешка и не беше инсталиран."
 
-#: includes/class-mu-plugins.php:1113
+#: includes/class-mu-plugins.php:1115
 msgid "The installed MU plugin is already at this version or newer."
 msgstr "Инсталираният MU плъгин вече е в тази версия или по-нова."
 
-#: includes/class-mu-plugins.php:1143
+#: includes/class-mu-plugins.php:1145
 msgid "This MU plugin needs 000-helpers.php, which is not in the catalog."
 msgstr "Този MU плъгин се нуждае от 000-helpers.php, който не е в каталога."
 
 #. translators: %s: error message.
-#: includes/class-mu-plugins.php:1164
+#: includes/class-mu-plugins.php:1166
 #, php-format
 msgid "Could not install the shared helpers: %s"
 msgstr "Споделените помощни функции не можаха да бъдат инсталирани: %s"
 
-#: includes/class-mu-plugins.php:1181
+#: includes/class-mu-plugins.php:1183
 msgid "Another MU plugin operation is in progress. Try again in a moment."
-msgstr ""
-"В момента тече друга операция с MU плъгини. Опитайте отново след малко."
+msgstr "В момента тече друга операция с MU плъгини. Опитайте отново след малко."
 
-#: includes/class-mu-plugins.php:1200 includes/class-mu-plugins.php:1234
-#: includes/class-mu-plugins.php:1286 includes/class-mu-plugins.php:1343
-#: includes/class-mu-plugins.php:1465
+#: includes/class-mu-plugins.php:1202 includes/class-mu-plugins.php:1236
+#: includes/class-mu-plugins.php:1288 includes/class-mu-plugins.php:1345
+#: includes/class-mu-plugins.php:1467
 msgid "File modifications are disabled on this site."
 msgstr "Промените по файловете са забранени на този сайт."
 
-#: includes/class-mu-plugins.php:1207 includes/class-mu-plugins.php:1254
-#: includes/class-mu-plugins.php:1293 includes/class-mu-plugins.php:1570
+#: includes/class-mu-plugins.php:1209 includes/class-mu-plugins.php:1256
+#: includes/class-mu-plugins.php:1295 includes/class-mu-plugins.php:1572
 msgid "The requested MU plugin is not in the trusted catalog."
 msgstr "Заявеният MU плъгин не е в доверения каталог."
 
-#: includes/class-mu-plugins.php:1210
+#: includes/class-mu-plugins.php:1212
 msgid "This MU plugin is already installed."
 msgstr "Този MU плъгин вече е инсталиран."
 
-#: includes/class-mu-plugins.php:1259 includes/class-mu-plugins.php:1303
+#: includes/class-mu-plugins.php:1261 includes/class-mu-plugins.php:1305
 msgid "This MU plugin is not installed."
 msgstr "Този MU плъгин не е инсталиран."
 
-#: includes/class-mu-plugins.php:1262
+#: includes/class-mu-plugins.php:1264
 msgid "The installed MU plugin is already up to date."
 msgstr "Инсталираният MU плъгин вече е актуален."
 
-msgid ""
-"The shared helpers file cannot be rolled back because other MU plugins may "
-"depend on it."
-msgstr ""
-"Споделеният файл с помощни функции не може да бъде върнат назад, защото "
-"други MU добавки може да зависят от него."
+#: includes/class-mu-plugins.php:1300
+msgid "The shared helpers file cannot be rolled back because other MU plugins may depend on it."
+msgstr "Споделеният файл с помощни функции не може да бъде върнат назад, защото други MU добавки може да зависят от него."
 
-#: includes/class-mu-plugins.php:1308
+#: includes/class-mu-plugins.php:1310
 msgid "There is no previous version to restore."
 msgstr "Няма предишна версия за възстановяване."
 
-#: includes/class-mu-plugins.php:1313
+#: includes/class-mu-plugins.php:1315
 msgid "The stored previous version is not a valid MU plugin."
 msgstr "Запазената предишна версия не е валиден MU плъгин."
 
-#: includes/class-mu-plugins.php:1456
+#: includes/class-mu-plugins.php:1458
 msgid "You do not have permission to manage MU plugins."
 msgstr "Нямате право да управлявате MU плъгини."
 
-msgid ""
-"Only network administrators can change MU plugins on a multisite network."
-msgstr ""
-"Само мрежовите администратори могат да променят MU добавки в мрежа от "
-"сайтове."
+#: includes/class-mu-plugins.php:1463
+msgid "Only network administrators can change MU plugins on a multisite network."
+msgstr "Само мрежовите администратори могат да променят MU добавки в мрежа от сайтове."
 
-#: includes/class-mu-plugins.php:1477
+#: includes/class-mu-plugins.php:1479
 msgid "Invalid MU plugin information."
 msgstr "Невалидна информация за MU плъгин."
 
 #. translators: 1: file name, 2: version number.
-#: includes/class-mu-plugins.php:1495
+#: includes/class-mu-plugins.php:1497
 #, php-format
 msgid "%1$s installed (version %2$s)."
 msgstr "%1$s е инсталиран (версия %2$s)."
 
 #. translators: 1: file name, 2: version number.
-#: includes/class-mu-plugins.php:1511
+#: includes/class-mu-plugins.php:1513
 #, php-format
 msgid "%1$s updated to version %2$s."
 msgstr "%1$s е обновен до версия %2$s."
 
 #. translators: 1: file name, 2: version number.
-#: includes/class-mu-plugins.php:1527
+#: includes/class-mu-plugins.php:1529
 #, php-format
-msgid ""
-"%1$s restored to version %2$s. Automatic updates were switched off for it."
-msgstr ""
-"%1$s е върнат до версия %2$s. Автоматичните обновявания за него са изключени."
+msgid "%1$s restored to version %2$s. Automatic updates were switched off for it."
+msgstr "%1$s е върнат до версия %2$s. Автоматичните обновявания за него са изключени."
 
-#: includes/class-mu-plugins.php:1545
+#: includes/class-mu-plugins.php:1547
 msgid "All MU plugins are up to date."
 msgstr "Всички MU плъгини са актуални."
 
 #. translators: %d: number of MU plugins.
-#: includes/class-mu-plugins.php:1549
+#: includes/class-mu-plugins.php:1551
 #, php-format
 msgid "%d MU plugin(s) updated."
 msgstr "Обновени MU плъгини: %d."
 
+#. translators: %s: site name.
+#: includes/class-notifier.php:184
 #, php-format
 msgid "[%s] Plugin Hub test notification"
 msgstr "[%s] Тестово известие от Plugin Hub"
 
-msgid ""
-"This is a test message from Plugin Hub. Your notification settings work."
-msgstr ""
-"Това е тестово съобщение от Plugin Hub. Настройките за известия работят."
+#: includes/class-notifier.php:185
+msgid "This is a test message from Plugin Hub. Your notification settings work."
+msgstr "Това е тестово съобщение от Plugin Hub. Настройките за известия работят."
 
-#: includes/list-tables.php:371 includes/list-tables.php:1285
-#: includes/list-tables.php:1486
+#: includes/class-rest.php:87
+#
+msgid "The plugin is not in the Open WP Club catalog."
+msgstr "Плъгинът не е в каталога на Open WP Club."
+
+#: includes/class-rest.php:178
+#
+msgid "The plugin is not installed."
+msgstr "Плъгинът не е инсталиран."
+
+#: includes/class-rest.php:412
+#
+msgid "Install, update and roll back Open WP Club plugins."
+msgstr "Инсталиране, обновяване и връщане на версии на плъгините на Open WP Club."
+
+#: includes/class-rest.php:467
+msgid "Repository name of the plugin, as listed by plugin-hub/list-plugins."
+msgstr "Име на хранилището на плъгина, както го връща plugin-hub/list-plugins."
+
+#: includes/class-rest.php:489
+msgid "Release version, such as 1.2.0."
+msgstr "Версия, например 1.2.0."
+
+#: includes/class-rest.php:494
+#
+msgid "List Open WP Club plugins"
+msgstr "Списък с плъгините на Open WP Club"
+
+#: includes/class-rest.php:495
+msgid "Lists the plugins of the Open WP Club catalog with their installed version, available update, pin, auto-update setting and catalog warnings."
+msgstr "Връща плъгините от каталога на Open WP Club с инсталираната версия, наличното обновяване, фиксирането, автоматичното обновяване и предупрежденията от каталога."
+
+#: includes/class-rest.php:511
+#
+msgid "Get an Open WP Club plugin"
+msgstr "Данни за плъгин на Open WP Club"
+
+#: includes/class-rest.php:512
+msgid "Returns the state of one catalog plugin."
+msgstr "Връща състоянието на един плъгин от каталога."
+
+#: includes/class-rest.php:526
+msgid "Compare plugin files with a release"
+msgstr "Сравняване на файловете на плъгин с версия"
+
+#: includes/class-rest.php:527
+msgid "Downloads a release package and lists the files it would add, change or remove compared with the installed plugin. Nothing is installed."
+msgstr "Изтегля пакета на версия и изброява файловете, които тя би добавила, променила или премахнала спрямо инсталирания плъгин. Нищо не се инсталира."
+
+#: includes/class-rest.php:541
+#
+msgid "Install an Open WP Club plugin"
+msgstr "Инсталиране на плъгин на Open WP Club"
+
+#: includes/class-rest.php:542
+msgid "Installs the current catalog release of a plugin after verifying its checksum. The plugin is not activated."
+msgstr "Инсталира текущата версия на плъгин от каталога след проверка на контролната ѝ сума. Плъгинът не се активира."
+
+#: includes/class-rest.php:556
+#
+msgid "Update an Open WP Club plugin"
+msgstr "Обновяване на плъгин на Open WP Club"
+
+#: includes/class-rest.php:557
+msgid "Updates a plugin to its current catalog release. Makes a backup first, checks the site afterwards and restores the backup when the site breaks. Respects version pins and compatibility."
+msgstr "Обновява плъгин до текущата му версия в каталога. Първо прави резервно копие, след това проверява сайта и възстановява копието, ако сайтът се счупи. Спазва фиксиранията на версии и съвместимостта."
+
+#: includes/class-rest.php:571
+#
+msgid "Roll back an Open WP Club plugin"
+msgstr "Връщане на версия на плъгин на Open WP Club"
+
+#: includes/class-rest.php:572
+msgid "Replaces the installed plugin with an older release. Makes a backup first."
+msgstr "Заменя инсталирания плъгин с по-стара версия. Първо прави резервно копие."
+
+#: includes/class-site-health.php:71
+msgid "Plugin Hub update check is scheduled"
+msgstr "Проверката за обновявания на Plugin Hub е насрочена"
+
+#: includes/class-site-health.php:75 includes/class-site-health.php:275
+msgid "Plugin Hub can store backups"
+msgstr "Plugin Hub може да пази резервни копия"
+
+#: includes/class-site-health.php:79 includes/class-site-health.php:167
+msgid "Catalog plugins are maintained and not withdrawn"
+msgstr "Плъгините от каталога се поддържат и не са оттеглени"
+
+#: includes/class-site-health.php:85 includes/class-site-health.php:287
+msgid "Plugin Hub can check the site after updates"
+msgstr "Plugin Hub може да провери сайта след обновяване"
+
+#: includes/class-site-health.php:85
+msgid "Plugin Hub can reach GitHub"
+msgstr "Plugin Hub достига до GitHub"
+
+#: includes/class-site-health.php:168
+msgid "None of the installed Open WP Club plugins runs a withdrawn release or is marked as no longer maintained."
+msgstr "Никой от инсталираните плъгини на Open WP Club не използва оттеглена версия и не е отбелязан като неподдържан."
+
+#: includes/class-site-health.php:181
+#
+msgid "A withdrawn plugin release is installed"
+msgstr "Инсталирана е оттеглена версия на плъгин"
+
+#: includes/class-site-health.php:181
+#
+msgid "An installed plugin is no longer maintained"
+msgstr "Инсталиран плъгин вече не се поддържа"
+
+#: includes/class-site-health.php:182
+#
+msgid "The Open WP Club catalog marks these plugins:"
+msgstr "Каталогът на Open WP Club отбелязва тези плъгини:"
+
+#: includes/class-site-health.php:183
+#
+msgid "Open Plugin Hub"
+msgstr "Отваряне на Plugin Hub"
+
+#: includes/class-site-health.php:199
+msgid "The Plugin Hub update check is not scheduled"
+msgstr "Проверката за обновявания на Plugin Hub не е насрочена"
+
+#: includes/class-site-health.php:200
+msgid "Automatic updates and update reports do not run. Deactivate and activate Plugin Hub to schedule the check again."
+msgstr "Автоматичните обновявания и отчетите за тях не се изпълняват. Деактивирайте и активирайте Plugin Hub, за да насрочите проверката отново."
+
+#: includes/class-site-health.php:209
+msgid "Scheduled tasks are not running"
+msgstr "Планираните задачи не се изпълняват"
+
+#. translators: %s: Human readable time difference.
+#: includes/class-site-health.php:213
+#, php-format
+msgid "The Plugin Hub update check was due %s ago and has not run. Automatic updates wait until WP-Cron runs again; if DISABLE_WP_CRON is set, make sure a server cron job calls wp-cron.php."
+msgstr "Проверката за обновявания на Plugin Hub трябваше да се изпълни преди %s и не е изпълнена. Автоматичните обновявания чакат WP-Cron да заработи отново; ако е зададено DISABLE_WP_CRON, уверете се, че cron задача на сървъра извиква wp-cron.php."
+
+#: includes/class-site-health.php:223
+msgid "The Plugin Hub update check is scheduled"
+msgstr "Проверката за обновявания на Plugin Hub е насрочена"
+
+#: includes/class-site-health.php:224
+msgid "Plugin Hub checks for updates every hour and installs the ones you allow inside the maintenance window."
+msgstr "Plugin Hub проверява за обновявания всеки час и инсталира разрешените от вас в прозореца за поддръжка."
+
+#: includes/class-site-health.php:234
+msgid "Backup settings"
+msgstr "Настройки за резервни копия"
+
+#: includes/class-site-health.php:240
+msgid "Plugin Hub backups are turned off"
+msgstr "Резервните копия на Plugin Hub са изключени"
+
+#: includes/class-site-health.php:241
+msgid "Without a backup, a failed update can only be undone by downloading the previous release from GitHub again."
+msgstr "Без резервно копие неуспешно обновяване може да се отмени само като предишната версия се изтегли отново от GitHub."
+
+#: includes/class-site-health.php:250
+msgid "Plugin Hub cannot create backups"
+msgstr "Plugin Hub не може да създава резервни копия"
+
+#: includes/class-site-health.php:251
+msgid "The PHP zip extension is missing, so no backup is made before an update. Ask your host to enable it."
+msgstr "Липсва PHP разширението zip, затова преди обновяване не се прави резервно копие. Помолете хостинга си да го включи."
+
+#: includes/class-site-health.php:261
+msgid "Plugin Hub cannot write its backups"
+msgstr "Plugin Hub не може да записва резервните си копия"
+
+#. translators: %s: Directory path.
+#: includes/class-site-health.php:265
+#, php-format
+msgid "The folder %s is not writable, so no backup is made before an update."
+msgstr "В папката %s не може да се записва, затова преди обновяване не се прави резервно копие."
+
+#: includes/class-site-health.php:276
+msgid "A backup is stored before every update. On Apache the folder is closed to visitors by an .htaccess file; on Nginx, deny access to it in the server configuration."
+msgstr "Преди всяко обновяване се пази резервно копие. При Apache папката е затворена за посетители с файл .htaccess; при Nginx забранете достъпа до нея в конфигурацията на сървъра."
+
+#: includes/class-site-health.php:293
+msgid "Automatic rollback is turned off"
+msgstr "Автоматичното връщане на версия е изключено"
+
+#: includes/class-site-health.php:294
+msgid "Plugin Hub does not check the site after an update, so a broken release stays installed until someone notices."
+msgstr "Plugin Hub не проверява сайта след обновяване, затова дефектна версия остава инсталирана, докато някой не я забележи."
+
+#: includes/class-site-health.php:295
+msgid "Update settings"
+msgstr "Настройки за обновяване"
+
+#: includes/class-site-health.php:305
+msgid "Plugin Hub cannot check the site after updates"
+msgstr "Plugin Hub не може да провери сайта след обновяване"
+
+#: includes/class-site-health.php:306
+msgid "The site cannot request its own pages (a loopback request). The health check after an update then counts as passed, so a release that breaks the site is not rolled back automatically. Ask your host to allow loopback requests."
+msgstr "Сайтът не може да зарежда собствените си страници (loopback заявка). Тогава проверката след обновяване се смята за успешна и версия, която чупи сайта, не се връща автоматично. Помолете хостинга си да разреши loopback заявките."
+
+#: includes/class-site-health.php:314
+msgid "The site answers with an error"
+msgstr "Сайтът отговаря с грешка"
+
+#: includes/class-site-health.php:315
+msgid "The home page or the login page returns a server error or a fatal error. Plugin Hub would roll back every update while this lasts."
+msgstr "Началната страница или страницата за вход връща сървърна или фатална грешка. Докато това продължава, Plugin Hub ще връща всяко обновяване."
+
+#: includes/class-site-health.php:323
+msgid "After each update Plugin Hub loads the home and login pages and restores the previous version if they fail."
+msgstr "След всяко обновяване Plugin Hub зарежда началната страница и страницата за вход и възстановява предишната версия, ако те не работят."
+
+#: includes/class-site-health.php:334
+msgid "GitHub token settings"
+msgstr "Настройки на GitHub токена"
+
+#: includes/class-site-health.php:340
+msgid "Plugin Hub cannot reach GitHub"
+msgstr "Plugin Hub не може да достигне до GitHub"
+
+#: includes/class-site-health.php:341
+msgid "Updates and the plugin list are loaded from GitHub. Plugin Hub keeps working with the last known catalog, but finds no new releases until GitHub can be reached."
+msgstr "Обновяванията и списъкът с плъгини идват от GitHub. Plugin Hub продължава да работи с последния известен каталог, но няма да открива нови версии, докато GitHub не стане достъпен."
+
+#: includes/class-site-health.php:349
+msgid "GitHub rejects the Plugin Hub token"
+msgstr "GitHub отхвърля токена на Plugin Hub"
+
+#: includes/class-site-health.php:350
+msgid "The GitHub token is invalid or expired. Requests fall back to the anonymous limit of 60 per hour. Create a new token and save it in Plugin Hub or in wp-config.php."
+msgstr "GitHub токенът е невалиден или изтекъл. Заявките минават на анонимния лимит от 60 на час. Създайте нов токен и го запазете в Plugin Hub или в wp-config.php."
+
+#. translators: 1: Remaining requests, 2: Request limit.
+#: includes/class-site-health.php:358
+#, php-format
+msgid "%1$d of %2$d GitHub API requests left this hour."
+msgstr "Остават %1$d от %2$d заявки към GitHub API за този час."
+
+#: includes/class-site-health.php:368
+msgid "Plugin Hub reaches GitHub without a token"
+msgstr "Plugin Hub достига до GitHub без токен"
+
+#: includes/class-site-health.php:369
+msgid "Anonymous requests are limited to 60 per hour per server IP. A token raises the limit to 5,000; it needs no permissions for public repositories."
+msgstr "Анонимните заявки са ограничени до 60 на час за IP адреса на сървъра. С токен лимитът става 5000; за публични хранилища токенът не се нуждае от права."
+
+#: includes/class-site-health.php:377
+msgid "Plugin Hub reaches GitHub with a valid token"
+msgstr "Plugin Hub достига до GitHub с валиден токен"
+
+#: includes/list-tables.php:374 includes/list-tables.php:1340
+#: includes/list-tables.php:1541
 msgid "Plugin"
 msgstr "Плъгин"
 
+#: includes/list-tables.php:375
 msgid "Status"
 msgstr "Статус"
 
-#: includes/list-tables.php:373 includes/list-tables.php:748
-#: includes/list-tables.php:988 includes/list-tables.php:1286
-#: includes/list-tables.php:1487
+#: includes/list-tables.php:376 includes/list-tables.php:803
+#: includes/list-tables.php:1043 includes/list-tables.php:1341
+#: includes/list-tables.php:1542
 msgid "Version"
 msgstr "Версия"
 
-#: includes/list-tables.php:374 includes/list-tables.php:621
-#: includes/list-tables.php:750 includes/list-tables.php:894
+#: includes/list-tables.php:377 includes/list-tables.php:676
+#: includes/list-tables.php:805 includes/list-tables.php:949
 msgid "Auto-update"
 msgstr "Автоматично обновяване"
 
-#: includes/list-tables.php:375 includes/list-tables.php:989
+#: includes/list-tables.php:378 includes/list-tables.php:1044
 msgid "Description"
 msgstr "Описание"
 
-#: includes/list-tables.php:399
+#: includes/list-tables.php:402
 msgid "All"
 msgstr "Всички"
 
-#: includes/list-tables.php:400 includes/list-tables.php:567
+#: includes/list-tables.php:403 includes/list-tables.php:598
 msgid "Active"
 msgstr "Активни"
 
-#: includes/list-tables.php:401 includes/list-tables.php:569
+#: includes/list-tables.php:404 includes/list-tables.php:600
 msgid "Inactive"
 msgstr "Неактивни"
 
+#: includes/list-tables.php:406 includes/list-tables.php:537
+#: includes/list-tables.php:594
 msgid "Not installed"
 msgstr "Не е инсталирана"
 
-#: includes/list-tables.php:405 includes/list-tables.php:572
+#: includes/list-tables.php:408 includes/list-tables.php:603
 msgid "Beta"
 msgstr "Бета"
 
+#: includes/list-tables.php:409
 msgid "Pinned"
 msgstr "Фиксирана"
 
-#: includes/list-tables.php:437 includes/list-tables.php:1012
-#: includes/list-tables.php:1083 includes/list-tables.php:1165
+#: includes/list-tables.php:440 includes/list-tables.php:1067
+#: includes/list-tables.php:1138 includes/list-tables.php:1220
 msgid "Install"
 msgstr "Инсталиране"
 
-#: includes/list-tables.php:438 includes/list-tables.php:529
-#: includes/list-tables.php:1169
+#: includes/list-tables.php:441 includes/list-tables.php:553
+#: includes/list-tables.php:1224
 msgid "Activate"
 msgstr "Активиране"
 
-#: includes/list-tables.php:439 includes/list-tables.php:527
-#: includes/list-tables.php:1170
+#: includes/list-tables.php:442 includes/list-tables.php:551
+#: includes/list-tables.php:1225
 msgid "Deactivate"
 msgstr "Деактивиране"
 
-#: includes/list-tables.php:440 includes/list-tables.php:774
-#: includes/list-tables.php:846 includes/list-tables.php:1166
+#: includes/list-tables.php:443 includes/list-tables.php:829
+#: includes/list-tables.php:901 includes/list-tables.php:1221
 msgid "Update"
 msgstr "Обновяване"
 
-#: includes/list-tables.php:441 includes/list-tables.php:533
-#: includes/list-tables.php:1171 includes/list-tables.php:1393
-#: includes/list-tables.php:1558
+#: includes/list-tables.php:444 includes/list-tables.php:558
+#: includes/list-tables.php:1226 includes/list-tables.php:1448
+#: includes/list-tables.php:1613
 msgid "Delete"
 msgstr "Изтриване"
 
+#: includes/list-tables.php:445 includes/list-tables.php:831
 msgid "Enable auto-updates"
 msgstr "Включване на автоматичните ъпдейти"
 
+#: includes/list-tables.php:446 includes/list-tables.php:832
 msgid "Disable auto-updates"
 msgstr "Изключване на автоматичните ъпдейти"
 
+#: includes/list-tables.php:466 includes/list-tables.php:555
 msgid "Network activate"
 msgstr "Мрежова активация"
 
+#: includes/list-tables.php:467 includes/list-tables.php:548
 msgid "Network deactivate"
 msgstr "Мрежова деактивация"
 
-#: includes/list-tables.php:458
-msgid ""
-"No plugins match the current view. Refresh the catalog or adjust the filter."
-msgstr ""
-"Няма плъгини, отговарящи на текущия изглед. Обновете каталога или променете "
-"филтъра."
+#: includes/list-tables.php:477
+msgid "No plugins match the current view. Refresh the catalog or adjust the filter."
+msgstr "Няма плъгини, отговарящи на текущия изглед. Обновете каталога или променете филтъра."
 
+#. translators: %s: Plugin name.
+#. translators: %s: MU plugin file.
+#: includes/list-tables.php:503 includes/list-tables.php:873
+#: includes/list-tables.php:1107
 #, php-format
 msgid "Select %s"
 msgstr "Избор на %s"
 
-#: includes/list-tables.php:517
+#: includes/list-tables.php:539
+msgid "Not compatible with this site"
+msgstr "Не е съвместим с този сайт"
+
+#: includes/list-tables.php:541
 msgid "Install now"
 msgstr "Инсталиране сега"
 
-#: includes/list-tables.php:519
+#: includes/list-tables.php:543
 msgid "No release available"
 msgstr "Няма налична версия"
 
+#: includes/list-tables.php:568
+msgid "Compare files"
+msgstr "Сравняване на файлове"
+
+#: includes/list-tables.php:573
 msgid "Change pin"
 msgstr "Промяна на фиксирането"
 
+#: includes/list-tables.php:573
 msgid "Pin version"
 msgstr "Фиксиране на версия"
 
-#: includes/list-tables.php:546
+#: includes/list-tables.php:577
 msgid "View on GitHub"
 msgstr "Преглед в GitHub"
 
+#: includes/list-tables.php:596
 msgid "Network active"
 msgstr "Активна в мрежата"
 
-#: includes/list-tables.php:586
+#: includes/list-tables.php:611
+msgid "No longer maintained"
+msgstr "Вече не се поддържа"
+
+#: includes/list-tables.php:628
 msgid "No published release"
 msgstr "Няма публикувана версия"
 
 #. translators: %s: Plugin version number
-#: includes/list-tables.php:589
+#: includes/list-tables.php:631
 #, php-format
 msgid "Latest version is %s"
 msgstr "Най-новата версия е %s"
 
 #. translators: %s: Plugin version number
-#: includes/list-tables.php:593
+#: includes/list-tables.php:639
 #, php-format
 msgid "Version %s"
 msgstr "Версия %s"
 
 #. translators: %s: New version number
-#: includes/list-tables.php:597
+#: includes/list-tables.php:643
 #, php-format
 msgid "Update available (%s)"
 msgstr "Налично обновяване (%s)"
 
+#. translators: %s: Installed version number.
+#: includes/list-tables.php:650
 #, php-format
-msgid "Update to %s is blocked by the pin or a failed earlier attempt."
-msgstr "Ъпдейтът до %s е блокиран от фиксиране или от неуспешен предишен опит."
+msgid "Version %s was withdrawn by its developers."
+msgstr "Версия %s е оттеглена от разработчиците."
 
+#: includes/list-tables.php:651
+#
+msgid "Update now."
+msgstr "Обновете сега."
+
+#. translators: %s: Pinned version or constraint.
+#: includes/list-tables.php:657
 #, php-format
 msgid "Pinned: %s"
 msgstr "Фиксирана: %s"
 
+#: includes/list-tables.php:674
+msgid "On"
+msgstr "Вкл."
+
+#: includes/list-tables.php:674
+msgid "Off"
+msgstr "Изкл."
+
+#. translators: %s: Comma-separated plugin slugs.
+#: includes/list-tables.php:690
 #, php-format
 msgid "Requires plugins that are not installed: %s"
 msgstr "Изисква добавки, които не са инсталирани: %s"
 
+#. translators: %s: Comma-separated plugin names.
+#: includes/list-tables.php:694
 #, php-format
 msgid "Required by active plugins: %s"
 msgstr "Изисква се от активни добавки: %s"
 
-#: includes/list-tables.php:746 includes/list-tables.php:986
+#: includes/list-tables.php:801 includes/list-tables.php:1041
 msgid "MU plugin"
 msgstr "MU плъгин"
 
-#: includes/list-tables.php:747 includes/list-tables.php:987
+#: includes/list-tables.php:802 includes/list-tables.php:1042
 msgid "Category"
 msgstr "Категория"
 
-#: includes/list-tables.php:749
+#: includes/list-tables.php:804
 msgid "New version"
 msgstr "Нова версия"
 
+#: includes/list-tables.php:830
 msgid "Roll back"
 msgstr "Връщане назад"
 
-#: includes/list-tables.php:793 includes/list-tables.php:1027
+#: includes/list-tables.php:848 includes/list-tables.php:1082
 msgid "Filter by category"
 msgstr "Филтриране по категория"
 
-#: includes/list-tables.php:794 includes/list-tables.php:1028
+#: includes/list-tables.php:849 includes/list-tables.php:1083
 msgid "All categories"
 msgstr "Всички категории"
 
+#: includes/list-tables.php:854 includes/list-tables.php:1088
+#: includes/list-tables.php:1403
 msgid "Filter"
 msgstr "Филтриране"
 
-#: includes/list-tables.php:807
+#: includes/list-tables.php:862
 msgid "No catalog MU plugins are installed."
 msgstr "Няма инсталирани MU плъгини от каталога."
 
-#: includes/list-tables.php:849 includes/list-tables.php:1167
+#: includes/list-tables.php:904 includes/list-tables.php:1222
 msgid "Rollback"
 msgstr "Връщане на версия"
 
-#: includes/list-tables.php:852
+#: includes/list-tables.php:907
 msgid "Up to date"
 msgstr "Актуален"
 
-#: includes/list-tables.php:864
+#: includes/list-tables.php:919
 msgid "shared"
 msgstr "споделени"
 
-msgid ""
-"No MU plugins match your filters, or every catalog MU plugin is already "
-"installed."
-msgstr ""
-"Няма MU добавки, отговарящи на филтрите, или всички MU добавки от каталога "
-"вече са инсталирани."
+#: includes/list-tables.php:1096
+msgid "No MU plugins match your filters, or every catalog MU plugin is already installed."
+msgstr "Няма MU добавки, отговарящи на филтрите, или всички MU добавки от каталога вече са инсталирани."
 
 #. translators: %s: WordPress version.
-#: includes/list-tables.php:1110
+#: includes/list-tables.php:1165
 #, php-format
 msgid "WP %s"
 msgstr "WP %s"
 
 #. translators: %s: PHP version.
-#: includes/list-tables.php:1114
+#: includes/list-tables.php:1169
 #, php-format
 msgid "PHP %s"
 msgstr "PHP %s"
 
+#: includes/list-tables.php:1223
 msgid "Auto-Rollback"
 msgstr "Автоматично връщане"
 
-#: includes/list-tables.php:1172
+#: includes/list-tables.php:1227
 msgid "Auto-Update"
 msgstr "Автоматично обновяване"
 
+#: includes/list-tables.php:1229
 msgid "Backup restore"
 msgstr "Възстановяване от копие"
 
+#: includes/list-tables.php:1230
 msgid "Import"
 msgstr "Импорт"
 
-#: includes/list-tables.php:1176
+#: includes/list-tables.php:1231
 msgid "MU Install"
 msgstr "MU инсталиране"
 
-#: includes/list-tables.php:1177
+#: includes/list-tables.php:1232
 msgid "MU Update"
 msgstr "MU обновяване"
 
-#: includes/list-tables.php:1178
+#: includes/list-tables.php:1233
 msgid "MU Rollback"
 msgstr "MU връщане на версия"
 
-#: includes/list-tables.php:1179
+#: includes/list-tables.php:1234
 msgid "MU Auto-Update"
 msgstr "MU автоматично обновяване"
 
-#: includes/list-tables.php:1283
+#: includes/list-tables.php:1338
 msgid "Date / Time"
 msgstr "Дата / Час"
 
-#: includes/list-tables.php:1284
+#: includes/list-tables.php:1339
 msgid "Action"
 msgstr "Действие"
 
-#: includes/list-tables.php:1287
+#: includes/list-tables.php:1342
 msgid "User"
 msgstr "Потребител"
 
+#: includes/list-tables.php:1366
 msgid "Delete entries"
 msgstr "Изтриване на записи"
 
+#: includes/list-tables.php:1387
 msgid "Filter by action"
 msgstr "Филтър по действие"
 
+#: includes/list-tables.php:1388
 msgid "All actions"
 msgstr "Всички действия"
 
+#: includes/list-tables.php:1393
 msgid "Filter by user"
 msgstr "Филтър по потребител"
 
+#: includes/list-tables.php:1394
 msgid "All users"
 msgstr "Всички потребители"
 
+#: includes/list-tables.php:1399
 msgid "From date"
 msgstr "От дата"
 
+#: includes/list-tables.php:1401
 msgid "To date"
 msgstr "До дата"
 
-#: includes/list-tables.php:1356
+#: includes/list-tables.php:1411
 msgid "No activity recorded yet."
 msgstr "Все още няма записана активност."
 
+#: includes/list-tables.php:1421
 msgid "Select entry"
 msgstr "Избор на запис"
 
+#: includes/list-tables.php:1543
 msgid "Created"
 msgstr "Създадено"
 
+#: includes/list-tables.php:1544
 msgid "Size"
 msgstr "Размер"
 
+#: includes/list-tables.php:1567
 msgid "Delete backups"
 msgstr "Изтриване на копия"
 
-msgid ""
-"No backups yet. A backup is created before each plugin update when backups "
-"are enabled in Settings."
-msgstr ""
-"Още няма резервни копия. Копие се създава преди всеки ъпдейт на добавка, "
-"когато резервните копия са включени в Настройки."
+#: includes/list-tables.php:1574
+msgid "No backups yet. A backup is created before each plugin update when backups are enabled in Settings."
+msgstr "Още няма резервни копия. Копие се създава преди всеки ъпдейт на добавка, когато резервните копия са включени в Настройки."
 
+#: includes/list-tables.php:1584
 msgid "Select backup"
 msgstr "Избор на копие"
 
+#: includes/list-tables.php:1612
 msgid "Restore"
 msgstr "Възстановяване"
 
@@ -1591,8 +2185,7 @@ msgstr "Поддръжници на отворения код"
 
 #: includes/sponsorship-display.php:22
 msgid "Their support helps keep our plugins free and maintained."
-msgstr ""
-"Тяхната подкрепа помага плъгините ни да остават безплатни и поддържани."
+msgstr "Тяхната подкрепа помага плъгините ни да остават безплатни и поддържани."
 
 #: includes/sponsorship-display.php:29
 msgid "All supporters and sponsorship options"
@@ -1605,99 +2198,3 @@ msgstr "Показване на благодарностите към поддр
 #: includes/sponsorship-display.php:34
 msgid "Hide supporter thanks"
 msgstr "Скриване на благодарностите към поддръжниците"
-
-#~ msgid "Open WP Club plugin views"
-#~ msgstr "Изгледи на плъгините на Open WP Club"
-
-#~ msgid "Select bulk action"
-#~ msgstr "Избор на групово действие"
-
-#~ msgid "Bulk Actions"
-#~ msgstr "Групови действия"
-
-#~ msgid "Apply"
-#~ msgstr "Прилагане"
-
-#~ msgid "Search Open WP Club plugins…"
-#~ msgstr "Търсене в плъгините на Open WP Club…"
-
-#~ msgid "Show more details"
-#~ msgstr "Показване на повече подробности"
-
-#~ msgid "Beta version"
-#~ msgstr "Бета версия"
-
-#~ msgid "Connection"
-#~ msgstr "Връзка"
-
-#~ msgid "Preferences"
-#~ msgstr "Предпочитания"
-
-#~ msgid "Please select an action and at least one plugin."
-#~ msgstr "Изберете действие и поне един плъгин."
-
-#~ msgid ""
-#~ "No inactive plugins selected for deletion. Active plugins cannot be "
-#~ "deleted."
-#~ msgstr ""
-#~ "Не са избрани неактивни плъгини за изтриване. Активните плъгини не могат "
-#~ "да бъдат изтрити."
-
-#~ msgid "No plugins match your search."
-#~ msgstr "Няма плъгини, отговарящи на търсенето."
-
-#~ msgid "Plugin overview"
-#~ msgstr "Обобщение на плъгините"
-
-#~ msgid "Plugins in catalog"
-#~ msgstr "Плъгини в каталога"
-
-#~ msgid "Plugin views"
-#~ msgstr "Изгледи на плъгините"
-
-#~ msgid "Search plugins by name or description…"
-#~ msgstr "Търсене по име или описание…"
-
-#~ msgid "Unavailable"
-#~ msgstr "Недостъпен"
-
-#~ msgid "MU"
-#~ msgstr "MU"
-
-#~ msgid "Installed MU plugins"
-#~ msgstr "Инсталирани MU плъгини"
-
-#~ msgid "Available MU plugins"
-#~ msgstr "Налични MU плъгини"
-
-#~ msgid ""
-#~ "Installed flat into the MU directory. Shared helpers (000-helpers.php) "
-#~ "are installed automatically when a plugin needs them."
-#~ msgstr ""
-#~ "Инсталират се директно в MU директорията. Споделените помощни функции "
-#~ "(000-helpers.php) се инсталират автоматично, когато плъгин се нуждае от "
-#~ "тях."
-
-#~ msgid "Every catalog MU plugin is already installed."
-#~ msgstr "Всички MU плъгини от каталога вече са инсталирани."
-
-#~ msgid "%1$s of %2$s"
-#~ msgstr "%1$s от %2$s"
-
-#~ msgid "Next page"
-#~ msgstr "Следваща страница"
-
-#~ msgid "Previous page"
-#~ msgstr "Предишна страница"
-
-#~ msgid "Search Plugins"
-#~ msgstr "Търсене на плъгини"
-
-#~ msgid "Search results for \"%s\""
-#~ msgstr "Резултати от търсенето за „%s“"
-
-#~ msgid "Search MU plugins…"
-#~ msgstr "Търсене на MU плъгини…"
-
-#~ msgid "No MU plugins match your filters."
-#~ msgstr "Няма MU плъгини, отговарящи на филтрите."

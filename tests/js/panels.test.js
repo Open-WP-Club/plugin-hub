@@ -275,6 +275,7 @@ test( 'missing plugins can be installed from the import result, one after anothe
 // --------------------------------------------------------- token / beta / log
 
 const SIDEBAR = `
+<span class="plugin-hub-connection">Public API</span>
 <input type="password" id="github-token" value="ghp_secret">
 <button type="button" id="save-github-token" class="button">Save token</button>
 <button type="button" id="remove-github-token" class="button">Remove</button>
@@ -294,6 +295,20 @@ test( 'saving the GitHub token clears the field and reports success', async () =
 	assert.equal( h.text( '#token-status' ), '✓ Token saved successfully.' );
 	assert.equal( h.text( '#save-github-token' ), 'Save token' );
 	assert.ok( h.timerDelays().includes( 3000 ), 'The status fades away.' );
+} );
+
+test( 'a saved token shows the connected state and the Remove button without a reload', async () => {
+	const h = await mount( SIDEBAR.replace( 'id="remove-github-token" class="button"', 'id="remove-github-token" class="button" hidden' ) );
+	assert.equal( h.$( '#remove-github-token' ).prop( 'hidden' ), true );
+
+	h.click( '#save-github-token' );
+	h.ok( 0, 'Token saved successfully.' );
+
+	assert.equal( h.$( '#remove-github-token' ).prop( 'hidden' ), false );
+	assert.ok( h.$( '.plugin-hub-connection' ).hasClass( 'is-connected' ) );
+	assert.equal( h.text( '.plugin-hub-connection' ), 'Connected' );
+	assert.equal( h.$( '#github-token' ).attr( 'placeholder' ), 'Token configured — enter a replacement' );
+	assert.equal( h.reloads, 0 );
 } );
 
 test( 'a refused token keeps the field and shows the reason', async () => {

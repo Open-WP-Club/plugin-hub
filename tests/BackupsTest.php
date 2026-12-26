@@ -91,7 +91,7 @@ namespace PluginHub\Tests {
 			Backups::create( 'demo-plugin', 'demo-plugin/demo-plugin.php' );
 
 			$this->assertFileExists( Backups::get_dir() . '/index.php' );
-			$this->assertStringContainsString( 'Deny from all', (string) file_get_contents( Backups::get_dir() . '/.htaccess' ) );
+			$this->assertSame( Backups::HTACCESS, (string) file_get_contents( Backups::get_dir() . '/.htaccess' ) );
 		}
 
 		public function test_create_returns_false_when_disabled(): void {

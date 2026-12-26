@@ -351,6 +351,28 @@ namespace PluginHub\Tests {
 			$this->assertStringContainsString( 'Network active', $this->call( $this->plugins_table(), 'column_status', $this->plugins_table()->items[0] ) );
 		}
 
+		public function test_site_administrators_of_a_network_only_see_what_they_may_do(): void {
+			// A sub-site administrator: manage_options and activate_plugins, no install/update/delete.
+			$GLOBALS['hub_test_multisite'] = true;
+			$GLOBALS['hub_test_caps']      = array( 'manage_options', 'activate_plugins', 'deactivate_plugins' );
+
+			$table = $this->plugins_table();
+			$this->assertSame( array( 'activate', 'deactivate' ), array_keys( $this->call( $table, 'get_bulk_actions' ) ) );
+
+			$active = $this->row_html( $table, 0 ); // alpha: active with an update.
+			$this->assertStringContainsString( 'deactivate-now', $active );
+			foreach ( array( 'update-now', 'pin-toggle', 'rollback-toggle' ) as $hidden ) {
+				$this->assertStringNotContainsString( $hidden, $active, $hidden );
+			}
+			$this->assertStringContainsString( 'open-changelog', $active, 'Reading the changelog needs no rights.' );
+			$this->assertStringNotContainsString( 'delete-now', $this->row_html( $table, 1 ) );
+			$this->assertStringNotContainsString( '<input', $this->call( $table, 'column_autoupdate', $table->items[0] ) );
+
+			$available = $this->row_html( $this->plugins_table( 'available' ), 0 );
+			$this->assertStringNotContainsString( 'install-now', $available );
+			$this->assertStringContainsString( 'Not installed', $available );
+		}
+
 		public function test_not_installed_plugin_actions(): void {
 			$table = $this->plugins_table( 'available' );
 			$html  = $this->row_html( $table, 0 ); // gamma.
@@ -365,15 +387,15 @@ namespace PluginHub\Tests {
 		}
 
 		public function test_pinned_and_blocked_updates_show_their_reason(): void {
-			$this->api->pins['alpha'] = '1.x';
+			$this->api->pins['alpha'] = '1.0.0';
 			$table                    = $this->plugins_table();
 			$html                     = $this->row_html( $table, 0 );
 
 			$this->assertStringNotContainsString( 'update-now', $html );
 			$this->assertStringContainsString( 'open-changelog', $html, 'The changelog is still available.' );
 			$this->assertStringContainsString( 'Change pin', $html );
-			$this->assertStringContainsString( 'Pinned: 1.x', $html );
-			$this->assertStringContainsString( 'Update to 1.5.0 is blocked by the pin or a failed earlier attempt.', $html );
+			$this->assertStringContainsString( 'Pinned: 1.0.0', $html );
+			$this->assertStringContainsString( 'Update to 1.5.0 is blocked by the pin 1.0.0.', $html );
 		}
 
 		public function test_status_and_version_columns(): void {
@@ -761,6 +783,85 @@ namespace PluginHub\Tests {
 			}
 		}
 
+		// ------------------------------------------------------------ Snapshots
+
+		/**
+		 * Compare rendered HTML with tests/fixtures/snapshots/{name}.html.
+		 *
+		 * Run with HUB_UPDATE_SNAPSHOTS=1 to write the files after an intended
+		 * markup change, then review the diff.
+		 */
+		private function assert_snapshot( string $name, string $html ): void {
+			$file = __DIR__ . '/fixtures/snapshots/' . $name . '.html';
+			$html = trim( $html ) . "\n";
+			if ( getenv( 'HUB_UPDATE_SNAPSHOTS' ) ) {
+				if ( ! is_dir( dirname( $file ) ) ) {
+					mkdir( dirname( $file ), 0755, true );
+				}
+				file_put_contents( $file, $html );
+			}
+			$this->assertFileExists( $file, "Snapshot $name is missing; run with HUB_UPDATE_SNAPSHOTS=1." );
+			$this->assertSame( file_get_contents( $file ), $html, "Rendered markup of $name changed." );
+		}
+
+		private function all_rows( \WP_List_Table $table ): string {
+			$html = '';
+			foreach ( array_keys( $table->items ) as $index ) {
+				$html .= $this->row_html( $table, $index ) . "\n";
+			}
+			return $html;
+		}
+
+		private function views_html( \WP_List_Table $table ): string {
+			return implode( "\n", $this->call( $table, 'get_views' ) );
+		}
+
+		public function test_plugin_rows_match_their_snapshots(): void {
+			$GLOBALS['hub_test_options']['plugin_hub_show_beta']          = true;
+			$GLOBALS['hub_test_options']['plugin_hub_autoupdate_plugins'] = array( 'beta' );
+			$this->api->installed['early']                                = '0.2.0';
+			$this->api->dependents['beta']                                = array( array( 'name' => 'Zeta', 'active' => true ), array( 'name' => 'Off', 'active' => false ) );
+			$this->api->missing['alpha']                                  = array( 'omega' );
+			$this->api->repos[]                                           = array_merge( $this->repo( 'withdrawn', '2.0.0', 'Has a bad release' ), array( 'yanked' => array( '1.0.0' => 'It loses data.' ) ) );
+			$this->api->repos[]                                           = array_merge( $this->repo( 'abandoned', '1.0.0', 'Old' ), array( 'abandoned' => 'Use alpha.', 'replaced_by' => 'alpha' ) );
+			$this->api->repos[]                                           = array_merge( $this->repo( 'needsnew', '4.0.0', 'Needs a newer WordPress' ), array( 'requires' => '99.0' ) );
+			$this->api->installed['withdrawn']                            = '1.0.0';
+			$this->api->installed['abandoned']                            = '1.0.0';
+
+			$table = $this->plugins_table();
+			$this->assert_snapshot( 'plugins-rows', $this->all_rows( $table ) );
+			$this->assert_snapshot( 'plugins-views', $this->views_html( $table ) );
+
+			$GLOBALS['hub_test_multisite'] = true;
+			$GLOBALS['hub_test_caps']      = array( 'activate_plugins' );
+			$this->assert_snapshot( 'plugins-rows-limited', $this->all_rows( $this->plugins_table() ) );
+		}
+
+		public function test_mu_rows_match_their_snapshots(): void {
+			$this->assert_snapshot( 'mu-installed-rows', $this->all_rows( $this->mu_installed() ) . $this->views_html( $this->mu_installed() ) );
+			$this->assert_snapshot( 'mu-installed-rows-no-file-mods', $this->all_rows( $this->mu_installed( 'all', false ) ) );
+
+			$available = new MU_Available_List_Table( $this->mu_data() );
+			$available->prepare_items();
+			$this->assert_snapshot( 'mu-available-rows', $this->all_rows( $available ) );
+		}
+
+		public function test_activity_and_backup_rows_match_their_snapshots(): void {
+			$this->assert_snapshot( 'activity-rows', $this->all_rows( $this->activity_table() ) );
+
+			$this->make_backup( 'alpha', '1.0.0', 'aa' );
+			$this->make_backup( 'beta', '2.0.0', str_repeat( 'b', 3000 ) );
+			$table = new Backups_List_Table();
+			$table->prepare_items();
+			$this->assert_snapshot( 'backups-rows', $this->all_rows( $table ) );
+		}
+
+		public function test_dashboard_widget_matches_its_snapshot(): void {
+			$this->api->log = $this->log_entries();
+			$GLOBALS['hub_test_options']['plugin_hub_mu_update_count'] = 1;
+			$this->assert_snapshot( 'dashboard-widget', $this->widget_html() );
+		}
+
 		// ------------------------------------------------------ Dashboard widget
 
 		private function widget_html(): string {
@@ -780,8 +881,8 @@ namespace PluginHub\Tests {
 			$this->assertStringContainsString( '2 MU plugin updates', $html );
 			$this->assertStringContainsString( 'Recent activity', $html );
 			$this->assertStringContainsString( 'Auto-Rollback: beta 2.0.0', $html );
-			$this->assertStringContainsString( 'filter=update', $html );
 			$this->assertStringNotContainsString( 'Everything is up to date.', $html );
+			$this->assertStringNotContainsString( 'Open Plugin Hub', $html, 'The widget has no button to the Plugin Hub screen.' );
 		}
 
 		public function test_dashboard_widget_when_everything_is_current(): void {
@@ -790,8 +891,8 @@ namespace PluginHub\Tests {
 
 			$this->assertStringContainsString( '1 Open WP Club plugin installed.', $html );
 			$this->assertStringContainsString( 'Everything is up to date.', $html );
-			$this->assertStringContainsString( 'filter=all', $html );
 			$this->assertStringNotContainsString( 'Recent activity', $html );
+			$this->assertStringNotContainsString( '<a ', $html );
 		}
 
 		public function test_dashboard_widget_hides_pinned_updates(): void {

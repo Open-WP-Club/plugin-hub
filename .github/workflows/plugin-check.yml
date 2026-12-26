@@ -34,7 +34,7 @@ jobs:
         uses: wordpress/plugin-check-action@v1
         with:
           exclude-directories: 'vendor,tests,node_modules,.github,build,dist,coverage'
-          exclude-files: 'phpstan-bootstrap.php,phpstan-wp-cli-stubs.php'
+          exclude-files: 'phpstan-bootstrap.php,phpstan-wp-cli-stubs.php,.wp-env.json,.wp-env.multisite.json,playwright.config.js,playwright.multisite.config.js,infection.json5'
           categories: |
             security
             performance

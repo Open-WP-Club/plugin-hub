@@ -215,7 +215,7 @@ class CLI {
 				continue;
 			}
 			if ( ! $this->api->is_update_allowed( $repo, $installed ) ) {
-				\WP_CLI::warning( "$name: update to {$repo['version']} is blocked by a pin or a previously failed version." );
+				\WP_CLI::warning( "$name: " . $this->api->get_update_block_reason( $repo, $installed ) );
 				continue;
 			}
 			++$pending;
@@ -665,12 +665,33 @@ class CLI {
 	/**
 	 * Run the scheduled update check now (auto-updates, notifications, pruning).
 	 *
+	 * Like the hourly event, the check runs at most once in 20 hours and only
+	 * inside the maintenance window, unless --force is given.
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--force]
+	 * : Run even outside the maintenance window or when it ran recently.
+	 *
 	 * @subcommand run-schedule
-	 * @param array $args Positional arguments.
+	 * @param array $args       Positional arguments.
+	 * @param array $assoc_args Associative arguments.
 	 */
-	public function run_schedule( $args ) {
+	public function run_schedule( $args, $assoc_args = array() ) {
 		unset( $args );
-		$this->api->do_auto_updates_and_notify();
+		$force  = ! empty( $assoc_args['force'] );
+		$reason = $force ? '' : $this->api->get_schedule_skip_reason();
+
+		if ( 'window' === $reason ) {
+			\WP_CLI::warning( 'Skipped: outside the maintenance window. Use --force to run anyway.' );
+			return;
+		}
+		if ( 'recent' === $reason ) {
+			\WP_CLI::warning( 'Skipped: the check already ran in the last 20 hours. Use --force to run again.' );
+			return;
+		}
+
+		$this->api->do_auto_updates_and_notify( $force );
 		\WP_CLI::success( 'Scheduled check finished.' );
 	}
 

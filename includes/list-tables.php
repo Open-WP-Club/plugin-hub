@@ -280,6 +280,9 @@ class Plugins_List_Table extends Hub_List_Table {
 				'version'          => $version,
 				'update_available' => $installed && $this->api->is_update_available( $repo, $version ),
 				'update_allowed'   => $installed && $this->api->is_update_allowed( $repo, $version ),
+				'blocked_reason'   => $installed ? $this->api->get_update_block_reason( $repo, $version ) : '',
+				'withdrawn'        => $installed ? $this->api->get_withdrawn_reason( $repo, $version ) : null,
+				'incompatible'     => $installed || ! $available ? array() : $this->api->get_compatibility_issues( $repo ),
 				'beta'             => $is_beta,
 				'autoupdate'       => in_array( $name, $autoupdate, true ),
 				'pin'              => $installed ? $this->api->get_pin( $name ) : '',
@@ -443,6 +446,22 @@ class Plugins_List_Table extends Hub_List_Table {
 			'disable_autoupdate' => __( 'Disable auto-updates', 'plugin-hub' ),
 		);
 
+		// On a network, site administrators may not install, update or delete.
+		$needs = array(
+			'install'            => 'install_plugins',
+			'activate'           => 'activate_plugins',
+			'deactivate'         => 'deactivate_plugins',
+			'update'             => 'update_plugins',
+			'delete'             => 'delete_plugins',
+			'enable_autoupdate'  => 'update_plugins',
+			'disable_autoupdate' => 'update_plugins',
+		);
+		foreach ( $needs as $action => $capability ) {
+			if ( ! current_user_can( $capability ) ) {
+				unset( $actions[ $action ] );
+			}
+		}
+
 		if ( is_multisite() && current_user_can( 'manage_network_plugins' ) ) {
 			$actions['network_activate']   = __( 'Network activate', 'plugin-hub' );
 			$actions['network_deactivate'] = __( 'Network deactivate', 'plugin-hub' );
@@ -511,9 +530,14 @@ class Plugins_List_Table extends Hub_List_Table {
 		$repo       = esc_attr( $name );
 		$dependents = esc_attr( implode( ', ', $item['dependents'] ) );
 		$actions    = array();
+		$can_update = current_user_can( 'update_plugins' );
 
 		if ( ! $item['installed'] ) {
-			if ( $item['available'] ) {
+			if ( ! current_user_can( 'install_plugins' ) ) {
+				$actions['unavailable'] = '<span class="unavailable">' . esc_html__( 'Not installed', 'plugin-hub' ) . '</span>';
+			} elseif ( $item['available'] && $item['incompatible'] ) {
+				$actions['unavailable'] = '<span class="unavailable">' . esc_html__( 'Not compatible with this site', 'plugin-hub' ) . '</span>';
+			} elseif ( $item['available'] ) {
 				$actions['install'] = '<a href="#" class="install-now" data-repo="' . $repo . '" data-version="' . esc_attr( $item['repo']['version'] ) . '">' . esc_html__( 'Install now', 'plugin-hub' ) . '</a>';
 			} else {
 				$actions['unavailable'] = '<span class="unavailable">' . esc_html__( 'No release available', 'plugin-hub' ) . '</span>';
@@ -530,22 +554,29 @@ class Plugins_List_Table extends Hub_List_Table {
 				if ( is_multisite() && current_user_can( 'manage_network_plugins' ) ) {
 					$actions['network_activate'] = '<a href="#" class="activate-now network-activate-now" data-network="1" data-repo="' . $repo . '">' . esc_html__( 'Network activate', 'plugin-hub' ) . '</a>';
 				}
-				$actions['delete'] = '<a href="#" class="delete-now" data-repo="' . $repo . '" data-dependents="' . $dependents . '">' . esc_html__( 'Delete', 'plugin-hub' ) . '</a>';
+				if ( current_user_can( 'delete_plugins' ) ) {
+					$actions['delete'] = '<a href="#" class="delete-now" data-repo="' . $repo . '" data-dependents="' . $dependents . '">' . esc_html__( 'Delete', 'plugin-hub' ) . '</a>';
+				}
 			}
 
-			if ( $item['update_allowed'] ) {
+			if ( $item['update_allowed'] && $can_update ) {
 				$actions['update'] = '<a href="#" class="update-now" data-repo="' . $repo . '" data-version="' . esc_attr( $item['repo']['version'] ) . '" data-current-version="' . esc_attr( $item['version'] ) . '">' . esc_html__( 'Update now', 'plugin-hub' ) . '</a>';
 			}
 			if ( $item['update_available'] ) {
 				$actions['view-changelog'] = '<a href="#" class="open-changelog" data-repo="' . $repo . '" data-current-version="' . esc_attr( $item['version'] ) . '" data-new-version="' . esc_attr( $item['repo']['version'] ) . '">' . esc_html__( "What's new?", 'plugin-hub' ) . '</a>';
+				if ( $can_update ) {
+					$actions['compare'] = '<a href="#" class="compare-files" data-repo="' . $repo . '" data-version="' . esc_attr( $item['repo']['version'] ) . '">' . esc_html__( 'Compare files', 'plugin-hub' ) . '</a>';
+				}
 			}
 
-			$actions['pin'] = '<a href="#" class="pin-toggle" data-repo="' . $repo . '" data-version="' . esc_attr( $item['version'] ) . '" data-pin="' . esc_attr( $item['pin'] ) . '">' . ( '' !== $item['pin'] ? esc_html__( 'Change pin', 'plugin-hub' ) : esc_html__( 'Pin version', 'plugin-hub' ) ) . '</a>';
+			if ( $can_update ) {
+				$actions['pin'] = '<a href="#" class="pin-toggle" data-repo="' . $repo . '" data-version="' . esc_attr( $item['version'] ) . '" data-pin="' . esc_attr( $item['pin'] ) . '">' . ( '' !== $item['pin'] ? esc_html__( 'Change pin', 'plugin-hub' ) : esc_html__( 'Pin version', 'plugin-hub' ) ) . '</a>';
+			}
 		}
 
 		$actions['view'] = '<a href="' . esc_url( $item['repo']['repo_url'] ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'View on GitHub', 'plugin-hub' ) . '</a>';
 
-		if ( $item['installed'] ) {
+		if ( $item['installed'] && $can_update ) {
 			$actions['rollback'] = '<a href="#" class="rollback-toggle" data-repo="' . $repo . '">' . esc_html__( 'Versions', 'plugin-hub' ) . '</a><span class="rollback-list" style="display:none;"></span>';
 		}
 
@@ -571,6 +602,17 @@ class Plugins_List_Table extends Hub_List_Table {
 		if ( $item['beta'] ) {
 			$out .= ' <span class="plugin-hub-badge is-beta">' . esc_html__( 'Beta', 'plugin-hub' ) . '</span>';
 		}
+		if ( isset( $item['repo']['abandoned'] ) && false !== $item['repo']['abandoned'] ) {
+			$note = trim( (string) $item['repo']['abandoned'] );
+			if ( ! empty( $item['repo']['replaced_by'] ) ) {
+				/* translators: %s: Repository name of the replacement plugin. */
+				$note = trim( $note . ' ' . sprintf( __( 'Its replacement is %s.', 'plugin-hub' ), $item['repo']['replaced_by'] ) );
+			}
+			$out .= ' <span class="plugin-hub-badge is-abandoned"' . ( '' !== $note ? ' title="' . esc_attr( $note ) . '"' : '' ) . '>' . esc_html__( 'No longer maintained', 'plugin-hub' ) . '</span>';
+			if ( '' !== $note ) {
+				$out .= '<br><span class="description">' . esc_html( $note ) . '</span>';
+			}
+		}
 		return $out;
 	}
 
@@ -586,7 +628,11 @@ class Plugins_List_Table extends Hub_List_Table {
 				return esc_html__( 'No published release', 'plugin-hub' );
 			}
 			/* translators: %s: Plugin version number */
-			return esc_html( sprintf( __( 'Latest version is %s', 'plugin-hub' ), $item['repo']['version'] ) );
+			$out = esc_html( sprintf( __( 'Latest version is %s', 'plugin-hub' ), $item['repo']['version'] ) );
+			if ( $item['incompatible'] ) {
+				$out .= '<br><span class="description">' . esc_html( implode( ' ', $item['incompatible'] ) ) . '</span>';
+			}
+			return $out;
 		}
 
 		/* translators: %s: Plugin version number */
@@ -595,9 +641,15 @@ class Plugins_List_Table extends Hub_List_Table {
 		if ( $item['update_allowed'] ) {
 			/* translators: %s: New version number */
 			$out .= '<div class="update-message notice inline notice-warning notice-alt"><p>' . esc_html( sprintf( __( 'Update available (%s)', 'plugin-hub' ), $item['repo']['version'] ) ) . '</p></div>';
-		} elseif ( $item['update_available'] ) {
-			/* translators: %s: New version number */
-			$out .= '<br><span class="description">' . esc_html( sprintf( __( 'Update to %s is blocked by the pin or a failed earlier attempt.', 'plugin-hub' ), $item['repo']['version'] ) ) . '</span>';
+		} elseif ( $item['update_available'] && '' !== $item['blocked_reason'] ) {
+			$out .= '<br><span class="description">' . esc_html( $item['blocked_reason'] ) . '</span>';
+		}
+
+		if ( null !== $item['withdrawn'] ) {
+			/* translators: %s: Installed version number. */
+			$message = sprintf( __( 'Version %s was withdrawn by its developers.', 'plugin-hub' ), $item['version'] );
+			$message = trim( $message . ' ' . $item['withdrawn'] ) . ' ' . ( $item['update_allowed'] ? __( 'Update now.', 'plugin-hub' ) : __( 'Roll back to an earlier version or deactivate the plugin.', 'plugin-hub' ) );
+			$out    .= '<div class="notice inline notice-error notice-alt plugin-hub-withdrawn"><p>' . esc_html( $message ) . '</p></div>';
 		}
 
 		if ( '' !== $item['pin'] ) {
@@ -617,6 +669,9 @@ class Plugins_List_Table extends Hub_List_Table {
 	protected function column_autoupdate( $item ) {
 		if ( ! $item['installed'] ) {
 			return '&mdash;';
+		}
+		if ( ! current_user_can( 'update_plugins' ) ) {
+			return $item['autoupdate'] ? esc_html__( 'On', 'plugin-hub' ) : esc_html__( 'Off', 'plugin-hub' );
 		}
 		return '<label><input type="checkbox" class="autoupdate-toggle" data-repo="' . esc_attr( $item['name'] ) . '"' . checked( $item['autoupdate'], true, false ) . '> <span class="screen-reader-text">' . esc_html__( 'Auto-update', 'plugin-hub' ) . '</span></label>';
 	}

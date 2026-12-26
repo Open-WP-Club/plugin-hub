@@ -222,7 +222,7 @@ class Config {
 				);
 			}
 		}
-		update_option( 'plugin_hub_autoupdate_plugins', array_values( array_unique( $autoupdate ) ) );
+		update_option( 'plugin_hub_autoupdate_plugins', array_values( array_unique( $autoupdate ) ), false );
 
 		$mu_catalog   = $mu->get_catalog();
 		$mu_installed = array_column( $mu->get_installed( false ), 'file' );

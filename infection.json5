@@ -1,0 +1,30 @@
+{
+	"$schema": "https://raw.githubusercontent.com/infection/infection/master/resources/schema.json",
+	// Mutation testing: Infection changes the code in small ways ("mutants")
+	// and runs PHPUnit; a mutant that no test notices points at untested logic.
+	// CI runs it with pcov; locally: composer mutation (Docker, no local PHP extensions needed).
+	"source": {
+		"directories": [ "includes" ],
+		"excludes": [
+			// Screens are covered by the end-to-end tests.
+			"admin-display.php"
+		]
+	},
+	"timeout": 30,
+	"threads": "max",
+	"logs": {
+		"text": "infection/infection.log",
+		"summary": "infection/summary.log",
+		"html": "infection/infection.html",
+		"github": true
+	},
+	"tmpDir": "infection/tmp",
+	"mutators": {
+		"@default": true
+	},
+	"bootstrap": "tests/infection-bootstrap.php",
+	"testFramework": "phpunit",
+	"phpUnit": {
+		"configDir": "."
+	}
+}

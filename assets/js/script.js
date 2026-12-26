@@ -258,6 +258,99 @@ jQuery( document ).ready( function( $ ) {
 		} );
 	} );
 
+	// =========================================================================
+	// File comparison modal
+	// =========================================================================
+
+	function formatBytes( bytes ) {
+		return bytes < 1024 ? bytes + ' B' : ( bytes / 1024 ).toFixed( 1 ) + ' KB';
+	}
+
+	function diffSection( title, items, render ) {
+		var section = $( '<div class="plugin-hub-diff-section">' );
+		if ( ! items.length ) {
+			return section;
+		}
+		section.append( $( '<h3>' ).text( title + ' (' + items.length + ')' ) );
+		var list = $( '<ul class="plugin-hub-diff-list">' );
+		$.each( items, function( i, item ) {
+			list.append( render( item ) );
+		} );
+		return section.append( list );
+	}
+
+	function renderDiff( diff ) {
+		var content = $( '<div class="plugin-hub-diff">' );
+		var changes = diff.added.length + diff.changed.length + diff.removed.length;
+
+		content.append( $( '<p>' ).text(
+			i18n.diff_summary
+				.replace( '%1$s', diff.added.length )
+				.replace( '%2$s', diff.changed.length )
+				.replace( '%3$s', diff.removed.length )
+				.replace( '%4$s', diff.unchanged )
+		) );
+		content.append( $( '<p class="description">' ).text( diff.verified ? i18n.diff_verified : i18n.diff_unverified ) );
+
+		if ( ! changes ) {
+			return content.append( $( '<p>' ).text( i18n.diff_none ) );
+		}
+
+		content.append( diffSection( i18n.diff_added, diff.added, function( path ) {
+			return $( '<li class="is-added">' ).append( $( '<code>' ).text( path ) );
+		} ) );
+		content.append( diffSection( i18n.diff_changed, diff.changed, function( item ) {
+			return $( '<li class="is-changed">' )
+				.append( $( '<code>' ).text( item.path ) )
+				.append( ' ' )
+				.append( $( '<span class="description">' ).text( formatBytes( item.old_size ) + ' → ' + formatBytes( item.new_size ) ) );
+		} ) );
+		content.append( diffSection( i18n.diff_removed, diff.removed, function( path ) {
+			return $( '<li class="is-removed">' ).append( $( '<code>' ).text( path ) );
+		} ) );
+
+		return content;
+	}
+
+	$( document ).on( 'click', '.compare-files', function( e ) {
+		e.preventDefault();
+		var link = $( this );
+		if ( isActionBusy( link ) ) {
+			return;
+		}
+		setActionBusy( link, true );
+
+		$( '#plugin-hub-modal-title' ).text( link.data( 'repo' ) );
+		$( '#plugin-hub-modal-content' ).empty().append( $( '<p>' ).text( i18n.diff_loading ) );
+		$( '#plugin-hub-modal-footer' ).empty().prop( 'hidden', true );
+		openModal();
+
+		$.ajax( {
+			url:  pluginHubAjax.ajax_url,
+			type: 'POST',
+			data: {
+				action:  'get_release_diff',
+				nonce:   pluginHubAjax.nonce,
+				repo:    link.data( 'repo' ),
+				version: link.data( 'version' ),
+			},
+			success: function( response ) {
+				if ( ! response.success ) {
+					$( '#plugin-hub-modal-content' ).empty().append( $( '<p>' ).text( response.data || i18n.error_occurred ) );
+					return;
+				}
+				$( '#plugin-hub-modal-title' ).text( link.data( 'repo' ) + ' — ' + i18n.diff_title.replace( '%1$s', response.data.from ).replace( '%2$s', response.data.to ) );
+				$( '#plugin-hub-modal-content' ).empty().append( renderDiff( response.data ) );
+			},
+			error: function() {
+				$( '#plugin-hub-modal-content' ).text( i18n.error_occurred );
+			},
+			complete: function() {
+				setActionBusy( link, false );
+			},
+		} );
+	} );
+
 	$( '#plugin-hub-modal-close, #plugin-hub-modal-overlay' ).on( 'click', function() { closeModal(); } );
 	$( document ).on( 'keydown', function( e ) {
 		if ( 27 === e.which ) {
@@ -352,6 +445,11 @@ jQuery( document ).ready( function( $ ) {
 							.append( label )
 							.append( ' — ' )
 							.append( $( '<em>' ).text( i18n.current_version ) );
+					} else if ( release.withdrawn ) {
+						item = $( '<span class="rollback-version-item rollback-withdrawn">' )
+							.append( label )
+							.append( ' — ' )
+							.append( $( '<em>' ).text( i18n.withdrawn ) );
 					} else {
 						item = $( '<a href="#" class="rollback-version-item">' )
 							.attr( 'data-repo', repo )
@@ -748,7 +846,10 @@ jQuery( document ).ready( function( $ ) {
 			success: function( response ) {
 				setActionBusy( button, false, i18n.save_token );
 				if ( response.success ) {
-					$( '#github-token' ).val( '' );
+					// Show the saved state right away instead of after a reload.
+					$( '#github-token' ).val( '' ).attr( 'placeholder', i18n.token_placeholder );
+					$( '#remove-github-token' ).prop( 'hidden', false );
+					$( '.plugin-hub-connection' ).addClass( 'is-connected' ).text( i18n.connected );
 				}
 				var color = response.success ? '#46b450' : '#dc3232';
 				var mark  = response.success ? '✓ ' : '✗ ';
@@ -1024,12 +1125,44 @@ jQuery( document ).ready( function( $ ) {
 			jobs = muJobs( form, action, selected );
 		}
 
-		runQueue( jobs, function( job, done ) {
-			if ( job.skip ) {
-				done( 'skip' );
-				return;
-			}
-			postAction( job.ajax, job.data, done );
+		var start = function() {
+			runQueue( jobs, function( job, done ) {
+				if ( job.skip ) {
+					done( 'skip' );
+					return;
+				}
+				postAction( job.ajax, job.data, done );
+			} );
+		};
+
+		// Installs and updates are stored on the server first, so they finish in
+		// the background if this tab is closed before the queue is done.
+		var queued = 'plugins' === table ? jobs.filter( function( job ) {
+			return ! job.skip && job.data.version && ( 'install_github_plugin' === job.ajax || 'update_github_plugin' === job.ajax );
+		} ) : [];
+		if ( ! queued.length ) {
+			start();
+			return;
+		}
+
+		$.ajax( {
+			url:  pluginHubAjax.ajax_url,
+			type: 'POST',
+			data: {
+				action: 'plugin_hub_queue_jobs',
+				nonce:  pluginHubAjax.nonce,
+				jobs:   queued.map( function( job ) {
+					return { op: 'install_github_plugin' === job.ajax ? 'install' : 'update', repo: job.data.repo, version: job.data.version };
+				} ),
+			},
+			success: function( response ) {
+				if ( response.success && Array.isArray( response.data ) && response.data.length === queued.length ) {
+					queued.forEach( function( job, i ) {
+						job.data.queue_job = response.data[ i ];
+					} );
+				}
+			},
+			complete: start,
 		} );
 	} );
 

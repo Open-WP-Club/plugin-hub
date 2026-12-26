@@ -1,10 +1,10 @@
 === Plugin Hub ===
 Contributors: gkanev
 Tags: plugins, github, installer, plugin-manager, open-wp-club
-Requires at least: 6.0
-Tested up to: 7.1.4
-Requires PHP: 8.0
-Stable tag: 1.8.0
+Requires at least: 6.5
+Tested up to: 7.2
+Requires PHP: 8.2
+Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,8 +38,8 @@ Plugin Hub provides a WordPress admin interface for browsing, installing, updati
 
 = Requirements =
 
-* WordPress 6.0 or higher
-* PHP 8.0 or higher
+* WordPress 6.5 or higher
+* PHP 8.2 or higher
 
 == Installation ==
 
@@ -81,6 +81,39 @@ Beta plugins are those with version numbers less than 1.0.0. You can toggle thei
 3. Settings panel with beta plugin toggle
 
 == Changelog ==
+
+= 1.9.0 =
+* Fix: updating or rolling back an active plugin from Plugin Hub (admin screen or WP-CLI) left it deactivated, and the post-update health check ran without it. The plugin is now activated again before the health check; a release that cannot be activated is rolled back automatically.
+* Fix: WordPress' own background updater could update catalog plugins without Plugin Hub's backup, health check, release delay, maintenance window or pins. Catalog plugins are now updated automatically only by Plugin Hub; plugins switched on for auto-updates on the Plugins screen move to Plugin Hub's auto-update list, and the Plugins screen shows the Plugin Hub setting.
+* Updates started from the Plugins screen or Dashboard > Updates are now checksum-verified, backed up first and written to the activity log.
+* Every release can be verified, rollbacks included: Plugin Hub reads the `{plugin}.zip.sha256` file published next to each release zip. With "Require checksums" on, rollbacks without one are refused too. The release workflow publishes the file and a signed build provenance attestation.
+* Fix: a refused package (checksum mismatch) was reported as "version mismatch"; the real reason is shown now.
+* Fix: on PHP 8.4 and newer the activity log CSV export raised a deprecation notice, which broke the download when errors are displayed.
+* GitHub API answers are revalidated with their ETag, so repeated checks of unchanged releases do not count against the rate limit.
+* Site Health: new checks for the update schedule, the backup folder, loopback requests (needed for automatic rollback) and the GitHub connection, token and rate limit.
+* Release notes are rendered from Markdown (headings, lists, code, links) in the update and details dialogs.
+* MU plugins that are not installed show their name and version; a readable name is used when the catalog README cannot be loaded.
+* The Remove button and connection state appear right after saving a GitHub token, without a reload.
+* On a network, site administrators no longer see install, update, delete, pin or rollback actions they are not allowed to use.
+* Compatibility check: when the catalog says a release needs a newer WordPress or PHP than the site runs, it is not offered and cannot be installed, with the reason shown in the list, WP-CLI and the REST API.
+* Withdrawn releases and abandoned plugins: the catalog can withdraw ("yank") releases and mark plugins as no longer maintained, with a replacement. Plugin Hub flags them in the list, in Site Health and in the update report, refuses to install or roll back to withdrawn releases, and marks them in the Versions list.
+* Compare files: before updating, see which files a release adds, changes or removes compared with the installed plugin (from the zip's index, nothing is installed or extracted).
+* Optional build attestation check (off by default): require that every package carries a valid GitHub Actions build provenance attestation from the plugin's own repository. The Sigstore signature, certificate and transparency-log timestamp are verified.
+* REST API (`/wp-json/plugin-hub/v1`) to list, install, update, roll back, (de)activate and pin catalog plugins and to compare files, for remote dashboards and scripts. On WordPress 6.9 and newer the same operations are registered as abilities for AI agents and MCP clients.
+* Bulk installs and updates finish in the background when the browser tab is closed before they are done.
+* WP-CLI: `wp plugin-hub update` names the real reason a blocked update is held back.
+* Fewer options are loaded on every page view: only the update count is autoloaded, the rest is read where it is needed.
+* WP-CLI: `wp plugin-hub run-schedule` says why it skipped (ran in the last 20 hours or outside the maintenance window) and accepts `--force`.
+* The dashboard widget no longer has an "Open Plugin Hub" button.
+* Requires WordPress 6.5 and PHP 8.2 (PHP 8.0 and 8.1 no longer receive security fixes); tested up to WordPress 7.2.
+* Catalog plugins can publish their own `requires`, `tested` and `requires_php` values; the update screen no longer reports a stale "tested up to" for them.
+* Faster plugin list: installed plugins are looked up through an index and their versions come from the already loaded plugin headers instead of re-reading each file.
+* Faster backup pruning and deletion: the backup folder is scanned once instead of once per deleted backup.
+* The backup folder's .htaccess now denies access on both Apache 2.2 and 2.4.
+* The upgrade marker is autoloaded, saving a database query on every page view.
+* Saving the auto-update setting validates the plugin name and copes with a damaged option.
+* Development: updated PHPStan, PHPUnit, jsdom and other tools; added Playwright end-to-end tests (single site and multisite, PHP 8.2 and 8.6) with accessibility checks, and Infection mutation testing. The API class is split into focused traits in includes/api/; its public methods are unchanged.
+* Uninstall removes every Plugin Hub transient, including the checksum, ETag, attestation and comparison caches.
 
 = 1.8.0 =
 * Plugin lists are now real WordPress list tables: select-all checkboxes, bulk actions, sortable columns, views, search and pagination for plugins, MU plugins, backups and the activity log.
@@ -168,6 +201,9 @@ Beta plugins are those with version numbers less than 1.0.0. You can toggle thei
 * Initial release
 
 == Upgrade Notice ==
+
+= 1.9.0 =
+Requires PHP 8.2 or higher and WordPress 6.5 or higher. WordPress' background updater no longer updates Open WP Club plugins on its own; Plugin Hub does, with backups and checks. Adds per-release checksums, compatibility checks, withdrawn-release warnings, file comparison, a REST API and abilities, and Site Health checks.
 
 = 1.8.0 =
 Adds backups, automatic rollback, pinning, scheduling, notifications, WP-CLI and native list tables. The update check now runs hourly inside your maintenance window.

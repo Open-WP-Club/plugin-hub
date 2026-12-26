@@ -100,11 +100,19 @@ class Main {
 		require_once plugin_dir_path( __DIR__ ) . 'includes/class-notifier.php';
 		require_once plugin_dir_path( __DIR__ ) . 'includes/class-backups.php';
 		require_once plugin_dir_path( __DIR__ ) . 'includes/class-config.php';
+		require_once plugin_dir_path( __DIR__ ) . 'includes/class-markdown.php';
+		require_once plugin_dir_path( __DIR__ ) . 'includes/class-site-health.php';
+		require_once plugin_dir_path( __DIR__ ) . 'includes/class-rest.php';
+		require_once plugin_dir_path( __DIR__ ) . 'includes/class-job-queue.php';
 
 		$this->api        = new API();
 		$this->mu_plugins = new MU_Plugins( $this->api );
 		$this->api->set_mu_plugins( $this->mu_plugins );
 		$this->admin = new Admin( $this->api, $this->mu_plugins );
+
+		( new Site_Health( $this->api ) )->register_hooks();
+		( new Remote_API( $this->api ) )->register_hooks();
+		( new Job_Queue( $this->api ) )->register_hooks();
 
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			require_once plugin_dir_path( __DIR__ ) . 'includes/class-cli.php';
@@ -132,6 +140,11 @@ class Main {
 	private function define_api_hooks() {
 		add_filter( 'pre_set_site_transient_update_plugins', array( $this->api, 'check_for_plugin_updates' ) );
 		add_filter( 'plugins_api', array( $this->api, 'get_plugin_information' ), 20, 3 );
+		add_filter( 'auto_update_plugin', array( $this->api, 'filter_core_auto_update' ), 99, 2 );
+		add_filter( 'plugin_auto_update_setting_html', array( $this->api, 'filter_auto_update_setting_html' ), 10, 2 );
+		add_filter( 'upgrader_pre_download', array( $this->api, 'verify_core_package' ), 9, 4 );
+		add_filter( 'upgrader_pre_install', array( $this->api, 'backup_before_core_update' ), 10, 2 );
+		add_action( 'upgrader_process_complete', array( $this->api, 'log_core_update' ), 10, 2 );
 		add_action( 'wp_ajax_install_github_plugin', array( $this->api, 'ajax_install_github_plugin' ) );
 		add_action( 'wp_ajax_activate_github_plugin', array( $this->api, 'ajax_activate_github_plugin' ) );
 		add_action( 'wp_ajax_deactivate_github_plugin', array( $this->api, 'ajax_deactivate_github_plugin' ) );
@@ -140,6 +153,7 @@ class Main {
 		add_action( 'wp_ajax_verify_plugin_update', array( $this->api, 'verify_plugin_update' ) );
 		add_action( 'wp_ajax_get_changelog', array( $this->api, 'ajax_get_changelog' ) );
 		add_action( 'wp_ajax_get_plugin_releases', array( $this->api, 'ajax_get_plugin_releases' ) );
+		add_action( 'wp_ajax_get_release_diff', array( $this->api, 'ajax_get_release_diff' ) );
 		add_action( 'wp_ajax_toggle_beta_plugins', array( $this->admin, 'ajax_toggle_beta_plugins' ) );
 		add_action( 'wp_ajax_save_github_token', array( $this->admin, 'ajax_save_github_token' ) );
 		add_action( 'wp_ajax_save_autoupdate_setting', array( $this->admin, 'ajax_save_autoupdate_setting' ) );

@@ -36,6 +36,7 @@ delete_option( 'plugin_hub_failed_versions' );
 delete_option( 'plugin_hub_last_run' );
 delete_option( 'plugin_hub_db_version' );
 delete_option( 'plugin_hub_mu_update_count' );
+delete_option( 'plugin_hub_job_queue' );
 
 /**
  * Delete plugin transients.
@@ -52,21 +53,21 @@ delete_transient( 'plugin_hub_mu_lock_v1' );
 delete_transient( 'plugin_hub_mu_descriptions_v1' );
 delete_transient( 'plugin_hub_mu_descriptions_retry_v1' );
 wp_clear_scheduled_hook( 'plugin_hub_daily_update_check' );
+wp_clear_scheduled_hook( 'plugin_hub_process_queue' );
 
 /**
  * Delete disabled plugin options.
  *
- * Get all options that start with 'plugin_hub_disabled_' and delete them.
+ * Delete options that start with 'plugin_hub_disabled_' and every Plugin Hub
+ * transient (release, checksum, ETag, attestation and comparison caches).
  */
 global $wpdb;
 $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Uninstall cleanup for dynamically named options.
 	$wpdb->prepare(
-		"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s",
+		"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s",
 		$wpdb->esc_like( 'plugin_hub_disabled_' ) . '%',
-		$wpdb->esc_like( '_transient_plugin_hub_release_' ) . '%',
-		$wpdb->esc_like( '_transient_timeout_plugin_hub_release_' ) . '%',
-		$wpdb->esc_like( '_transient_plugin_hub_relts_' ) . '%',
-		$wpdb->esc_like( '_transient_timeout_plugin_hub_relts_' ) . '%'
+		$wpdb->esc_like( '_transient_plugin_hub_' ) . '%',
+		$wpdb->esc_like( '_transient_timeout_plugin_hub_' ) . '%'
 	)
 );
 
@@ -80,7 +81,7 @@ if ( is_array( $plugin_hub_uploads ) && ! empty( $plugin_hub_uploads['basedir'] 
 		foreach ( (array) glob( $plugin_hub_backups . '/{*.prev.php,index.php,.htaccess}', GLOB_BRACE ) as $plugin_hub_item ) {
 			wp_delete_file( $plugin_hub_item );
 		}
-		rmdir( $plugin_hub_backups ); // phpcs:ignore WordPress.WP.AlternativeFunctions.rmdir_rmdir -- Remove our own backup folder.
+		rmdir( $plugin_hub_backups ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- Remove our own backup folder.
 	}
 }
 
@@ -96,11 +97,11 @@ if ( is_array( $plugin_hub_uploads ) && ! empty( $plugin_hub_uploads['basedir'] 
 		);
 		foreach ( $plugin_hub_iterator as $plugin_hub_item ) {
 			if ( $plugin_hub_item->isDir() ) {
-				rmdir( $plugin_hub_item->getPathname() ); // phpcs:ignore WordPress.WP.AlternativeFunctions.rmdir_rmdir -- Remove our own backup folders.
+				rmdir( $plugin_hub_item->getPathname() ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- Remove our own backup folders.
 			} else {
 				wp_delete_file( $plugin_hub_item->getPathname() );
 			}
 		}
-		rmdir( $plugin_hub_zip_dir ); // phpcs:ignore WordPress.WP.AlternativeFunctions.rmdir_rmdir -- Remove our own backup folder.
+		rmdir( $plugin_hub_zip_dir ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- Remove our own backup folder.
 	}
 }

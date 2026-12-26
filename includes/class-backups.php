@@ -43,6 +43,14 @@ class Backups {
 	const REPO_PATTERN = '/^[A-Za-z0-9_-]+$/D';
 
 	/**
+	 * Web server rules that deny access on Apache 2.2 and 2.4 alike.
+	 *
+	 * @since 1.9.0
+	 * @var string
+	 */
+	const HTACCESS = "<IfModule mod_authz_core.c>\n\tRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n\tDeny from all\n</IfModule>\n";
+
+	/**
 	 * Directory that holds the backups.
 	 *
 	 * @since 1.8.0
@@ -85,8 +93,8 @@ class Backups {
 		if ( ! is_file( $root . '/index.php' ) ) {
 			file_put_contents( $root . '/index.php', "<?php\n// Silence is golden.\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Writes a guard file in our own folder.
 		}
-		if ( ! is_file( $root . '/.htaccess' ) ) {
-			file_put_contents( $root . '/.htaccess', "Deny from all\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Writes a guard file in our own folder.
+		if ( ! is_file( $root . '/.htaccess' ) || "Deny from all\n" === file_get_contents( $root . '/.htaccess' ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local guard file; upgrade the 1.8.0 rule.
+			file_put_contents( $root . '/.htaccess', self::HTACCESS ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Writes a guard file in our own folder.
 		}
 
 		return true;
@@ -356,12 +364,23 @@ class Backups {
 	 */
 	public static function delete( $ids ) {
 		$deleted = 0;
+		$index   = null;
 
 		foreach ( (array) $ids as $id ) {
-			$row = self::find( $id );
+			if ( ! is_string( $id ) || ! preg_match( self::ID_PATTERN, $id ) ) {
+				continue;
+			}
+
+			// Scan the backup folder once, not once per id.
+			if ( null === $index ) {
+				$index = array_column( self::all(), null, 'id' );
+			}
+
+			$row = $index[ $id ] ?? null;
 			if ( ! $row ) {
 				continue;
 			}
+			unset( $index[ $id ] );
 			wp_delete_file( $row['path'] );
 			if ( ! is_file( $row['path'] ) ) {
 				++$deleted;

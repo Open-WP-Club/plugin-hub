@@ -39,21 +39,22 @@ class Settings {
 	 */
 	public static function defaults() {
 		return array(
-			'notify_emails'     => '',
-			'notify_mode'       => 'all',
-			'webhook_url'       => '',
-			'auto_rollback'     => true,
-			'require_checksum'  => false,
-			'backup_enabled'    => true,
-			'backup_keep'       => 3,
-			'backup_days'       => 30,
-			'window_enabled'    => false,
-			'window_days'       => array( 0, 1, 2, 3, 4, 5, 6 ),
-			'window_start'      => 1,
-			'window_end'        => 5,
-			'update_delay_days' => 0,
-			'log_days'          => 0,
-			'log_max'           => 200,
+			'notify_emails'       => '',
+			'notify_mode'         => 'all',
+			'webhook_url'         => '',
+			'auto_rollback'       => true,
+			'require_checksum'    => false,
+			'require_attestation' => false,
+			'backup_enabled'      => true,
+			'backup_keep'         => 3,
+			'backup_days'         => 30,
+			'window_enabled'      => false,
+			'window_days'         => array( 0, 1, 2, 3, 4, 5, 6 ),
+			'window_start'        => 1,
+			'window_end'          => 5,
+			'update_delay_days'   => 0,
+			'log_days'            => 0,
+			'log_max'             => 200,
 		);
 	}
 
@@ -128,7 +129,7 @@ class Settings {
 			$out['webhook_url'] = 'https' === wp_parse_url( $url, PHP_URL_SCHEME ) ? $url : '';
 		}
 
-		foreach ( array( 'auto_rollback', 'require_checksum', 'backup_enabled', 'window_enabled' ) as $key ) {
+		foreach ( array( 'auto_rollback', 'require_checksum', 'require_attestation', 'backup_enabled', 'window_enabled' ) as $key ) {
 			if ( array_key_exists( $key, $input ) ) {
 				$out[ $key ] = filter_var( $input[ $key ], FILTER_VALIDATE_BOOLEAN );
 			}

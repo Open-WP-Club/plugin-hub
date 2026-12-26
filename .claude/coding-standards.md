@@ -1,6 +1,6 @@
 # Coding Standards
 
-This plugin follows **WordPress Coding Standards** with modern PHP 8.0+ features.
+This plugin follows **WordPress Coding Standards** with modern PHP 8.2+ features.
 
 ## PHP Standards
 
@@ -62,7 +62,7 @@ $array = array(
     'key3' => 'value3', // <-- trailing comma
 );
 
-// Short array syntax is acceptable in PHP 8.0+
+// Short array syntax is acceptable in PHP 8.2+
 $array = [
     'key' => 'value',
 ];

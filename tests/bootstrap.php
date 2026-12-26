@@ -10,6 +10,16 @@
  */
 
 namespace {
+	if ( ! function_exists( 'wp_get_wp_version' ) ) {
+		/**
+		 * WordPress version of the test site (tests may override it).
+		 *
+		 * @return string
+		 */
+		function wp_get_wp_version() {
+			return $GLOBALS['hub_test_wp_version'] ?? '7.0';
+		}
+	}
 	if ( ! defined( 'ABSPATH' ) ) {
 		define( 'ABSPATH', __DIR__ . '/' );
 	}
@@ -51,10 +61,20 @@ namespace {
 		class WP_Error {
 			private $code;
 			private $message;
+			private $data;
 
-			public function __construct( $code = '', $message = '' ) {
+			public function __construct( $code = '', $message = '', $data = '' ) {
 				$this->code    = $code;
 				$this->message = $message;
+				$this->data    = $data;
+			}
+
+			public function get_error_data() {
+				return $this->data;
+			}
+
+			public function add_data( $data ) {
+				$this->data = $data;
 			}
 
 			public function get_error_code() {
@@ -71,7 +91,7 @@ namespace {
 namespace PluginHub {
 	if ( ! function_exists( __NAMESPACE__ . '\\get_github_token' ) ) {
 		function get_github_token() {
-			return '';
+			return $GLOBALS['hub_test_github_token'] ?? '';
 		}
 	}
 

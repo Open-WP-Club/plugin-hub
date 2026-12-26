@@ -22,6 +22,12 @@ namespace PluginHub {
 	require_once __DIR__ . '/fs-stubs.php';
 	require_once __DIR__ . '/wp-list-table-stub.php';
 	require_once __DIR__ . '/wp-ajax-stubs.php';
+	// Same stub as wp-api-stubs.php, so this file also runs alone (Infection does that).
+	if ( ! function_exists( __NAMESPACE__ . '\\is_github_token_managed_by_config' ) ) {
+		function is_github_token_managed_by_config() {
+			return $GLOBALS['hub_test_token_managed'] ?? false;
+		}
+	}
 	require_once dirname( __DIR__ ) . '/includes/class-settings.php';
 	require_once dirname( __DIR__ ) . '/includes/class-policy.php';
 	require_once dirname( __DIR__ ) . '/includes/class-mu-plugins.php';
@@ -228,7 +234,8 @@ namespace PluginHub\Tests {
 		}
 
 		#[DataProvider( 'guarded_handlers' )]
-		public function test_handlers_require_a_valid_nonce( string $method ): void {
+		public function test_handlers_require_a_valid_nonce( string $method, string $capability ): void {
+			unset( $capability );
 			$GLOBALS['hub_test_nonce_ok'] = false;
 			$this->assertSame( 'nonce', $this->call( array( $this->admin, $method ) )->kind );
 		}

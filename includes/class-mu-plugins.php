@@ -454,15 +454,7 @@ class MU_Plugins {
 		}
 
 		$url      = 'https://api.github.com/repos/' . PLUGIN_HUB_ORGANIZATION . '/' . self::REPOSITORY . '/git/trees/' . self::BRANCH . '?recursive=1';
-		$response = wp_safe_remote_get(
-			$url,
-			array(
-				'timeout'             => 15,
-				'redirection'         => 3,
-				'headers'             => $this->api->get_github_headers(),
-				'limit_response_size' => 2097152,
-			)
-		);
+		$response = $this->api->github_api_get( $url );
 
 		if ( is_wp_error( $response ) ) {
 			$this->api->log( 'MU catalog request failed: ' . $response->get_error_message() );
@@ -470,16 +462,14 @@ class MU_Plugins {
 			return $this->get_last_known();
 		}
 
-		$this->api->track_rate_limit( $response );
-
-		$status = wp_remote_retrieve_response_code( $response );
+		$status = $response['code'];
 		if ( 200 !== $status ) {
 			$this->api->log( 'Unexpected HTTP status ' . $status . ' fetching the MU plugin tree.' );
-			set_transient( self::RETRY_KEY, true, $this->get_backoff( $response, $status ) );
+			set_transient( self::RETRY_KEY, true, $this->get_backoff( $status ) );
 			return $this->get_last_known();
 		}
 
-		$data    = json_decode( wp_remote_retrieve_body( $response ), true );
+		$data    = json_decode( $response['body'], true );
 		$catalog = is_array( $data ) && empty( $data['truncated'] ) ? self::parse_tree( $data['tree'] ?? array() ) : array();
 
 		if ( empty( $catalog ) ) {
@@ -513,15 +503,16 @@ class MU_Plugins {
 	 *
 	 * Rate-limited responses wait until the limit resets (capped at one hour).
 	 *
-	 * @param array $response HTTP response.
-	 * @param int   $status   Status code.
+	 * @param int $status Status code.
 	 * @return int Seconds.
 	 */
-	private function get_backoff( $response, $status ) {
+	private function get_backoff( $status ) {
 		$delay = 5 * MINUTE_IN_SECONDS;
 
-		if ( in_array( $status, array( 403, 429 ), true ) && '0' === (string) wp_remote_retrieve_header( $response, 'x-ratelimit-remaining' ) ) {
-			$reset = (int) wp_remote_retrieve_header( $response, 'x-ratelimit-reset' );
+		// github_api_get() records the rate limit headers of every answer.
+		$limit = get_transient( 'plugin_hub_rate_limit' );
+		if ( in_array( $status, array( 403, 429 ), true ) && is_array( $limit ) && 0 === (int) ( $limit['remaining'] ?? -1 ) ) {
+			$reset = (int) ( $limit['reset'] ?? 0 );
 			if ( $reset > time() ) {
 				$delay = min( HOUR_IN_SECONDS, max( $delay, $reset - time() ) );
 			}
@@ -646,6 +637,17 @@ class MU_Plugins {
 		}
 
 		return $result;
+	}
+
+	/**
+	 * Readable name for a catalog file when the README cannot be loaded.
+	 *
+	 * @since 1.9.0
+	 * @param string $file File basename, e.g. "404-logger.php".
+	 * @return string E.g. "404 Logger".
+	 */
+	public static function name_from_file( $file ) {
+		return ucwords( str_replace( array( '-', '_' ), ' ', (string) preg_replace( '/\.php$/i', '', (string) $file ) ) );
 	}
 
 	/**
@@ -886,7 +888,7 @@ class MU_Plugins {
 			$available[] = array(
 				'file'        => $file,
 				'category'    => $entry['category'],
-				'name'        => $versions[ $entry['sha'] ]['name'] ?? ( $descriptions[ $file ]['name'] ?? $file ),
+				'name'        => $versions[ $entry['sha'] ]['name'] ?? ( $descriptions[ $file ]['name'] ?? self::name_from_file( $file ) ),
 				'version'     => $versions[ $entry['sha'] ]['version'] ?? ( $descriptions[ $file ]['version'] ?? '' ),
 				'description' => $descriptions[ $file ]['description'] ?? '',
 				'wp'          => $descriptions[ $file ]['wp'] ?? '',
@@ -979,8 +981,8 @@ class MU_Plugins {
 		if ( ! is_file( $dir . '/index.php' ) ) {
 			file_put_contents( $dir . '/index.php', "<?php\n// Silence is golden.\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Local backup folder.
 		}
-		if ( ! is_file( $dir . '/.htaccess' ) ) {
-			file_put_contents( $dir . '/.htaccess', "Require all denied\nDeny from all\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Local backup folder.
+		if ( ! is_file( $dir . '/.htaccess' ) || "Require all denied\nDeny from all\n" === file_get_contents( $dir . '/.htaccess' ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local guard file; upgrade the 1.8.0 rule.
+			file_put_contents( $dir . '/.htaccess', Backups::HTACCESS ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Local backup folder.
 		}
 
 		$previous = file_get_contents( $backup ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local filesystem read.
@@ -1044,7 +1046,7 @@ class MU_Plugins {
 			wp_delete_file( $temp );
 			return new \WP_Error( 'plugin_hub_mu_write', __( 'Could not write the MU plugin file.', 'plugin-hub' ) );
 		}
-		chmod( $temp, $mode ); // phpcs:ignore WordPress.WP.AlternativeFunctions.chmod_chmod -- Match the replaced file's permissions.
+		chmod( $temp, $mode ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_chmod -- Match the replaced file's permissions.
 
 		if ( $exists && ! copy( $dest, $backup ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_copy -- Local backup before replacing.
 			wp_delete_file( $temp );

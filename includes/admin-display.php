@@ -138,6 +138,9 @@ $plugin_hub_tabs = array(
 							<input type="hidden" name="settings[require_checksum]" value="0">
 							<label><input type="checkbox" name="settings[require_checksum]" value="1" <?php checked( $settings['require_checksum'] ); ?>> <?php esc_html_e( 'Refuse installs and updates whose catalog entry has no SHA-256 checksum', 'plugin-hub' ); ?></label>
 							<p class="description"><?php esc_html_e( 'When the catalog publishes a checksum, packages are always verified.', 'plugin-hub' ); ?></p>
+							<input type="hidden" name="settings[require_attestation]" value="0">
+							<label><input type="checkbox" name="settings[require_attestation]" value="1" <?php checked( $settings['require_attestation'] ); ?>> <?php esc_html_e( 'Require a signed build attestation (GitHub Actions provenance) for every package', 'plugin-hub' ); ?></label>
+							<p class="description"><?php esc_html_e( 'Proves the package was built by the plugin\'s own GitHub workflow, even if a release asset and its checksum were replaced. Releases without an attestation can then no longer be installed.', 'plugin-hub' ); ?></p>
 						</td>
 					</tr>
 				</table>
@@ -365,9 +368,7 @@ $plugin_hub_tabs = array(
 						<input type="password" id="github-token" class="regular-text" value="" autocomplete="new-password" placeholder="<?php echo esc_attr( $has_github_token ? __( 'Token configured — enter a replacement', 'plugin-hub' ) : __( 'github_pat_…', 'plugin-hub' ) ); ?>">
 						<div class="plugin-hub-button-row">
 							<button type="button" id="save-github-token" class="button button-primary"><?php esc_html_e( 'Save token', 'plugin-hub' ); ?></button>
-						<?php if ( $has_github_token ) : ?>
-							<button type="button" id="remove-github-token" class="button button-link-delete"><?php esc_html_e( 'Remove', 'plugin-hub' ); ?></button>
-						<?php endif; ?>
+							<button type="button" id="remove-github-token" class="button button-link-delete"<?php echo $has_github_token ? '' : ' hidden'; ?>><?php esc_html_e( 'Remove', 'plugin-hub' ); ?></button>
 						</div>
 					<?php endif; ?>
 					<span id="token-status" role="status" aria-live="polite"></span>

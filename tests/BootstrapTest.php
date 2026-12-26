@@ -110,7 +110,7 @@ final class BootstrapTest extends TestCase {
 	public function test_constants_and_token_helpers(): void {
 		$rec = $this->run_scenario( 'load' );
 
-		$this->assertSame( array( 'version' => '1.8.0', 'org' => 'Open-WP-Club', 'dir' => true ), $rec['constants'] );
+		$this->assertSame( array( 'version' => '1.9.0', 'org' => 'Open-WP-Club', 'dir' => true ), $rec['constants'] );
 		$this->assertSame( '', $rec['token_empty'] );
 		$this->assertSame( 'ghp_stored', $rec['token_stored'], 'The stored token is trimmed.' );
 		$this->assertFalse( $rec['managed_before'] );
@@ -125,14 +125,26 @@ final class BootstrapTest extends TestCase {
 		$this->assertSame( 'PluginHub\\deactivate_plugin_hub', $rec['registered']['deactivation'] );
 		$this->assertSame( 1, $rec['activate_first'] );
 		$this->assertSame( 1, $rec['activate_second'], 'An already scheduled event is not scheduled again.' );
-		$this->assertSame( array( 'plugin_hub_daily_update_check' ), $rec['deactivate_cleared'] );
+		$this->assertSame( array( 'plugin_hub_daily_update_check', 'plugin_hub_process_queue' ), $rec['deactivate_cleared'] );
 	}
 
 	public function test_upgrade_reschedules_once(): void {
 		$rec = $this->run_scenario( 'load' );
 
-		$this->assertSame( array( 'scheduled' => 1, 'cleared' => 1, 'version' => '1.8.0' ), $rec['upgrade_first'] );
+		$this->assertSame( array( 'scheduled' => 1, 'cleared' => 1, 'version' => '1.9.0' ), $rec['upgrade_first'] );
 		$this->assertSame( array( 'scheduled' => 1, 'cleared' => 1 ), $rec['upgrade_second'], 'The second call is a no-op: nothing more was scheduled or cleared.' );
+		$this->assertSame(
+			array(
+				'core' => array( 'akismet/akismet.php' ),
+				'hub'  => array( 'other-hub-plugin', 'Demo-Plugin' ),
+			),
+			$rec['migrated'],
+			'Core auto-update opt-ins of catalog plugins move to Plugin Hub; others stay with core.'
+		);
+		$this->assertTrue( $rec['autoload']['plugin_hub_mu_update_count'], 'The menu badge count is read on every admin page.' );
+		$this->assertFalse( $rec['autoload']['plugin_hub_activity_log'] );
+		$this->assertFalse( $rec['autoload']['plugin_hub_github_plugins'] );
+		$this->assertSame( array( true ), array_values( array_unique( array_filter( $rec['autoload'] ) ) ), 'Only the badge count stays autoloaded.' );
 	}
 
 	// -------------------------------------------------------------- versions
@@ -197,7 +209,7 @@ final class BootstrapTest extends TestCase {
 		$this->assertDirectoryDoesNotExist( $this->uploads . '/plugin-hub-mu-backups' );
 		$this->assertDirectoryDoesNotExist( $this->uploads . '/plugin-hub-backups' );
 		$this->assertFileExists( $this->uploads . '/keep-me.txt', 'Only Plugin Hub folders are removed.' );
-		$this->assertSame( array( 'plugin_hub_daily_update_check' ), $rec['cleared'] );
+		$this->assertSame( array( 'plugin_hub_daily_update_check', 'plugin_hub_process_queue' ), $rec['cleared'] );
 		$this->assertSame( array( array( 'user', 0, 'plugin_hub_hide_supporters', true ) ), $rec['user_meta'] );
 
 		$this->assertCount( 1, $rec['queries'] );

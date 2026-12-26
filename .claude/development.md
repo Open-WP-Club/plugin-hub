@@ -3,8 +3,8 @@
 ## Getting Started
 
 ### Prerequisites
-- WordPress 6.0+ (tested up to 7.1)
-- PHP 8.0+
+- WordPress 6.5+ (tested up to 7.2)
+- PHP 8.2+
 - Git
 - Code editor (VS Code recommended)
 - Local WordPress development environment
@@ -26,7 +26,7 @@ ln -s /path/to/plugin-hub plugin-hub
 ### Development Environment
 Recommended tools:
 - **Local Server**: Local WP, XAMPP, MAMP, or Docker
-- **PHP**: PHP 8.0+ with extensions: curl, json, mbstring
+- **PHP**: PHP 8.2+ with extensions: curl, json, mbstring
 - **Editor**: VS Code with extensions:
   - PHP Intelephense
   - WordPress Snippets
@@ -315,12 +315,70 @@ tail -f /var/log/php/error.log
    - Delete plugin
    - Check database for leftover data
 
-### Automated Testing (Future)
-Consider adding:
-- PHPUnit for unit tests
-- WordPress test suite
-- JavaScript tests (Jest)
-- Integration tests
+### Automated Tests
+
+| Suite | Command | Needs |
+|-------|---------|-------|
+| PHP unit tests (PHPUnit) | `composer test` | PHP 8.2+ |
+| JavaScript unit tests (jsdom) | `npm test` | Node 22.22+ |
+| Static analysis | `composer phpstan` | PHP 8.2+ |
+| Coding standards | `composer phpcs` | PHP 8.2+ |
+| End-to-end (Playwright + wp-env) | `npm run test:e2e` | Docker, Node 22.22+ |
+| End-to-end on a multisite network | `npm run test:e2e:multisite` | Docker, Node 22.22+ |
+| Mutation testing (Infection) | `composer mutation` | Docker |
+
+#### End-to-end tests
+
+The e2e suite drives a real WordPress in a browser: it installs, activates,
+updates, rolls back, pins, deactivates and deletes a plugin, checks the
+automatic rollback after a failed health check, restores a backup, manages an
+MU plugin, saves settings, exports and imports the configuration and runs the
+`wp plugin-hub` CLI commands.
+
+It also covers updates that do not start in Plugin Hub (WordPress' background
+updater, "Update now" on the Plugins screen, Dashboard > Updates), checksum
+verification of every release including tampered packages, ETag revalidation,
+the Site Health checks, and runs axe-core accessibility checks (WCAG 2.2 AA) on
+Plugin Hub's screens, the update dialog and the dashboard widget.
+
+It never talks to GitHub. The fixture plugin in
+`tests/e2e/plugins/plugin-hub-e2e-mocks/` answers every GitHub request (catalog,
+releases, release zips, the MU plugin tree) and the post-update health check
+from local fixtures, so the results are the same every time and work offline.
+
+```bash
+npm install
+npm run test:e2e:install   # once: downloads Chromium for Playwright
+npm run env:start          # starts WordPress on http://localhost:8890 (admin / password)
+npm run test:e2e           # runs the suite; starts wp-env itself if it is not running
+npm run test:e2e:ui        # the same in Playwright's interactive UI
+npm run env:stop           # stops the containers
+```
+
+- The site runs the minimum supported PHP (8.2). CI also runs the newest
+  (8.6); locally use `WP_ENV_PHP_VERSION=8.6 npm run env:start` (run
+  `npm run env:destroy` first when switching versions).
+- `npm run env:start:multisite` starts a second WordPress, a network, on
+  http://localhost:8892 (`.wp-env.multisite.json`); `npm run test:e2e:multisite`
+  tests network activation, network admin screens, sub-site administrators and
+  shared MU plugins there. Stop it with `npm run env:stop:multisite`.
+- Change the port with `WP_ENV_PORT`, and point the tests at it with `WP_BASE_URL`.
+- Failed tests keep a trace, screenshot and video; open the report with
+  `npx playwright show-report`.
+- Never install the fixture plugin on a real site.
+
+#### Markup snapshots
+
+The list-table rows, the dashboard widget and the Site Health results are compared with files in `tests/fixtures/snapshots/`. After an intended markup or wording change, rewrite them with `HUB_UPDATE_SNAPSHOTS=1 vendor/bin/phpunit` and review the diff before committing.
+
+#### Mutation testing
+
+`composer mutation` runs [Infection](https://infection.github.io/) in a PHP 8.6
+Docker container (Infection needs PHP 8.3+, and the container brings pcov, so
+nothing is installed on your machine). It changes `includes/` in small ways and
+reports every change no unit test noticed; the HTML report is in
+`infection/infection.html`. Limit a run with
+`composer mutation -- --filter=class-policy.php`. CI runs it on every push.
 
 ## Code Quality Tools
 

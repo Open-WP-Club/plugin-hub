@@ -56,6 +56,8 @@ namespace PluginHub\Tests {
 		/** Upgrade results in order; an empty queue means success. */
 		public array $upgrade_results = array();
 		public array $logs = array();
+		/** Mimic Plugin_Upgrader::upgrade(), which deactivates an active plugin. */
+		public bool $deactivate_on_upgrade = false;
 
 		public function __construct() {}
 
@@ -97,6 +99,9 @@ namespace PluginHub\Tests {
 		protected function perform_plugin_upgrade( $repo, $version, $background = false ) {
 			$this->upgrades[] = array( $repo['name'], $version, $background );
 			$result           = $this->upgrade_results ? array_shift( $this->upgrade_results ) : true;
+			if ( $this->deactivate_on_upgrade ) {
+				$GLOBALS['hub_test_active_plugins'] = array_values( array_diff( $GLOBALS['hub_test_active_plugins'] ?? array(), array( $repo['name'] . '/' . $repo['name'] . '.php' ) ) );
+			}
 			if ( true === $result ) {
 				Flow_Test_API::write_plugin( $repo['name'], $version, "new in $version" );
 			}
@@ -145,7 +150,7 @@ namespace PluginHub\Tests {
 		protected function tearDown(): void {
 			\hub_test_rmtree( WP_PLUGIN_DIR );
 			\hub_test_rmtree( $this->uploads );
-			foreach ( array( 'hub_test_uploads', 'hub_test_options', 'hub_test_transients', 'hub_test_mail', 'hub_test_requests', 'hub_test_routes', 'hub_test_filters', 'hub_test_filter_values', 'hub_test_downloads', 'hub_test_download_result', 'hub_test_now' ) as $key ) {
+			foreach ( array( 'hub_test_active_plugins', 'hub_test_activate_result', 'hub_test_calls', 'hub_test_uploads', 'hub_test_options', 'hub_test_transients', 'hub_test_mail', 'hub_test_requests', 'hub_test_routes', 'hub_test_filters', 'hub_test_filter_values', 'hub_test_downloads', 'hub_test_download_result', 'hub_test_now' ) as $key ) {
 				unset( $GLOBALS[ $key ] );
 			}
 		}
@@ -203,7 +208,8 @@ namespace PluginHub\Tests {
 			$this->assertInstanceOf( \WP_Error::class, $result );
 			$this->assertSame( 'plugin_hub_no_checksum', $result->get_error_code() );
 
-			$this->assertTrue( $this->invoke_private( 'begin_package_verification', $repo, '1.0.5', 'https://github.com/old.zip' ), 'Rollbacks are exempt even when checksums are required.' );
+			$old = $this->invoke_private( 'begin_package_verification', $repo, '1.0.5', 'https://github.com/old.zip' );
+			$this->assertSame( 'plugin_hub_no_checksum', $old->get_error_code(), 'Rollbacks need a checksum too when checksums are required.' );
 		}
 
 		public function test_package_with_matching_checksum_is_accepted(): void {
@@ -353,6 +359,68 @@ namespace PluginHub\Tests {
 			$this->assertSame( 'plugin_hub_update_failed', $this->api->update_plugin( 'demo', '1.1.0', false, true )->get_error_code() );
 		}
 
+		// ------------------------------------------------------- reactivation
+
+		private function simulate_core_deactivation(): void {
+			$GLOBALS['hub_test_active_plugins'] = array( 'demo/demo.php' );
+			$GLOBALS['hub_test_calls']          = array();
+			$this->api->deactivate_on_upgrade   = true;
+		}
+
+		public function test_an_active_plugin_is_active_again_after_the_update(): void {
+			$this->simulate_core_deactivation();
+
+			$this->assertTrue( $this->api->update_plugin( 'demo', '1.1.0' ) );
+
+			$this->assertSame( array( 'demo/demo.php' ), $GLOBALS['hub_test_active_plugins'], 'The upgrader switched it off; Plugin Hub switches it back on.' );
+			$this->assertContains( 'activate_plugin:demo/demo.php', $GLOBALS['hub_test_calls'] );
+		}
+
+		public function test_an_active_plugin_is_active_again_after_a_manual_rollback(): void {
+			$this->simulate_core_deactivation();
+			Flow_Test_API::write_plugin( 'demo', '1.1.0' );
+
+			$this->assertTrue( $this->api->update_plugin( 'demo', '1.0.0', true ) );
+
+			$this->assertSame( '1.0.0', $this->api->get_installed_plugin_version( 'demo' ) );
+			$this->assertSame( array( 'demo/demo.php' ), $GLOBALS['hub_test_active_plugins'] );
+		}
+
+		public function test_an_inactive_plugin_stays_inactive(): void {
+			$this->simulate_core_deactivation();
+			$GLOBALS['hub_test_active_plugins'] = array();
+			$this->api->active                  = array();
+
+			$this->assertTrue( $this->api->update_plugin( 'demo', '1.1.0' ) );
+
+			$this->assertSame( array(), $GLOBALS['hub_test_active_plugins'] );
+			$this->assertNotContains( 'activate_plugin:demo/demo.php', $GLOBALS['hub_test_calls'] );
+		}
+
+		public function test_a_release_that_cannot_be_activated_is_rolled_back(): void {
+			$this->simulate_core_deactivation();
+			$GLOBALS['hub_test_activate_result'] = new \WP_Error( 'plugin_activation_error', 'Fatal error on activation' );
+
+			$result = $this->api->update_plugin( 'demo', '1.1.0' );
+
+			$this->assertSame( 'plugin_hub_rolled_back', $result->get_error_code() );
+			$this->assertSame( '1.0.0', $this->api->get_installed_plugin_version( 'demo' ) );
+			$this->assertSame( array( 'demo' => array( '1.1.0' ) ), $this->api->get_failed_versions() );
+		}
+
+		public function test_a_failed_reactivation_is_reported_when_auto_rollback_is_off(): void {
+			$this->simulate_core_deactivation();
+			$this->set_settings( array( 'auto_rollback' => false ) );
+			$GLOBALS['hub_test_activate_result'] = new \WP_Error( 'plugin_activation_error', 'Fatal error on activation' );
+
+			$result = $this->api->update_plugin( 'demo', '1.1.0' );
+
+			$this->assertSame( 'plugin_hub_reactivation_failed', $result->get_error_code() );
+			$this->assertStringContainsString( 'Version 1.1.0 was installed', $result->get_error_message() );
+			$this->assertStringContainsString( 'Fatal error on activation', $result->get_error_message() );
+			$this->assertSame( '1.1.0', $this->api->get_installed_plugin_version( 'demo' ) );
+		}
+
 		// ------------------------------------------------------ auto-rollback
 
 		public function test_failed_health_check_restores_the_backup_and_blocks_the_release(): void {
@@ -454,7 +522,8 @@ namespace PluginHub\Tests {
 		public function test_a_recent_release_waits_for_the_delay(): void {
 			$this->enable_autoupdate( 'demo' );
 			$this->set_settings( array( 'update_delay_days' => 3 ) );
-			$this->api->published['demo'] = $GLOBALS['hub_test_now'] - DAY_IN_SECONDS;
+			// The delay is measured against the real clock, not the fixed test date.
+			$this->api->published['demo'] = time() - DAY_IN_SECONDS;
 
 			$this->run_schedule();
 
@@ -465,7 +534,8 @@ namespace PluginHub\Tests {
 		public function test_an_old_enough_release_is_installed_despite_the_delay(): void {
 			$this->enable_autoupdate( 'demo' );
 			$this->set_settings( array( 'update_delay_days' => 3 ) );
-			$this->api->published['demo'] = $GLOBALS['hub_test_now'] - 5 * DAY_IN_SECONDS;
+			// The delay is measured against the real clock, not the fixed test date.
+			$this->api->published['demo'] = time() - 5 * DAY_IN_SECONDS;
 
 			$this->run_schedule();
 			$this->assertSame( '1.1.0', $this->api->get_installed_plugin_version( 'demo' ) );

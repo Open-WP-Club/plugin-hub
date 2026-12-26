@@ -1,0 +1,167 @@
+{
+    "cron missing": {
+        "label": "The Plugin Hub update check is not scheduled",
+        "status": "critical",
+        "badge": {
+            "label": "Plugin Hub",
+            "color": "red"
+        },
+        "description": "<p>Automatic updates and update reports do not run. Deactivate and activate Plugin Hub to schedule the check again.</p>",
+        "actions": "",
+        "test": "plugin_hub_cron"
+    },
+    "cron late": {
+        "label": "Scheduled tasks are not running",
+        "status": "recommended",
+        "badge": {
+            "label": "Plugin Hub",
+            "color": "orange"
+        },
+        "description": "<p>The Plugin Hub update check was due 5 hours ago and has not run. Automatic updates wait until WP-Cron runs again; if DISABLE_WP_CRON is set, make sure a server cron job calls wp-cron.php.</p>",
+        "actions": "",
+        "test": "plugin_hub_cron"
+    },
+    "cron good": {
+        "label": "The Plugin Hub update check is scheduled",
+        "status": "good",
+        "badge": {
+            "label": "Plugin Hub",
+            "color": "blue"
+        },
+        "description": "<p>Plugin Hub checks for updates every hour and installs the ones you allow inside the maintenance window.</p>",
+        "actions": "",
+        "test": "plugin_hub_cron"
+    },
+    "backups good": {
+        "label": "Plugin Hub can store backups",
+        "status": "good",
+        "badge": {
+            "label": "Plugin Hub",
+            "color": "blue"
+        },
+        "description": "<p>A backup is stored before every update. On Apache the folder is closed to visitors by an .htaccess file; on Nginx, deny access to it in the server configuration.</p>",
+        "actions": "<p><a href=\"https://example.test/wp-admin/plugins.php?page=plugin-hub&amp;filter=settings\">Backup settings</a></p>",
+        "test": "plugin_hub_backups"
+    },
+    "backups off": {
+        "label": "Plugin Hub backups are turned off",
+        "status": "recommended",
+        "badge": {
+            "label": "Plugin Hub",
+            "color": "orange"
+        },
+        "description": "<p>Without a backup, a failed update can only be undone by downloading the previous release from GitHub again.</p>",
+        "actions": "<p><a href=\"https://example.test/wp-admin/plugins.php?page=plugin-hub&amp;filter=settings\">Backup settings</a></p>",
+        "test": "plugin_hub_backups"
+    },
+    "backups unwritable": {
+        "label": "Plugin Hub cannot write its backups",
+        "status": "critical",
+        "badge": {
+            "label": "Plugin Hub",
+            "color": "red"
+        },
+        "description": "<p>The folder {uploads}/missing/deeper/plugin-hub-backups is not writable, so no backup is made before an update.</p>",
+        "actions": "",
+        "test": "plugin_hub_backups"
+    },
+    "loopback good": {
+        "label": "Plugin Hub can check the site after updates",
+        "status": "good",
+        "badge": {
+            "label": "Plugin Hub",
+            "color": "blue"
+        },
+        "description": "<p>After each update Plugin Hub loads the home and login pages and restores the previous version if they fail.</p>",
+        "actions": "",
+        "test": "plugin_hub_loopback"
+    },
+    "loopback unreachable": {
+        "label": "Plugin Hub cannot check the site after updates",
+        "status": "recommended",
+        "badge": {
+            "label": "Plugin Hub",
+            "color": "orange"
+        },
+        "description": "<p>The site cannot request its own pages (a loopback request). The health check after an update then counts as passed, so a release that breaks the site is not rolled back automatically. Ask your host to allow loopback requests.</p>",
+        "actions": "",
+        "test": "plugin_hub_loopback"
+    },
+    "loopback broken": {
+        "label": "The site answers with an error",
+        "status": "critical",
+        "badge": {
+            "label": "Plugin Hub",
+            "color": "red"
+        },
+        "description": "<p>The home page or the login page returns a server error or a fatal error. Plugin Hub would roll back every update while this lasts.</p>",
+        "actions": "",
+        "test": "plugin_hub_loopback"
+    },
+    "loopback rollback off": {
+        "label": "Automatic rollback is turned off",
+        "status": "recommended",
+        "badge": {
+            "label": "Plugin Hub",
+            "color": "orange"
+        },
+        "description": "<p>Plugin Hub does not check the site after an update, so a broken release stays installed until someone notices.</p>",
+        "actions": "<p><a href=\"https://example.test/wp-admin/plugins.php?page=plugin-hub&amp;filter=settings\">Update settings</a></p>",
+        "test": "plugin_hub_loopback"
+    },
+    "github anonymous": {
+        "label": "Plugin Hub reaches GitHub without a token",
+        "status": "good",
+        "badge": {
+            "label": "Plugin Hub",
+            "color": "blue"
+        },
+        "description": "<p>Anonymous requests are limited to 60 per hour per server IP. A token raises the limit to 5,000; it needs no permissions for public repositories.</p><p>42 of 60 GitHub API requests left this hour.</p>",
+        "actions": "<p><a href=\"https://example.test/wp-admin/plugins.php?page=plugin-hub&amp;filter=all\">GitHub token settings</a></p>",
+        "test": "plugin_hub_github"
+    },
+    "github low": {
+        "label": "Plugin Hub reaches GitHub without a token",
+        "status": "recommended",
+        "badge": {
+            "label": "Plugin Hub",
+            "color": "orange"
+        },
+        "description": "<p>Anonymous requests are limited to 60 per hour per server IP. A token raises the limit to 5,000; it needs no permissions for public repositories.</p><p>3 of 60 GitHub API requests left this hour.</p>",
+        "actions": "<p><a href=\"https://example.test/wp-admin/plugins.php?page=plugin-hub&amp;filter=all\">GitHub token settings</a></p>",
+        "test": "plugin_hub_github"
+    },
+    "github token": {
+        "label": "Plugin Hub reaches GitHub with a valid token",
+        "status": "good",
+        "badge": {
+            "label": "Plugin Hub",
+            "color": "blue"
+        },
+        "description": "<p>4990 of 5000 GitHub API requests left this hour.</p>",
+        "actions": "",
+        "test": "plugin_hub_github"
+    },
+    "github invalid token": {
+        "label": "GitHub rejects the Plugin Hub token",
+        "status": "critical",
+        "badge": {
+            "label": "Plugin Hub",
+            "color": "red"
+        },
+        "description": "<p>The GitHub token is invalid or expired. Requests fall back to the anonymous limit of 60 per hour. Create a new token and save it in Plugin Hub or in wp-config.php.</p>",
+        "actions": "<p><a href=\"https://example.test/wp-admin/plugins.php?page=plugin-hub&amp;filter=all\">GitHub token settings</a></p>",
+        "test": "plugin_hub_github"
+    },
+    "github unreachable": {
+        "label": "Plugin Hub cannot reach GitHub",
+        "status": "critical",
+        "badge": {
+            "label": "Plugin Hub",
+            "color": "red"
+        },
+        "description": "<p>Updates and the plugin list are loaded from GitHub. Plugin Hub keeps working with the last known catalog, but finds no new releases until GitHub can be reached.</p>",
+        "actions": "",
+        "test": "plugin_hub_github"
+    }
+}

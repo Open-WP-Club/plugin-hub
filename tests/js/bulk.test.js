@@ -33,9 +33,23 @@ async function plugins( options = {} ) {
 	return mount( `<div class="plugin-hub-main-inner"></div>${ BULK( 'plugins', PLUGIN_ROWS, PLUGIN_ACTIONS ) }`, options );
 }
 
-function apply( h, action, button = '#doaction' ) {
+// Installs and updates are first stored on the server (plugin_hub_queue_jobs).
+// Unless a test looks at that step, the request is refused and dropped, so
+// the queue runs exactly as without the server-side copy.
+function skipServerQueue( h ) {
+	if ( h.ajax.length && 'plugin_hub_queue_jobs' === h.ajax[ 0 ].data.action ) {
+		h.fail( 0, 'queue unavailable' );
+		h.ajax.shift();
+	}
+}
+
+function apply( h, action, button = '#doaction', keepQueue = false ) {
 	h.$( 'doaction2' === button.slice( 1 ) ? 'select[name="action2"]' : 'select[name="action"]' ).val( action );
-	return h.submit( '#plugin-hub-form', button );
+	const taken = h.submit( '#plugin-hub-form', button );
+	if ( ! keepQueue ) {
+		skipServerQueue( h );
+	}
+	return taken;
 }
 
 // ---------------------------------------------------------------- behaviour
@@ -64,6 +78,7 @@ test( 'the bottom Apply button reads the bottom action menu', async () => {
 	h.$( 'select[name="action"]' ).val( '-1' );
 	h.$( 'select[name="action2"]' ).val( 'update' );
 	h.submit( '#plugin-hub-form', '#doaction2' );
+	skipServerQueue( h );
 	assert.equal( h.ajax[ 0 ].data.action, 'update_github_plugin' );
 } );
 
@@ -252,4 +267,37 @@ test( 'installing available MU plugins asks first and never skips', async () => 
 	assert.deepEqual( h.ajax[ 0 ].data, { action: 'install_mu_plugin', nonce: 'nonce-1', file: 'a.php' } );
 	h.ok( 0, 'ok' );
 	assert.deepEqual( h.ajax[ 1 ].data, { action: 'install_mu_plugin', nonce: 'nonce-1', file: 'b.php' } );
+} );
+
+test( 'installs and updates are stored on the server first, and each request names its job', async () => {
+	const rows = ROW( 'a', '<a class="update-now" data-repo="a" data-version="1.0.1">u</a>' ) + ROW( 'b', '<a class="update-now" data-repo="b" data-version="2.0.1">u</a>' ) + ROW( 'c', '' );
+	const h = await mount( BULK( 'plugins', rows, OPTION( 'update' ) ) );
+	apply( h, 'update', '#doaction', true );
+
+	assert.equal( h.ajax.length, 1, 'Nothing runs before the queue is stored.' );
+	assert.deepEqual( h.ajax[ 0 ].data, {
+		action: 'plugin_hub_queue_jobs',
+		nonce: 'nonce-1',
+		jobs: [ { op: 'update', repo: 'a', version: '1.0.1' }, { op: 'update', repo: 'b', version: '2.0.1' } ],
+	}, 'Rows without the action are not queued.' );
+
+	h.ok( 0, [ 'job-a', 'job-b' ] );
+	assert.deepEqual( h.ajax[ 1 ].data, { action: 'update_github_plugin', nonce: 'nonce-1', repo: 'a', version: '1.0.1', queue_job: 'job-a' } );
+	h.ok( 1, 'done' );
+	assert.equal( h.ajax[ 2 ].data.queue_job, 'job-b' );
+} );
+
+test( 'a bulk action still runs when the server cannot store the queue', async () => {
+	const h = await plugins();
+	apply( h, 'install', '#doaction', true );
+	assert.equal( h.ajax[ 0 ].data.action, 'plugin_hub_queue_jobs' );
+
+	h.error( 0 );
+	assert.deepEqual( h.ajax[ 1 ].data, { action: 'install_github_plugin', nonce: 'nonce-1', repo: 'gamma', version: '3.0.0' } );
+} );
+
+test( 'other bulk actions are not stored on the server', async () => {
+	const h = await plugins();
+	apply( h, 'activate', '#doaction', true );
+	assert.equal( h.ajax[ 0 ].data.action, 'activate_github_plugin' );
 } );

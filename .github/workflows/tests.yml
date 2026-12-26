@@ -23,7 +23,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.2', '8.4', '8.5']
+        # The oldest supported version and the newest one.
+        php: ['8.2', '8.6']
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -52,6 +53,31 @@ jobs:
       - name: Run PHPUnit
         run: composer test
 
+  # composer.lock targets PHP 8.2 (the minimum). This job ignores it and
+  # installs the newest allowed versions (PHPUnit 13) to catch breakage early.
+  phpunit-latest:
+    name: PHPUnit (PHP 8.6, latest dependencies)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@2.40.0
+        with:
+          php-version: '8.6'
+          tools: composer
+          coverage: none
+
+      - name: Install the latest dependencies
+        run: |
+          composer config --unset platform.php
+          composer update --no-interaction --no-progress --prefer-dist --with-all-dependencies
+
+      - name: Run PHPUnit
+        run: composer test
+
   phpstan:
     name: PHPStan
     runs-on: ubuntu-latest
@@ -63,7 +89,7 @@ jobs:
       - name: Set up PHP
         uses: shivammathur/setup-php@2.40.0
         with:
-          php-version: '8.5'
+          php-version: '8.6'
           tools: composer
           coverage: none
 
@@ -75,8 +101,8 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
-          key: composer-${{ runner.os }}-php8.5-${{ hashFiles('composer.lock') }}
-          restore-keys: composer-${{ runner.os }}-php8.5-
+          key: composer-${{ runner.os }}-php8.6-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-${{ runner.os }}-php8.6-
 
       # PHPStan keeps an analysis cache; reusing it makes repeat runs much faster.
       - name: Cache PHPStan results
@@ -91,6 +117,44 @@ jobs:
 
       - name: Run PHPStan
         run: composer phpstan
+
+  # Mutation testing: changes the code in small ways and checks that a test
+  # fails each time. Surviving mutants point at untested behaviour.
+  infection:
+    name: Mutation testing (Infection)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@2.40.0
+        with:
+          # Infection itself needs PHP 8.3 or newer.
+          php-version: '8.6'
+          tools: composer, infection
+          coverage: pcov
+          ini-values: memory_limit=2G
+
+      - name: Locate the Composer cache
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Composer downloads
+        uses: actions/cache@v6
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: composer-${{ runner.os }}-php8.6-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-${{ runner.os }}-php8.6-
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Run Infection
+        # 78% of the covered mutants are caught (1.9.0);
+        # fail if that drops noticeably.
+        run: infection --threads=max --no-progress --show-mutations=20 --min-covered-msi=75
 
   javascript:
     name: JavaScript (Node 24)
@@ -111,3 +175,52 @@ jobs:
 
       - name: Run JavaScript tests
         run: npm test
+
+  e2e:
+    name: End-to-end (PHP ${{ matrix.php }}, Playwright, wp-env)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.6']
+    env:
+      # Overrides phpVersion in .wp-env.json and .wp-env.multisite.json.
+      WP_ENV_PHP_VERSION: ${{ matrix.php }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Start WordPress
+        run: npm run env:start
+
+      - name: Run end-to-end tests
+        run: npm run test:e2e
+
+      - name: Start a WordPress network
+        run: npm run env:start:multisite
+
+      - name: Run multisite end-to-end tests
+        run: npm run test:e2e:multisite
+
+      - name: Upload the Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report-php${{ matrix.php }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
