@@ -13,5 +13,4 @@ jobs:
   plugin-check:
     uses: Open-WP-Club/.github/.github/workflows/plugin-check.yml@main
     with:
-      advisory: true # until the existing findings are fixed
       exclude-files: 'phpstan-bootstrap.php,phpstan-wp-cli-stubs.php,.wp-env.json,.wp-env.multisite.json,playwright.config.js,playwright.multisite.config.js,infection.json5'
