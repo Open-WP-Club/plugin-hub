@@ -1,7 +1,7 @@
 === Plugin Hub ===
 Contributors: gkanev
 Tags: plugins, github, installer, plugin-manager, open-wp-club
-Requires at least: 6.5
+Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
 Stable tag: 1.9.0
@@ -38,7 +38,7 @@ Plugin Hub provides a WordPress admin interface for browsing, installing, updati
 
 = Requirements =
 
-* WordPress 6.5 or higher
+* WordPress 6.8 or higher
 * PHP 8.2 or higher
 
 == Installation ==

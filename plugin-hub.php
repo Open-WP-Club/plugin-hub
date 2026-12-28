@@ -10,7 +10,7 @@
  * License URI:             http://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain:             plugin-hub
  * Domain Path:             /languages
- * Requires at least:       6.5
+ * Requires at least:       6.8
  * Requires PHP:            8.2
  * Tested up to:            7.2
  * Update URI:              https://github.com/Open-WP-Club/plugin-hub
