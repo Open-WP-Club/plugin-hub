@@ -189,6 +189,18 @@ $plugin_hub_tabs = array(
 					</tr>
 				</table>
 
+				<h2><?php esc_html_e( 'Uninstall', 'plugin-hub' ); ?></h2>
+				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Data', 'plugin-hub' ); ?></th>
+						<td>
+							<input type="hidden" name="settings[keep_data]" value="0">
+							<label><input type="checkbox" name="settings[keep_data]" value="1" <?php checked( $settings['keep_data'] ); ?>> <?php esc_html_e( 'Keep data when the plugin is deleted', 'plugin-hub' ); ?></label>
+							<p class="description"><?php esc_html_e( 'When unticked, deleting the plugin from the Plugins screen also removes its settings, the activity log and the stored backups.', 'plugin-hub' ); ?></p>
+						</td>
+					</tr>
+				</table>
+
 				<p class="submit">
 					<button type="submit" class="button button-primary" id="plugin-hub-save-settings"><?php esc_html_e( 'Save settings', 'plugin-hub' ); ?></button>
 					<span id="plugin-hub-settings-status" role="status" aria-live="polite"></span>

@@ -14,6 +14,12 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
+// Keep everything when the site owner chose to keep the data.
+$plugin_hub_settings = get_option( 'plugin_hub_settings', array() );
+if ( is_array( $plugin_hub_settings ) && ! empty( $plugin_hub_settings['keep_data'] ) ) {
+	return;
+}
+
 /**
  * Delete plugin options.
  */
