@@ -27,7 +27,7 @@ Fixes #(issue number)
 <!-- Describe the tests you ran to verify your changes -->
 - [ ] Tested on WordPress 6.0
 - [ ] Tested on WordPress 7.1
-- [ ] Tested with PHP 8.0
+- [ ] Tested with PHP 8.2
 - [ ] Tested with PHP 8.3+
 - [ ] No PHP errors or warnings
 - [ ] No JavaScript console errors
