@@ -4,7 +4,7 @@ Tags: plugins, github, installer, plugin-manager, open-wp-club
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.9.0
+Stable tag: 1.10.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,11 @@ Beta plugins are those with version numbers less than 1.0.0. You can toggle thei
 3. Settings panel with beta plugin toggle
 
 == Changelog ==
+
+= 1.10.0 =
+* New: a "Keep data when the plugin is deleted" setting. Tick it to keep the settings and data when the plugin is deleted; unticked, deleting it removes them as before.
+* Requires PHP 8.2.
+* Plugin header completed: requirements, licence and links.
 
 = 1.9.0 =
 * Fix: updating or rolling back an active plugin from Plugin Hub (admin screen or WP-CLI) left it deactivated, and the post-update health check ran without it. The plugin is now activated again before the health check; a release that cannot be activated is rolled back automatically.

@@ -110,7 +110,7 @@ final class BootstrapTest extends TestCase {
 	public function test_constants_and_token_helpers(): void {
 		$rec = $this->run_scenario( 'load' );
 
-		$this->assertSame( array( 'version' => '1.9.0', 'org' => 'Open-WP-Club', 'dir' => true ), $rec['constants'] );
+		$this->assertSame( array( 'version' => '1.10.0', 'org' => 'Open-WP-Club', 'dir' => true ), $rec['constants'] );
 		$this->assertSame( '', $rec['token_empty'] );
 		$this->assertSame( 'ghp_stored', $rec['token_stored'], 'The stored token is trimmed.' );
 		$this->assertFalse( $rec['managed_before'] );
@@ -131,7 +131,7 @@ final class BootstrapTest extends TestCase {
 	public function test_upgrade_reschedules_once(): void {
 		$rec = $this->run_scenario( 'load' );
 
-		$this->assertSame( array( 'scheduled' => 1, 'cleared' => 1, 'version' => '1.9.0' ), $rec['upgrade_first'] );
+		$this->assertSame( array( 'scheduled' => 1, 'cleared' => 1, 'version' => '1.10.0' ), $rec['upgrade_first'] );
 		$this->assertSame( array( 'scheduled' => 1, 'cleared' => 1 ), $rec['upgrade_second'], 'The second call is a no-op: nothing more was scheduled or cleared.' );
 		$this->assertSame(
 			array(

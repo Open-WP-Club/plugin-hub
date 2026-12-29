@@ -3,7 +3,7 @@
  * Plugin Name:             Plugin Hub
  * Plugin URI:              https://github.com/Open-WP-Club/plugin-hub
  * Description:             Installs, updates, and manages plugins published by Open WP Club through GitHub.
- * Version:                 1.9.0
+ * Version:                 1.10.0
  * Author:                  Open WP Club
  * Author URI:              https://openwpclub.com
  * License:                 GPL-2.0+
@@ -25,7 +25,7 @@ if ( ! defined( 'WPINC' ) ) {
 	die;
 }
 
-define( 'PLUGIN_HUB_VERSION', '1.9.0' );
+define( 'PLUGIN_HUB_VERSION', '1.10.0' );
 define( 'PLUGIN_HUB_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PLUGIN_HUB_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'PLUGIN_HUB_ORGANIZATION', 'Open-WP-Club' );
@@ -86,7 +86,7 @@ register_activation_hook( __FILE__, __NAMESPACE__ . '\activate_plugin_hub' );
  * @since 1.8.0
  */
 function maybe_upgrade() {
-	if ( '1.9.0' === get_option( 'plugin_hub_db_version', '' ) ) {
+	if ( '1.10.0' === get_option( 'plugin_hub_db_version', '' ) ) {
 		return;
 	}
 
@@ -94,7 +94,7 @@ function maybe_upgrade() {
 	wp_schedule_event( time() + HOUR_IN_SECONDS, 'hourly', 'plugin_hub_daily_update_check' );
 	migrate_core_auto_updates();
 	set_option_autoload();
-	update_option( 'plugin_hub_db_version', '1.9.0', true );
+	update_option( 'plugin_hub_db_version', '1.10.0', true );
 }
 
 /**
