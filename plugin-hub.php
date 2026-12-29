@@ -86,7 +86,7 @@ register_activation_hook( __FILE__, __NAMESPACE__ . '\activate_plugin_hub' );
  * @since 1.8.0
  */
 function maybe_upgrade() {
-	if ( '1.9.0' === get_option( 'plugin_hub_db_version', '' ) ) {
+	if ( '1.10.0' === get_option( 'plugin_hub_db_version', '' ) ) {
 		return;
 	}
 
@@ -94,7 +94,7 @@ function maybe_upgrade() {
 	wp_schedule_event( time() + HOUR_IN_SECONDS, 'hourly', 'plugin_hub_daily_update_check' );
 	migrate_core_auto_updates();
 	set_option_autoload();
-	update_option( 'plugin_hub_db_version', '1.9.0', true );
+	update_option( 'plugin_hub_db_version', '1.10.0', true );
 }
 
 /**
