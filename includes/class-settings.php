@@ -55,6 +55,7 @@ class Settings {
 			'update_delay_days'   => 0,
 			'log_days'            => 0,
 			'log_max'             => 200,
+			'keep_data'           => false,
 		);
 	}
 
@@ -129,7 +130,7 @@ class Settings {
 			$out['webhook_url'] = 'https' === wp_parse_url( $url, PHP_URL_SCHEME ) ? $url : '';
 		}
 
-		foreach ( array( 'auto_rollback', 'require_checksum', 'require_attestation', 'backup_enabled', 'window_enabled' ) as $key ) {
+		foreach ( array( 'auto_rollback', 'require_checksum', 'require_attestation', 'backup_enabled', 'window_enabled', 'keep_data' ) as $key ) {
 			if ( array_key_exists( $key, $input ) ) {
 				$out[ $key ] = filter_var( $input[ $key ], FILTER_VALIDATE_BOOLEAN );
 			}
