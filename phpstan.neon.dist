@@ -1,8 +1,7 @@
 includes:
-	- vendor/szepeviktor/phpstan-wordpress/extension.neon
+	- vendor/openwpclub/dev-tools/phpstan/openwpclub.neon
 
 parameters:
-	level: 5
 	paths:
 		- includes
 		- plugin-hub.php
@@ -14,5 +13,3 @@ parameters:
 	bootstrapFiles:
 		- phpstan-bootstrap.php
 		- phpstan-wp-cli-stubs.php
-
-	treatPhpDocTypesAsCertain: false

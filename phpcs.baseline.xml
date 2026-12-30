@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpcs-baseline version="3.13.6">
+<violation file="includes/admin-display.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound" signature="19754c98c3933d4af11404affa1f8129962d6219"/>
+<violation file="includes/admin-display.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound" signature="5e99636eb27b0d02bf0ee0f1ffa6e948dcc74940"/>
+<violation file="includes/admin-display.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound" signature="ce08525a1990bcf7a5a4f179f9d305d56ee44138"/>
+<violation file="includes/admin-display.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound" signature="d85cad7d28e55ddb6b7b5a769378c989380d7e8a"/>
+<violation file="includes/admin.php" sniff="WordPress.Files.FileName.InvalidClassFileName" signature="3d54fbc170cb22072be380291f59cb1031f54870"/>
+<violation file="includes/api.php" sniff="WordPress.Files.FileName.InvalidClassFileName" signature="3d54fbc170cb22072be380291f59cb1031f54870"/>
+<violation file="includes/class-rest.php" sniff="WordPress.Files.FileName.InvalidClassFileName" signature="3d54fbc170cb22072be380291f59cb1031f54870"/>
+<violation file="includes/list-tables.php" sniff="WordPress.Files.FileName.InvalidClassFileName" signature="3d54fbc170cb22072be380291f59cb1031f54870"/>
+<violation file="includes/main.php" sniff="WordPress.Files.FileName.InvalidClassFileName" signature="3d54fbc170cb22072be380291f59cb1031f54870"/>
+<violation file="includes/sponsorship-display.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound" signature="79db7b8b67177a2e7d4ce83f369608fb2c9544a0"/>
+<violation file="includes/sponsorship-display.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound" signature="7fa5c1cf89fdbdaf4dded5540f9507f396e2f3c3"/>
+<violation file="includes/sponsorship-display.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound" signature="d796ba4991a29e526f0d8ce374d48509acd2cf7c"/>
+<violation file="includes/sponsorship.php" sniff="WordPress.Files.FileName.InvalidClassFileName" signature="3d54fbc170cb22072be380291f59cb1031f54870"/>
+</phpcs-baseline>
+

@@ -12,17 +12,26 @@
   "require": {
     "php": ">=8.2"
   },
+  "repositories": [
+    {
+      "type": "vcs",
+      "url": "https://github.com/Open-WP-Club/dev-tools",
+      "no-api": true
+    }
+  ],
   "require-dev": {
-    "squizlabs/php_codesniffer": "^3.13.5",
-    "wp-coding-standards/wpcs": "^3.4",
-    "phpstan/phpstan": "^2.4",
-    "szepeviktor/phpstan-wordpress": "^2.0.5",
+    "openwpclub/dev-tools": "^1.1",
     "phpcompatibility/php-compatibility": "^9.3.5",
-    "phpunit/phpunit": "^11.5.50 || ^12.5 || ^13.5"
+    "phpstan/phpstan": "^2.4",
+    "phpunit/phpunit": "^11.5.50 || ^12.5 || ^13.5",
+    "squizlabs/php_codesniffer": "^3.13.5",
+    "szepeviktor/phpstan-wordpress": "^2.0.5",
+    "wp-coding-standards/wpcs": "^3.4"
   },
   "config": {
     "allow-plugins": {
-      "dealerdirect/phpcodesniffer-composer-installer": true
+      "dealerdirect/phpcodesniffer-composer-installer": true,
+      "digitalrevolution/php-codesniffer-baseline": true
     },
     "platform": {
       "php": "8.2.0"
@@ -30,9 +39,9 @@
     "sort-packages": true
   },
   "scripts": {
-    "phpcs": "phpcs --standard=WordPress --exclude=WordPress.Files.FileName --extensions=php --ignore=*/vendor/*,*/node_modules/*,*/tests/*,*/phpstan-wp-cli-stubs.php .",
-    "phpcbf": "phpcbf --standard=WordPress --exclude=WordPress.Files.FileName --extensions=php --ignore=*/vendor/*,*/node_modules/*,*/tests/*,*/phpstan-wp-cli-stubs.php .",
-    "phpstan": "phpstan analyse --configuration=phpstan.neon --memory-limit=1G",
+    "phpcs": "phpcs",
+    "phpcbf": "phpcbf",
+    "phpstan": "phpstan analyse --memory-limit=1G",
     "test": "phpunit",
     "lint": [
       "@phpcs",
@@ -42,7 +51,10 @@
     "mutation": [
       "Composer\\Config::disableProcessTimeout",
       "sh tests/infection.sh"
-    ]
+    ],
+    "check": "owc-check",
+    "post-install-cmd": "test ! -f vendor/bin/owc-hooks || vendor/bin/owc-hooks install",
+    "post-update-cmd": "test ! -f vendor/bin/owc-hooks || vendor/bin/owc-hooks install"
   },
   "support": {
     "issues": "https://github.com/Open-WP-Club/plugin-hub/issues",

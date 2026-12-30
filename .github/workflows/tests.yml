@@ -16,6 +16,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  quality:
+    # PHPCS with the WordPress security sniffs, PHPStan, header, license,
+    # secrets and dependency checks: the same ones the git hooks run.
+    uses: Open-WP-Club/.github/.github/workflows/quality.yml@main
+
   phpunit:
     name: PHPUnit (PHP ${{ matrix.php }})
     runs-on: ubuntu-latest

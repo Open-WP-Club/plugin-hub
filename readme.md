@@ -123,7 +123,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md#automated-tests) for details.
 
 ## License
 
-This project is licensed under the GPL2 License.
+GPL v2 or later. See [LICENSE](LICENSE).
 
 ## Support
 
