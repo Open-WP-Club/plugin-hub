@@ -9,3 +9,5 @@
 /tests/e2e/.auth/
 /.wp-env.override.json
 /infection/
+coverage/
+.phpunit.cache/

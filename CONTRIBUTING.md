@@ -417,6 +417,19 @@ For maintainers releasing new versions:
    - `catalog.json` in `Open-WP-Club/.github` picks up the new version
      automatically from the GitHub release; no manual edit needed
 
+## Quality checks
+
+`composer install` also installs git hooks from
+[openwpclub/dev-tools](https://github.com/Open-WP-Club/dev-tools): the
+pre-commit hook checks the staged files (coding standard and security sniffs,
+secrets, `ABSPATH` guards), the pre-push hook runs every check, PHPStan and the
+tests included. Run them yourself with `composer check`, and let PHPCS fix the
+formatting with `vendor/bin/owc-check --fix`. CI runs the same checks.
+
+Findings that predate the checks are listed in `phpcs.baseline.xml` and
+`phpstan-baseline.neon`; new code must be clean. When you fix one, run
+`vendor/bin/owc-check --baseline` to shrink the baseline.
+
 ## Questions?
 
 - **Documentation**: Check `.claude/` directory
